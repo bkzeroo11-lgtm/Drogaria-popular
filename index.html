@@ -261,6 +261,54 @@ setTimeout(function(){window.open(lastUrl,'_blank')},600);
 function abrirWhats(){if(lastUrl){window.open(lastUrl,'_blank')}else{window.open('https://wa.me/'+config.zap,'_blank')}}
 function fecharConfirm(){confirm.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
 render();atualizar();
+</script><style>
+/* NÃO CORTA MAIS A FOTO */
+.card img{height:150px!important;object-fit:contain!important;padding:10px!important;background:#fff!important}
+.sheetImg{height:250px!important;object-fit:contain!important;padding:14px!important;background:#fff!important}
+.sizeBtn img{object-fit:contain!important;background:#fff!important}
+.cartItem img{object-fit:contain!important}
+</style>
+<script>
+// FOTOS CERTAS - SUBSTITUI AS ERRADAS
+(function(){
+  var novas = {
+    "Fanta Laranja": {
+      "2L Laranja": "https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg",
+      "2L Uva": "https://bomsucesso.pedidu.app/uploads/product-8883715882.png"
+    },
+    "Dorflex": {
+      "10cp": "https://carrefourbr.vteximg.com.br/arquivos/ids/104296475-1200-1200/Dorflex-Cartela-Com-50-Comprimidos.jpg?v=638134681633630000",
+      "20cp": "https://carrefourbr.vteximg.com.br/arquivos/ids/104296475-1200-1200/Dorflex-Cartela-Com-50-Comprimidos.jpg?v=638134681633630000"
+    },
+    "Cystex 24 Drágeas": {
+      "24 drágeas": "https://farma22.vtexassets.com/arquivos/ids/192712/comprar-na-farma22-cystex-24-drageas.png?v=639057093934500000"
+    },
+    "Dipirona 500mg": {
+      "10cp": "https://product-data.raiadrogasil.io/images/10615230.webp",
+      "20cp": "https://product-data.raiadrogasil.io/images/10615230.webp"
+    },
+    "Coca-Cola": {
+      "2L Original": "https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg"
+    }
+  };
+  // Corrige Coca que estava com foto errada também - volta pra Coca de verdade
+  novas["Coca-Cola"]["2L Original"] = "https://cdn-cosmos.bluesoft.com.br/products/7894900010015";
+  novas["Coca-Cola"]["600ml"] = "https://cdn-cosmos.bluesoft.com.br/products/7894900010015";
+  novas["Coca-Cola"]["Lata 350ml"] = "https://cdn-cosmos.bluesoft.com.br/products/7894900010015";
+  novas["Coca-Cola"]["2L Zero"] = "https://cdn-cosmos.bluesoft.com.br/products/7894900010015";
+
+  produtos.forEach(function(p){
+    if(novas[p.nome]){
+      p.variacoes.forEach(function(v){
+        if(novas[p.nome][v.label]) v.foto = novas[p.nome][v.label];
+      });
+      p.foto = p.variacoes[0].foto;
+    }
+  });
+  try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
+  if(typeof render==='function') render();
+  alert('Fotos corrigidas! Fanta Uva, Dorflex, Cystex e Dipirona');
+})();
 </script>
 </body>
 </html>
