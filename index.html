@@ -253,6 +253,24 @@ setTimeout(function(){window.open(lastUrl,'_blank')},600);
 function abrirWhats(){if(lastUrl){window.open(lastUrl,'_blank')}else{window.open('https://wa.me/'+config.zap,'_blank')}}
 function fecharConfirm(){confirm.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
 render();atualizar();
-</script>
+</script><style>
+@media(max-width:640px){
+.topIn{flex-wrap:wrap;gap:8px}
+.logo{font-size:16px}.logo small{font-size:9px}.logo span{font-size:16px}
+.searchTop{order:3;width:100%;flex:none}
+.cartBtn{padding:9px 12px;font-size:12px}.menuBtn{width:36px;height:36px}
+.hero{flex-direction:column;align-items:flex-start;padding:18px 16px;gap:14px}
+.hero h1{font-size:22px;line-height:1.2}.hero p{font-size:13px}
+.heroBadge{width:100%;min-width:0;padding:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.heroBadge b{font-size:18px;display:inline}.heroBadge span{font-size:12px}
+.infoRow{grid-template-columns:1fr 1fr 1fr;gap:6px}
+.infoCard{padding:10px 6px}.infoCard b{font-size:12px;line-height:1.3}.infoCard span{font-size:10px;line-height:1.3}
+.grid{grid-template-columns:1fr 1fr;gap:10px}
+.card{padding:10px}.card img{height:120px}.card h3{font-size:12px;min-height:36px;line-height:1.3}
+.price{font-size:16px}.addBtn{padding:10px;font-size:12px}
+.fixed{left:10px;right:10px;bottom:10px;padding:13px;font-size:13px}
+body{padding-bottom:90px}.secHead h2{font-size:16px}
+}
+</style>
 </body>
 </html>
