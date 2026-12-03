@@ -410,6 +410,56 @@ render();atualizar();
   try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
   if(typeof render==='function') render();
 })();
+</script><script>
+// CORRIGE SÓ OS 4 SEM IMAGEM
+(function(){
+  var fotos = {
+    "Omeprazol 20mg": "https://cdn.ultrafarma.com.br/static/bf2022/812686.png",
+    "Monster Original": "https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp",
+    "Monster Mango Loco": "https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png",
+    "Monster Zero": "https://www.tacaro.pt/imagem/431897",
+    // Nomes antigos, caso ainda não tenha separado
+    "Monster Energy 473ml": "https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp"
+  };
+  var fotosBackup = {
+    "Omeprazol 20mg": "https://product-data.raiadrogasil.io/images/3993459.webp",
+    "Monster Original": "https://www.lgimportados.com.py/produtos_img/8/0/3/1/5/1/IMG_803151_1.JPG",
+    "Monster Mango Loco": "https://cdn.vendizap.com/vendizap-produtos-thumbs/0401b7dae3d3c0f39edc3a0692e8a9cd.jpg",
+    "Monster Zero": "https://www.todosprodutos.com.br/_next/image?url=https%3A%2F%2Fhomemarket-catalog-public.s3.us-east-1.amazonaws.com%2Fproducts%2F869fe17e-00e4-430b-b455-cb66208fb5dc%2F33376850fd4447cdb0ff66e663033ad6_energetico-monster-energy-zero-ultra-white-lata-473ml-1.jpg_v_638036211792730000&w=3840&q=75"
+  };
+
+  produtos.forEach(function(p){
+    var chave = null;
+    if(p.nome.indexOf("Omeprazol")>-1) chave = "Omeprazol 20mg";
+    if(p.nome==="Monster Original") chave = "Monster Original";
+    if(p.nome==="Monster Mango Loco") chave = "Monster Mango Loco";
+    if(p.nome==="Monster Zero") chave = "Monster Zero";
+    if(p.nome==="Monster Energy 473ml") chave = "Monster Original";
+
+    if(chave && fotos[chave]){
+      p.foto = fotos[chave];
+      p.variacoes.forEach(function(v){ v.foto = fotos[chave]; });
+      // Se a foto principal falhar, tenta o backup automaticamente
+      p._backup = fotosBackup[chave];
+    }
+  });
+
+  // Se a foto quebrar, troca pro backup sem mostrar ícone
+  var _origUpdate = window.updateSheet;
+  window.updateSheet = function(){
+    if(typeof _origUpdate==='function') _origUpdate();
+    var img = document.getElementById('sheetImg');
+    if(img){
+      img.onerror = function(){
+        var prod = produtos[sheetIdx];
+        if(prod && prod._backup){ this.src = prod._backup; prod._backup = null; }
+      };
+    }
+  };
+
+  try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
+  if(typeof render==='function') render();
+})();
 </script>
 </body>
 </html>
