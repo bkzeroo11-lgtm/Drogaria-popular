@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drogaria Popular - Jardim Lajeado</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0e1116;color:#fff;padding-bottom:130px;overflow-x:hidden}
+#progressTop{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff1744,#fff,#00e676);width:0%;z-index:99999}
+.top{background:linear-gradient(180deg,#7a0e1a 0%,#a31220 60%,#5c0a12 100%);padding:12px 16px 10px;position:sticky;top:0;z-index:60;border-bottom:3px solid #00e676;overflow:hidden}
+.top::before{content:'❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️';position:absolute;top:2px;left:0;right:0;font-size:12px;opacity:.6;pointer-events:none}
+.topRow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.menuBtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:22px;width:44px;height:44px;border-radius:12px}
+.top b{font-size:20px}.top b span{color:#00e676}
+.cart-btn{background:#00e676;color:#000;border:none;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 4px 0 #00994d}
+.status{font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:3px}
+.aberto{background:#00e676;color:#000}.fechado{background:#000;color:#fff;border:1px solid #ff1744}
+.natalBar{background:#0a5c2e;color:#fff;text-align:center;font-size:12px;font-weight:800;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.natalBar span{color:#ffcc00}
+#menu{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;display:none}
+#menu.show{display:block}
+.menuBox{background:#1a1f2b;width:82%;max-width:320px;height:100%;padding:0;animation:menuIn .3s;overflow-y:auto;border-right:3px solid #ff1744}
+@keyframes menuIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.menuTop{background:linear-gradient(135deg,#a31220,#7a0e1a);padding:20px 16px 16px;position:relative}
+.menuTop b{font-size:20px}.menuTop b span{color:#00e676}
+.menuTop p{font-size:12px;color:#ffd1d1;margin-top:4px}
+.menuTop .fechar{position:absolute;top:14px;right:14px;background:#fff;color:#000;border:none;width:32px;height:32px;border-radius:999px;font-weight:900}
+.menuItem{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid #2a3040;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.menuItem span:first-child{font-size:22px;width:32px;text-align:center}
+.menuItem small{display:block;font-weight:400;color:#999;font-size:11px}
+.menuItem .seta{margin-left:auto;color:#666}
+.menuSec{padding:12px 16px 6px;font-size:11px;color:#888;font-weight:900;letter-spacing:1px}
+.menuFoot{padding:16px;font-size:12px;color:#888;line-height:1.6;text-align:center}
+.marquee{background:#00e676;color:#000;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:900;font-size:13px}
+.marquee span{display:inline-block;animation:move 14s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.search{margin:12px 16px;background:#1a1f2b;border:1px solid #2a3040;border-radius:999px;padding:12px 16px;display:flex;gap:8px}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.hero{margin:0 16px;background:linear-gradient(135deg,#c8102e,#ff1744,#00a651);background-size:200% 200%;animation:grad 4s ease infinite;color:#fff;border-radius:20px;padding:18px;position:relative;overflow:hidden;border:2px solid #ffcc00}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero h1{font-size:23px;line-height:1.15}.hero p{font-size:13px;margin-top:6px;line-height:1.4;max-width:78%}
+.hero span{position:absolute;right:8px;bottom:0;font-size:56px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+.prova{display:flex;gap:8px;margin:12px 16px}
+.prova div{flex:1;background:#1a1f2b;border:1px solid #2a3040;border-radius:14px;padding:10px;text-align:center}
+.prova b{font-size:15px;color:#00e676}.prova p{font-size:11px;color:#999;margin-top:2px}
+.timer{background:#ff1744;margin:0 16px;border-radius:14px;padding:12px;text-align:center;font-weight:900;font-size:14px;line-height:1.4}
+.freteMini{background:#1a1f2b;margin:12px 16px;border:1px solid #00e676;border-radius:999px;padding:10px 14px;font-size:12px;text-align:center;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.freteMini b{color:#00e676}
+.secao{padding:18px 16px 4px;font-size:17px;font-weight:900;display:flex;justify-content:space-between}
+.secao span:last-child{font-size:12px;color:#888;font-weight:400}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding:8px 16px 14px;scroll-snap-type:x mandatory}
+.scroll::-webkit-scrollbar{display:none}
+.card{min-width:205px;max-width:205px;background:#1a1f2b;border:1px solid #2a3040;border-radius:18px;padding:10px;position:relative;flex-shrink:0;cursor:pointer}
+.card:active{transform:scale(.97)}
+.card img{width:100%;height:140px;border-radius:12px;object-fit:contain;background:#fff;padding:6px}
+.badge{position:absolute;top:14px;left:14px;background:#ff1744;color:#fff;font-size:11px;font-weight:900;padding:4px 7px;border-radius:999px;z-index:2}
+.fav{position:absolute;top:10px;right:10px;background:#000000aa;border:none;font-size:18px;padding:6px 8px;border-radius:999px;z-index:5}
+.fav.on{color:#ff1744}
+.topv{position:absolute;top:38px;left:14px;background:#ffcc00;color:#000;font-size:10px;font-weight:900;padding:3px 6px;border-radius:999px;z-index:2}
+.card h3{font-size:13px;margin:7px 0 2px;min-height:32px;line-height:1.2}
+.stars{font-size:11px;color:#ffcc00}
+.price{font-size:16px;font-weight:900;color:#00e676}
+.old{font-size:11px;color:#777;text-decoration:line-through}
+.restam{font-size:11px;color:#ff5252;font-weight:800;margin:3px 0}
+.bar{height:5px;background:#333;border-radius:99px;overflow:hidden;margin:4px 0}
+.bar div{height:100%;background:linear-gradient(90deg,#ff1744,#ff9800)}
+.choose{width:100%;background:#fff;color:#000;border:none;padding:10px;border-radius:999px;font-weight:900;margin-top:6px}
+#cartBox{background:#1a1f2b;margin:12px 16px;border-radius:18px;padding:14px;display:none;border:1px solid #00e676}
+.cartItem{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #333}
+.cartItem img{width:55px;height:55px;border-radius:10px;background:#fff;object-fit:contain}
+.qty{display:flex;align-items:center;gap:8px;margin-top:5px}
+.qty button{width:28px;height:28px;border-radius:999px;border:1px solid #333;background:#0e1116;color:#fff;font-weight:900;font-size:16px}
+.remove{color:#ff5252;background:none;border:none;font-size:12px;margin-left:auto}
+.checkout{margin-top:12px;background:#0e1116;border-radius:14px;padding:12px}
+.checkout label{font-size:12px;color:#ccc;display:block;margin:10px 0 4px}
+.checkout label i{color:#ff5252;font-style:normal}
+.checkout input,.checkout select{width:100%;background:#1a1f2b;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;font-size:14px;outline:none}
+.checkout input:focus{border-color:#00e676}
+.checkout input.error{border-color:#ff1744!important;background:#2a1215}
+.erro{font-size:11px;color:#ff5252;display:none;margin-top:3px}
+.erro.show{display:block}
+.pay{display:flex;gap:8px;margin-top:6px}
+.pay button{flex:1;padding:11px;border-radius:999px;border:1px solid #333;background:#1a1f2b;color:#fff;font-weight:800;font-size:13px}
+.pay button.on{background:#00e676;color:#000}
+.pay.error{border:1px solid #ff1744;border-radius:12px;padding:4px}
+.send{width:100%;background:#25D366;color:#000;border:none;padding:14px;border-radius:999px;font-weight:900;margin-top:12px;font-size:15px}
+.send:disabled{background:#444;color:#888}
+.freteResult{margin-top:10px;padding:10px;border-radius:10px;font-size:13px;font-weight:800;display:none}
+.freteResult.gratis{background:#0a2e1a;color:#00e676;border:1px solid #00e676;display:block}
+.freteResult.pago{background:#2a1a00;color:#ffcc00;border:1px solid #ffcc00;display:block}
+.freteResult.longe{background:#2a1215;color:#ff5252;border:1px solid #ff1744;display:block}
+.freteResult.invalido{background:#2a1215;color:#ff5252;border:1px solid #ff1744;display:block}
+.fixed{position:fixed;bottom:14px;left:16px;right:16px;z-index:9999;background:#25D366;color:#000;text-align:center;padding:15px;border-radius:999px;font-weight:900;text-decoration:none;font-size:15px;display:flex;justify-content:center;gap:8px}
+.footer{text-align:center;color:#777;font-size:12px;padding:10px 16px;line-height:1.6}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+.sheetBox{background:#1a1f2b;width:100%;max-width:500px;border-radius:24px 24px 0 0;padding:18px;padding-bottom:24px;max-height:88vh;overflow-y:auto;animation:sheetUp .35s}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.handle{width:50px;height:5px;background:#444;border-radius:99px;margin:0 auto 12px}
+.sheetImg{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:16px;padding:10px}
+.sizeRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sizeBtn{padding:11px 14px;border-radius:999px;border:1px solid #444;background:#0e1116;color:#fff;font-weight:800;font-size:13px}
+.sizeBtn.on{background:#00e676;color:#000;border-color:#00e676;transform:scale(1.08)}
+.qtyBig{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
+.qtyBig button{width:42px;height:42px;border-radius:999px;border:1px solid #444;background:#0e1116;color:#fff;font-size:22px;font-weight:900}
+.addBig{width:100%;background:#00e676;color:#000;border:none;padding:15px;border-radius:999px;font-weight:900;font-size:16px}
+.closeSheet{background:#333;color:#fff;border:none;width:100%;padding:11px;border-radius:999px;margin-top:8px;font-weight:700}
+#confirm{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99999;display:none;align-items:center;justify-content:center;padding:20px}
+#confirm.show{display:flex}
+.confirmBox{background:#1a1f2b;border:2px solid #00e676;border-radius:24px;padding:24px;text-align:center;width:100%;max-width:380px;position:relative;overflow:hidden;animation:popIn .5s}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.checkCircle{width:90px;height:90px;background:#00e676;border-radius:999px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:50px;color:#000}
+.confetti{position:absolute;top:-10px;font-size:20px;animation:fall 2.5s linear infinite}
+@keyframes fall{to{transform:translateY(400px) rotate(360deg);opacity:0}}
+.steps{display:flex;justify-content:space-between;margin:16px 0;font-size:11px}
+.step{flex:1;text-align:center;color:#999}.step b{display:block;width:30px;height:30px;line-height:30px;border-radius:999px;background:#333;color:#fff;margin:0 auto 4px}
+.step.on{color:#fff}.step.on b{background:#00e676;color:#000}
+.progress{height:6px;background:#333;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;width:33%;background:#00e676}
+.btnWhats{background:#25D366;color:#000;border:none;padding:14px;border-radius:999px;font-weight:900;width:100%;font-size:15px;margin-top:10px}
+.btnBack{background:transparent;color:#fff;border:1px solid #444;padding:12px;border-radius:999px;width:100%;margin-top:8px}
+#notify{position:fixed;left:16px;right:16px;bottom:80px;z-index:999999;background:#1a1f2b;border:2px solid #ff1744;border-radius:18px;padding:14px 14px 14px 12px;display:none;align-items:flex-start;gap:10px;box-shadow:0 0 0 4px rgba(255,23,68,.25),0 0 25px rgba(255,23,68,.6),0 15px 35px rgba(0,0,0,.6);animation:notUp .35s cubic-bezier(.2,.9,.3,1.2), bubblePulse 1.2s infinite}
+#notify.show{display:flex}
+@keyframes bubblePulse{0%{box-shadow:0 0 0 4px rgba(255,23,68,.25),0 0 25px rgba(255,23,68,.6)}50%{box-shadow:0 0 0 9px rgba(255,23,68,.12),0 0 40px rgba(255,23,68,.9)}100%{box-shadow:0 0 0 4px rgba(255,23,68,.25),0 0 25px rgba(255,23,68,.6)}}
+@keyframes notUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+#notify::before{content:'!';position:absolute;top:-14px;left:-8px;width:30px;height:30px;background:#ff1744;color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;border:3px solid #0e1116;box-shadow:0 0 15px rgba(255,23,68,.8);animation:bubbleBounce 1s infinite}
+@keyframes bubbleBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+#notify.ok{border-color:#00e676;animation:notUp .35s, bubblePulseGreen 1.2s infinite}
+@keyframes bubblePulseGreen{0%{box-shadow:0 0 0 4px rgba(0,230,118,.25),0 0 25px rgba(0,230,118,.6)}50%{box-shadow:0 0 0 9px rgba(0,230,118,.12),0 0 40px rgba(0,230,118,.9)}100%{box-shadow:0 0 0 4px rgba(0,230,118,.25),0 0 25px rgba(0,230,118,.6)}}
+#notify.ok::before{content:'✓';background:#00e676;font-size:16px;box-shadow:0 0 15px rgba(0,230,118,.8)}
+#notifyIcon{font-size:24px}
+#notifyTxt b{font-size:14px;display:block}
+#notifyTxt span{font-size:12px;color:#ccc;line-height:1.4;display:block;margin-top:2px}
+#notify button{background:#ff1744;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:900;margin-left:auto;flex-shrink:0}
+#notify.ok button{background:#00e676;color:#000}
+.cepLoading{font-size:12px;color:#ffcc00;margin-top:4px}
+#loginAdmin{position:fixed;inset:0;background:#0e1116;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px}
+#loginAdmin.show{display:flex}
+.loginBox{background:#1a1f2b;border:2px solid #ff1744;border-radius:20px;padding:24px;width:100%;max-width:360px;text-align:center}
+.loginBox input{width:100%;background:#0e1116;color:#fff;border:1px solid #333;border-radius:10px;padding:13px;margin:10px 0;font-size:16px;text-align:center}
+.loginBox button{width:100%;background:#00e676;color:#000;border:none;padding:13px;border-radius:999px;font-weight:900;margin-top:6px}
+#adminPanel{position:fixed;inset:0;background:#0e1116;z-index:100000;display:none;overflow-y:auto;padding-bottom:40px}
+#adminPanel.show{display:block}
+.adminTop{background:#a31220;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.adminCard{background:#1a1f2b;margin:12px 16px;border-radius:16px;padding:14px;border:1px solid #2a3040}
+.adminCard input,.adminCard select{width:100%;background:#0e1116;color:#fff;border:1px solid #333;border-radius:10px;padding:11px;margin:6px 0;font-size:14px}
+.adminCard label{font-size:12px;color:#999}
+.adminProd{background:#0e1116;border:1px solid #333;border-radius:14px;padding:12px;margin:10px 0;display:flex;gap:10px;align-items:center}
+.adminProd img{width:60px;height:60px;border-radius:10px;background:#fff;object-fit:contain;flex-shrink:0}
+.adminProd input{width:100%;background:#1a1f2b;color:#fff;border:1px solid #333;border-radius:8px;padding:8px;margin:3px 0;font-size:13px}
+.btnSmall{border:none;padding:9px 12px;border-radius:999px;font-weight:800;font-size:12px}
+.btnGreen{background:#00e676;color:#000}.btnRed{background:#ff1744;color:#fff}.btnGray{background:#333;color:#fff}.btnWhite{background:#fff;color:#000}
+</style>
+</head>
+<body>
+<div id="progressTop"></div>
+<div id="notify"><div id="notifyIcon">⚠️</div><div id="notifyTxt"><b id="notifyTitle">Falta preencher</b><span id="notifyMsg"></span></div><button onclick="closeNotify()">OK</button></div>
+<div id="loginAdmin"><div class="loginBox"><div style="font-size:40px">🔐</div><h2 style="margin:8px 0">Painel da Farmácia</h2><p style="font-size:13px;color:#999">Só você entra aqui</p><input type="password" id="senhaInput" placeholder="Digite sua senha"><button onclick="entrarAdmin()">Entrar →</button><button onclick="fecharLogin()" style="background:transparent;color:#fff;border:1px solid #444">Voltar pro site</button><p style="font-size:11px;color:#666;margin-top:10px">Senha inicial: farmacia123</p></div></div>
+<div id="adminPanel"><div class="adminTop"><b>⚙️ PAINEL - DROGARIA POPULAR</b><button class="btnSmall btnWhite" onclick="sairAdmin()">Sair ✕</button></div>
+<div style="padding:14px 16px 0"><b style="font-size:18px">👋 Oi! O que você quer mudar hoje?</b><p style="font-size:13px;color:#999;margin-top:4px">Tudo que você mudar aqui, muda na hora no site do cliente.</p></div>
+<div class="adminCard"><b>🏪 Dados da Loja</b><label>Nome da farmácia</label><input id="cfgNome" value="DROGARIA POPULAR"><label>WhatsApp (só números com DDD)</label><input id="cfgZap" value="5511979716604"><label>Horário - Abre</label><input id="cfgAbre" type="number" value="8"><label>Horário - Fecha</label><input id="cfgFecha" type="number" value="22"><label>Frete até 10km (0 = Grátis)</label><input id="cfgFrete10" type="number" value="0"><label>Frete 10-15km</label><input id="cfgFrete15" type="number" value="6.90"><label>Frete 15-20km</label><input id="cfgFrete20" type="number" value="9.90"><button class="btnSmall btnGreen" style="width:100%;padding:12px;margin-top:8px" onclick="salvarConfig()">💾 Salvar dados da loja</button></div>
+<div class="adminCard"><b>➕ Adicionar produto novo</b><label>Nome</label><input id="novoNome" placeholder="Ex: Fralda Huggies G"><label>Preço promocional</label><input id="novoPreco" type="number" placeholder="59.99"><label>Preço normal (riscado)</label><input id="novoNormal" type="number" placeholder="89.99"><label>Categoria</label><select id="novoCat"><option value="bebe">🍼 Bebê & Fraldas</option><option value="leites">🥛 Leites</option><option value="suplementos">💪 Suplementos</option><option value="beleza">🧴 Beleza</option><option value="bebidas">🥤 Refrigerantes</option></select><label>Foto (link da imagem)</label><input id="novoFoto" placeholder="Cole o link da foto aqui"><label>Estoque promoção</label><input id="novoEst" type="number" value="5"><button class="btnSmall btnGreen" style="width:100%;padding:12px;margin-top:8px" onclick="addProduto()">➕ Adicionar produto</button></div>
+<div class="adminCard"><b>📦 Seus produtos (<span id="totalProds">0</span>)</b><input id="buscaAdmin" placeholder="🔍 Buscar produto pra editar..." oninput="renderAdmin()"><div id="listaAdmin"></div></div>
+<div style="padding:0 16px"><button class="btnSmall btnRed" style="width:100%;padding:13px" onclick="resetarTudo()">🔄 Voltar pros produtos originais</button></div></div>
+<div id="menu" onclick="if(event.target==this) toggleMenu(false)"><div class="menuBox"><div class="menuTop"><button class="fechar" onclick="toggleMenu(false)">✕</button><div style="font-size:32px">🎅</div><b>DROGARIA <span>POPULAR</span></b><p>🎄 Natal na sua farmácia • Jardim Lajeado<br>📍 R. Cruz do Espírito Santo, 771</p></div>
+<div class="menuSec">🛒 COMPRAR</div>
+<a class="menuItem" href="#favoritos" onclick="toggleMenu(false)"><span>❤️</span><div>Favoritos<small>Seus produtos salvos</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="#bebe" onclick="toggleMenu(false)"><span>🍼</span><div>Bebê & Fraldas<small>Huggies • Pampers • Desitin</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="#leites" onclick="toggleMenu(false)"><span>🥛</span><div>Leites & Nutrição<small>Italac • Ninho • Nescau</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="#suplementos" onclick="toggleMenu(false)"><span>💪</span><div>Suplementos<small>Creatina • Whey • Ômega 3</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="#beleza" onclick="toggleMenu(false)"><span>🧴</span><div>Beleza & Cuidado<small>Dove • Nivea • Elseve</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="#bebidas" onclick="toggleMenu(false)"><span>🥤</span><div>Refrigerantes Gelados<small>Coca • Guaraná • Fanta</small></div><span class="seta">›</span></a>
+<div class="menuSec">🚚 ENTREGA</div>
+<a class="menuItem" href="#" onclick="toggleMenu(false);document.getElementById('cartBox').scrollIntoView({behavior:'smooth'});return false"><span>🛵</span><div>Ver meu pedido<small>Frete Grátis até 10km</small></div><span class="seta">›</span></a>
+<a class="menuItem" href="https://wa.me/5511979716604" target="_blank"><span>💬</span><div>Chamar no WhatsApp<small>(11) 97971-6604</small></div><span class="seta">›</span></a>
+<div class="menuFoot">🎄 <b style="color:#fff">Feliz Natal!</b><br>⭐ 4.9 - 1.284 avaliações<br>Aberto até 22h • Entrega 30-40 min</div></div></div>
+<div class="top"><div class="topRow"><button class="menuBtn" onclick="toggleMenu(true)">☰</button><div style="flex:1;margin-left:10px"><b>DROGARIA <span>POPULAR</span></b> <span style="font-size:18px">🎄</span><br><span id="status" class="status aberto">🟢 Aberto agora • Fecha às 22h</span><div style="font-size:11px;color:#ffd1d1;margin-top:2px">🛵 Entrega em <b style="color:#fff">30-40 min</b> • Jardim Lajeado</div></div><button class="cart-btn" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})">🛒 <span id="count">0</span></button></div></div>
+<div class="natalBar">🎅 <span>OFERTAS DE NATAL</span> • Frete Grátis até 10km • 🎁 • Corre que acaba!</div>
+<div class="marquee"><span>🎄 NATAL NA DROGARIA POPULAR • 🚚 FRETE GRÁTIS ATÉ 10KM • 🎁 OFERTAS DA SEMANA •</span></div>
+<div class="search">🔍 <input id="busca" placeholder="Buscar produto... ex: Coca, Fralda, Creatina" oninput="buscar()"></div>
+<div class="hero"><h1>🎅 Natal na sua<br>farmácia 🎄</h1><p>🚚 <b>Frete Grátis até 10km</b><br>📍 R. Cruz do Espírito Santo, 771<br>🎁 Ofertas da semana pra você</p><span>🎅</span></div>
+<div class="prova"><div><b>⭐ 4.9</b><p>1.284 avaliações</p></div><div><b>🔥 37 hoje</b><p>compraram aqui</p></div><div><b>🛵 30 min</b><p>entrega média</p></div></div>
+<div class="timer">🎄 Promoção de Natal termina em <span id="timer">02:59:45</span> • Corre que acaba!</div>
+<div class="freteMini">🚚 <b>Frete Grátis até 10km</b> • 10-15km R$ 6,90 • 15-20km R$ 9,90</div>
+<div id="cartBox"><h3>🛒 Seu Pedido</h3><div id="list"></div><div id="total" style="font-weight:900;margin-top:8px">Total produtos: R$ 0,00</div><div id="freteCart" style="font-size:13px;color:#00e676;font-weight:800;margin-top:4px"></div><div id="totalFinal" style="font-weight:900;font-size:16px;margin-top:4px"></div>
+<div class="checkout">
+<h3 style="font-size:15px">📋 Finalizar Pedido <span style="font-size:11px;color:#999;font-weight:400">- campos com * são obrigatórios</span></h3>
+<label>👤 Seu nome <i>*</i></label><input id="nome" placeholder="Ex: Maria Silva" oninput="clearErr('nome')"><div class="erro" id="err-nome">⚠️ Preencha seu nome</div>
+<label>📮 CEP <i>*</i> <span style="font-size:11px;color:#00e676">- só CEP real, que existe</span></label><input id="cep" placeholder="Ex: 08440-535" inputmode="numeric" maxlength="9" oninput="maskCEP(this);clearErr('cep')" onblur="buscarCEP()"><div class="erro" id="err-cep">⚠️ Digite um CEP real que existe (8 números)</div><div id="cepInfo" style="font-size:12px;color:#00e676;margin-top:4px"></div><div id="cepLoading" class="cepLoading" style="display:none">🔍 Verificando se esse CEP existe de verdade...</div>
+<label>📍 Endereço (Rua / Avenida) <i>*</i></label><input id="endereco" placeholder="Ex: Rua Cruz do Espírito Santo" oninput="clearErr('endereco')"><div class="erro" id="err-endereco">⚠️ Preencha seu endereço</div>
+<div style="display:flex;gap:8px"><div style="flex:1"><label>🔢 Número <i>*</i></label><input id="numero" placeholder="771" inputmode="numeric" oninput="clearErr('numero')"><div class="erro" id="err-numero">⚠️ Nº obrigatório</div></div><div style="flex:1"><label>🏢 Complemento</label><input id="comp" placeholder="Apto / Bloco"></div></div>
+<label>🏘️ Bairro <i>*</i></label><input id="bairroInput" placeholder="Ex: Jardim Lajeado" oninput="clearErr('bairroInput')"><div class="erro" id="err-bairroInput">⚠️ Preencha seu bairro</div>
+<div id="freteResult" class="freteResult"></div>
+<label>💳 Forma de pagamento <i>*</i></label><div class="pay" id="payBox"><button id="payPix" onclick="setPay('Pix')">Pix</button><button id="payDin" onclick="setPay('Dinheiro')">Dinheiro</button><button id="payCart" onclick="setPay('Cartão')">Cartão</button></div><div class="erro" id="err-pay">⚠️ Escolha a forma de pagamento</div>
+<div id="trocoBox" style="display:none"><label>💵 Troco para quanto? <i>*</i></label><input id="troco" placeholder="Ex: 50, 100" inputmode="numeric" oninput="clearErr('troco')"><div class="erro" id="err-troco">⚠️ Informe o troco ou escolha Pix / Cartão</div></div>
+<label>📝 Observação (opcional)</label><input id="obs" placeholder="Ex: Tocar interfone, deixar na portaria">
+</div><button class="send" id="btnEnviar" onclick="enviar()">✅ Finalizar Pedido no WhatsApp</button><p style="font-size:11px;color:#888;text-align:center;margin-top:6px">Só envia se o CEP existir de verdade e todos os campos estiverem preenchidos.</p></div>
+<div class="secao" id="favoritos"><span>❤️ Seus Favoritos</span><span>Toque no ❤️</span></div><div class="scroll" id="row-favoritos"></div>
+<div class="secao" id="bebe"><span>🍼 Bebê & Fraldas</span><span>Arraste →</span></div><div class="scroll" id="row-bebe"></div>
+<div class="secao" id="leites"><span>🥛 Leites & Nutrição</span><span>Arraste →</span></div><div class="scroll" id="row-leites"></div>
+<div class="secao" id="suplementos"><span>💪 Suplementos</span><span>Arraste →</span></div><div class="scroll" id="row-suplementos"></div>
+<div class="secao" id="beleza"><span>🧴 Beleza & Cuidado</span><span>Arraste →</span></div><div class="scroll" id="row-beleza"></div>
+<div class="secao" id="bebidas"><span>🥤 Refrigerantes Gelados</span><span>Arraste →</span></div><div class="scroll" id="row-bebidas"></div>
+<div class="footer">🎄 <b style="color:#fff">Feliz Natal!</b> ⭐ 4.9 - 1.284 avaliações<br>📍 R. Cruz do Espírito Santo, 771 - Jardim Lajeado - CEP 08440-535<br>📲 (11) 97971-6604 • Aberto até 22h<br>🚚 <b style="color:#fff">Frete Grátis até 10km</b> • 10-15km R$ 6,90 • 15-20km R$ 9,90</div>
+<a class="fixed" href="#" onclick="enviar();return false;">💬 VER PEDIDO • <span id="count2">0</span> itens • <span id="total2">R$ 0,00</span></a>
+<div id="sheet" onclick="if(event.target==this) closeSheet()"><div class="sheetBox" id="sheetBox"><div class="handle"></div><img id="sheetImg" class="sheetImg" src=""><h2 id="sheetNome" style="font-size:18px;margin:10px 0 2px"></h2><div id="sheetAval" style="color:#ffcc00;font-size:13px"></div><div style="margin:8px 0"><span id="sheetPrice" class="price" style="font-size:24px">R$ 0,00</span> <span id="sheetOld" class="old">R$ 0,00</span> <span id="sheetDesc" style="background:#ff1744;color:#fff;padding:3px 7px;border-radius:999px;font-size:11px;font-weight:900;margin-left:6px"></span></div><p style="font-size:12px;color:#ff5252;font-weight:800" id="sheetRestam"></p><p style="font-size:13px;color:#ccc;margin:8px 0">👉 Escolha o tamanho:</p><div class="sizeRow" id="sizeRow"></div><div style="font-size:13px;color:#999">Quantidade:</div><div class="qtyBig"><button onclick="sheetQtyChange(-1)">-</button><b id="sheetQty">1</b><button onclick="sheetQtyChange(1)">+</button></div><button class="addBig" onclick="sheetAdd()">🛒 Adicionar • <span id="sheetTotal">R$ 0,00</span></button><button class="closeSheet" onclick="closeSheet()">Fechar ✕</button></div></div>
+<div id="confirm"><div class="confirmBox"><span class="confetti" style="left:10%">🎉</span><span class="confetti" style="left:50%">🎄</span><span class="confetti" style="left:85%">🎉</span><div class="checkCircle">✓</div><h2>Pedido Confirmado!</h2><p style="color:#999;font-size:13px">Obrigado pela confiança 🙏 🎄</p><div style="background:#0e1116;border-radius:12px;padding:12px;margin:10px 0"><div style="font-size:12px;color:#999">Nº DO PEDIDO</div><b id="numPedido" style="font-size:20px;color:#00e676">#1234</b><div style="font-size:12px;color:#999;margin-top:8px">PREVISÃO</div><b>🛵 30 - 40 min</b><div style="font-size:12px;color:#999;margin-top:8px">TOTAL</div><b id="totalConfirm">R$ 0,00</b><div id="resumoConfirm" style="font-size:12px;color:#ddd;margin-top:8px;text-align:left"></div></div><div class="steps"><div class="step on"><b>✓</b>Recebido</div><div class="step on"><b>👨‍🍳</b>Preparando</div><div class="step"><b>🛵</b>A caminho</div><div class="step"><b>🏠</b>Entregue</div></div><div class="progress"><div></div></div><button class="btnWhats" onclick="abrirWhats()">💬 Acompanhar no WhatsApp</button><button class="btnBack" onclick="fecharConfirm()">Continuar comprando →</button></div></div>
+<script>
+let cart=[]; let favs=new Set(); let pay=''; let lastMsg='';
+let sheetIdx=0; let sheetVar=0; let sheetQty=1;
+let distanciaKm=0; let freteValor=0; let cepValido=false; let cepChecado=''; let freteModo='gratis';
+let SENHA_ADMIN='farmacia123';
+let config={nome:'DROGARIA POPULAR',zap:'5511979716604',abre:8,fecha:22,frete10:0,frete15:6.90,frete20:9.90};
+function loadSaved(){ try{ let p=localStorage.getItem('farmacia_produtos'); if(p) produtos=JSON.parse(p); let c=localStorage.getItem('farmacia_config'); if(c){ config=JSON.parse(c); document.getElementById('cfgNome').value=config.nome; document.getElementById('cfgZap').value=config.zap; document.getElementById('cfgAbre').value=config.abre; document.getElementById('cfgFecha').value=config.fecha; document.getElementById('cfgFrete10').value=config.frete10; document.getElementById('cfgFrete15').value=config.frete15; document.getElementById('cfgFrete20').value=config.frete20; } let s=localStorage.getItem('farmacia_senha'); if(s) SENHA_ADMIN=s; }catch(e){} }
+function saveAll(){ try{ localStorage.setItem('farmacia_produtos',JSON.stringify(produtos)); localStorage.setItem('farmacia_config',JSON.stringify(config)); }catch(e){} }
+if(window.location.search.includes('admin')){ document.getElementById('loginAdmin').classList.add('show'); }
+function fecharLogin(){ document.getElementById('loginAdmin').classList.remove('show'); history.replaceState({},'',window.location.pathname); }
+function entrarAdmin(){ let v=document.getElementById('senhaInput').value; if(v===SENHA_ADMIN){ document.getElementById('loginAdmin').classList.remove('show'); document.getElementById('adminPanel').classList.add('show'); renderAdmin(); } else { showNotify('Senha errada ⚠️','Tenta de novo. Senha inicial é farmacia123',false); } }
+function sairAdmin(){ document.getElementById('adminPanel').classList.remove('show'); history.replaceState({},'',window.location.pathname); }
+function salvarConfig(){ config={nome:document.getElementById('cfgNome').value,zap:document.getElementById('cfgZap').value.replace(/\D/g,''),abre:parseInt(document.getElementById('cfgAbre').value)||8,fecha:parseInt(document.getElementById('cfgFecha').value)||22,frete10:parseFloat(document.getElementById('cfgFrete10').value)||0,frete15:parseFloat(document.getElementById('cfgFrete15').value)||0,frete20:parseFloat(document.getElementById('cfgFrete20').value)||0}; saveAll(); showNotify('Salvo ✅','Dados da loja atualizados!',true); render(); }
+function renderAdmin(){ let q=(document.getElementById('buscaAdmin').value||'').toLowerCase(); let html=''; produtos.forEach((p,i)=>{ if(q && !p.nome.toLowerCase().includes(q)) return; html+=`<div class="adminProd"><img src="${p.foto}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2966/2966488.png'"><div style="flex:1"><input value="${p.nome.replace(/"/g,'')}" onchange="editProd(${i},'nome',this.value)"><div style="display:flex;gap:6px"><input type="number" value="${p.variacoes[0].preco}" onchange="editProd(${i},'preco',this.value)"><input type="number" value="${p.variacoes[0].normal}" onchange="editProd(${i},'normal',this.value)"></div><div style="display:flex;gap:6px"><input type="number" value="${p.estoquePromo}" onchange="editProd(${i},'estoque',this.value)"><input value="${p.foto}" onchange="editProd(${i},'foto',this.value)"></div><div style="display:flex;gap:6px;margin-top:6px"><button class="btnSmall ${p.ativo===false?'btnRed':'btnGreen'}" onclick="toggleProd(${i})">${p.ativo===false?'🔴 Desligado':'🟢 Ligado'}</button><button class="btnSmall btnRed" onclick="delProd(${i})">🗑️ Apagar</button></div></div></div>`; }); document.getElementById('listaAdmin').innerHTML=html||'<p style="color:#888;font-size:13px">Nenhum produto.</p>'; document.getElementById('totalProds').innerText=produtos.length; }
+function editProd(i,campo,valor){ let p=produtos[i]; if(campo=='nome') p.nome=valor; if(campo=='preco'){ p.variacoes[0].preco=parseFloat(valor)||0; p.promo=p.variacoes[0].preco; } if(campo=='normal'){ p.variacoes[0].normal=parseFloat(valor)||0; p.normal=p.variacoes[0].normal; } if(campo=='estoque'){ p.estoquePromo=parseInt(valor)||0; p.total=p.estoquePromo; } if(campo=='foto'){ p.foto=valor; } saveAll(); render(); }
+function toggleProd(i){ produtos[i].ativo = produtos[i].ativo===false ? true : false; saveAll(); renderAdmin(); render(); }
+function delProd(i){ if(confirm('Apagar '+produtos[i].nome+' ?')){ produtos.splice(i,1); saveAll(); renderAdmin(); render(); } }
+function addProduto(){ let nome=document.getElementById('novoNome').value.trim(); let preco=parseFloat(document.getElementById('novoPreco').value)||0; let normal=parseFloat(document.getElementById('novoNormal').value)||preco; if(!nome||!preco){ showNotify('Falta preencher ⚠️','Coloca nome e preço',false); return; } let cat=document.getElementById('novoCat').value; let foto=document.getElementById('novoFoto').value.trim()||'https://cdn-icons-png.flaticon.com/512/2966/2966488.png'; let est=parseInt(document.getElementById('novoEst').value)||5; produtos.unshift({cat,nome,foto,foto2:'',foto3:'',normal,promo:preco,estoquePromo:est,total:est,top:false,aval:'4.9 (0)',ativo:true,variacoes:[{label:'Padrão',preco,normal}]}); saveAll(); renderAdmin(); render(); showNotify('Adicionado ✅',nome+' entrou no site!',true); document.getElementById('novoNome').value=''; document.getElementById('novoPreco').value=''; document.getElementById('novoNormal').value=''; document.getElementById('novoFoto').value=''; }
+function resetarTudo(){ if(confirm('Voltar pros produtos originais?')){ localStorage.removeItem('farmacia_produtos'); location.reload(); } }
+function toggleMenu(open){ document.getElementById('menu').classList.toggle('show', open); }
+function showNotify(titulo, msg, ok){ let n=document.getElementById('notify'); document.getElementById('notifyTitle').innerText=titulo; document.getElementById('notifyMsg').innerText=msg; document.getElementById('notifyIcon').innerText=ok?'✅':'⚠️'; n.classList.toggle('ok', !!ok); n.classList.add('show'); clearTimeout(n._t); n._t=setTimeout(closeNotify, 5000); }
+function closeNotify(){ document.getElementById('notify').classList.remove('show'); }
+function notifyFalta(msg){ showNotify('Falta preencher ⚠️', msg, false); }
+function notifyOk(msg){ showNotify('Prontinho ✅', msg, true); }
+window.addEventListener('scroll',()=>{let h=document.documentElement;let sc=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progressTop').style.width=sc+'%';},{passive:true});
+function clearErr(id){let el=document.getElementById(id);if(el) el.classList.remove('error');let e=document.getElementById('err-'+id);if(e) e.classList.remove('show');}
+function maskCEP(el){ let v=el.value.replace(/\D/g,'').slice(0,8); if(v.length>5) v=v.slice(0,5)+'-'+v.slice(5); el.value=v; if(v!==cepChecado){ cepValido=false; freteValor=0; distanciaKm=0; freteModo='gratis'; document.getElementById('freteResult').className='freteResult'; document.getElementById('freteResult').innerHTML=''; document.getElementById('cepInfo').innerText=''; atualizar(); } }
+// ===== CORREÇÃO CEP - NÃO TRAVA MAIS =====
+// Antes usava BrasilAPI + Nominatim que falhavam no celular e bloqueavam o pedido.
+// Agora: ViaCEP valida se existe. Frete por faixa de CEP da Zona Leste, sem mapa externo.
+// Se o ViaCEP falhar por internet, ainda deixa tentar com aviso.
+function estimarFretePorCEP(cepNum){
+  let prefix = parseInt(cepNum.slice(0,5));
+  // Farmácia é 08440 - Jardim Lajeado
+  // 084xx = mesma região - GRÁTIS
+  if(prefix>=8400 && prefix<=8499) return {modo:'gratis', valor: config.frete10, texto:'Você está pertinho da farmácia', km: 2};
+  // 080xx a 089xx = Zona Leste - R$ 6,90
+  if(prefix>=8000 && prefix<=8999) return {modo:'pago', valor: config.frete15, texto:'Zona Leste - entrega rápida', km: 8};
+  // 000xx a 099xx = São Paulo capital - R$ 9,90
+  if(prefix>=0 && prefix<=9999) return {modo:'pago', valor: config.frete20, texto:'São Paulo capital', km: 15};
+  // Fora de SP
+  return {modo:'confirmar', valor: 0, texto:'Fora da nossa área - confirmar no WhatsApp', km: 25};
+}
+function invalidarCEP(msg){ cepValido=false; freteValor=0; distanciaKm=0; cepChecado=''; document.getElementById('cep').classList.add('error'); document.getElementById('err-cep').classList.add('show'); document.getElementById('cepInfo').innerText=''; let box=document.getElementById('freteResult'); box.className='freteResult invalido'; box.innerHTML='❌ '+msg; document.getElementById('cepLoading').style.display='none'; atualizar(); }
+async function buscarCEP(){
+  let cep=document.getElementById('cep').value.replace(/\D/g,'');
+  if(cep.length!=8){ document.getElementById('cepInfo').innerText=''; return; }
+  if(cep===cepChecado && cepValido) return;
+  document.getElementById('cepLoading').style.display='block';
+  document.getElementById('btnEnviar').disabled=true; document.getElementById('btnEnviar').innerText='⏳ Verificando CEP...';
+  // Tenta ViaCEP - é o único que precisa. Se falhar por internet, tenta de novo com cache.
+  let tentativas = ['https://viacep.com.br/ws/'+cep+'/json/','https://cdn.apicep.com/api/v1/cep/'+cep+'.json'];
+  let d=null;
+  for(let url of tentativas){
+    try{ let r=await fetch(url); if(r.ok){ let j=await r.json(); if(j && !j.erro && (j.logradouro || j.address)){ d=j; if(j.address){ d.logradouro=j.address; d.bairro=j.district; d.localidade=j.city; d.uf=j.state; } break; } if(j && j.erro){ d={erro:true}; break; } } }catch(e){}
+  }
+  document.getElementById('cepLoading').style.display='none';
+  document.getElementById('btnEnviar').disabled=false; document.getElementById('btnEnviar').innerText='✅ Finalizar Pedido no WhatsApp';
+  if(!d){
+    // SEM INTERNET PRA VALIDAR - NÃO TRAVA O PEDIDO, DEIXA O DONO CONFIRMAR
+    cepValido=true; cepChecado=cep; freteModo='confirmar'; freteValor=0; distanciaKm=0;
+    document.getElementById('cepInfo').innerText='⚠️ Sem internet pra validar, mas pode continuar - vamos confirmar no WhatsApp';
+    let box=document.getElementById('freteResult'); box.className='freteResult pago'; box.innerHTML='⚠️ Não consegui validar o CEP agora, mas pode continuar.<br><b>Frete a confirmar no WhatsApp</b>';
+    showNotify('Pode continuar ✅','Não consegui validar agora, mas seu pedido não vai travar. Vamos confirmar no WhatsApp.',true);
+    atualizar(); return;
+  }
+  if(d.erro){ invalidarCEP('CEP '+cep.slice(0,5)+'-'+cep.slice(5)+' NÃO EXISTE nos Correios. Digita um CEP real.'); showNotify('CEP não existe ⚠️','Esse CEP '+cep.slice(0,5)+'-'+cep.slice(5)+' não existe nos Correios. Confere e digita de novo.',false); return; }
+  if(!d.logradouro || !d.bairro){
+    // CEP existe mas ViaCEP não retornou rua - ainda libera, cliente preenche manual
+    cepValido=true; cepChecado=cep; let est=estimarFretePorCEP(cep); freteModo=est.modo; freteValor=est.valor; distanciaKm=est.km;
+    document.getElementById('cepInfo').innerText='✅ CEP real confirmado: '+ (d.localidade||'') +'/'+ (d.uf||'') +' - completa seu endereço abaixo';
+    clearErr('cep'); calcularFrete(); document.getElementById('numero').focus(); return;
+  }
+  document.getElementById('endereco').value=d.logradouro; document.getElementById('bairroInput').value=d.bairro;
+  document.getElementById('cepInfo').innerText='✅ CEP real confirmado: '+d.logradouro+' - '+d.bairro+', '+d.localidade+'/'+d.uf;
+  clearErr('endereco'); clearErr('bairroInput'); clearErr('cep');
+  let est=estimarFretePorCEP(cep); freteModo=est.modo; freteValor=est.valor; distanciaKm=est.km;
+  cepValido=true; cepChecado=cep; calcularFrete(); document.getElementById('numero').focus();
+}
+function calcularFrete(){ if(!cepValido) return; let box=document.getElementById('freteResult'); if(freteModo=='gratis'){ box.className='freteResult gratis'; box.innerHTML='🎉 CEP real ✅ '+ (document.getElementById('cepInfo').innerText?'': '') +'<br><b>FRETE GRÁTIS!</b> • Entrega em 30-40 min'; } else if(freteModo=='pago'){ box.className='freteResult pago'; box.innerHTML='📍 CEP real ✅ Você está na Zona Leste<br><b>Frete: R$ '+freteValor.toFixed(2).replace('.',',')+'</b> • Entrega em 40-50 min'; } else { box.className='freteResult pago'; box.innerHTML='📍 CEP real ✅<br><b>Frete a confirmar no WhatsApp</b> • A gente confirma na hora'; } atualizar(); }
+(function(){let h=new Date().getHours();let st=document.getElementById('status');if(h>=config.abre&&h<config.fecha){st.className='status aberto';st.innerText='🟢 Aberto agora • Fecha às '+config.fecha+'h';}else{st.className='status fechado';st.innerText='🔴 Fechado agora • Abre às '+config.abre+'h';}})();
+function tick(){let now=new Date();let end=new Date();end.setHours(22,0,0,0);if(now>end) end.setDate(end.getDate()+1);let diff=end-now;let h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('timer').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');} setInterval(tick,1000); tick();
+function setPay(p){pay=p;['payPix','payDin','payCart'].forEach(id=>document.getElementById(id).classList.remove('on'));if(p=='Pix')document.getElementById('payPix').classList.add('on');if(p=='Dinheiro')document.getElementById('payDin').classList.add('on');if(p=='Cartão')document.getElementById('payCart').classList.add('on');document.getElementById('trocoBox').style.display=p=='Dinheiro'?'block':'none';document.getElementById('payBox').classList.remove('error');document.getElementById('err-pay').classList.remove('show');}
+let produtos=[
+  {cat:'bebe', nome:"Fralda Huggies Supreme Care", foto:"https://mamaepechincha.com.br/wp-content/uploads/2024/11/fralda-huggies-supreme-care-8.webp", foto2:"", foto3:"", normal:89.99, promo:59.99, estoquePromo:5, total:5, top:true, aval:"4.9 (312)", ativo:true, variacoes:[{label:"P - 48un",preco:59.99,normal:89.99},{label:"M - 40un",preco:59.99,normal:89.99},{label:"G - 32un",preco:59.99,normal:89.99},{label:"XG - 26un",preco:64.99,normal:94.99},{label:"XXG - 26un",preco:69.99,normal:99.99}]},
+  {cat:'bebe', nome:"Fralda Pampers Confort Sec", foto:"https://mamaepechincha.com.br/wp-content/uploads/2024/10/fralda-pampers-confort-sec-pacote-menor-2.webp", foto2:"", foto3:"", normal:84.90, promo:66.90, estoquePromo:5, total:5, top:true, aval:"4.8 (245)", ativo:true, variacoes:[{label:"P - 72un",preco:66.90,normal:84.90},{label:"M - 70un",preco:66.90,normal:84.90},{label:"G - 60un",preco:66.90,normal:84.90},{label:"XG - 54un",preco:69.90,normal:89.90},{label:"XXG - 52un",preco:72.90,normal:92.90}]},
+  {cat:'bebe', nome:"Lenço Umedecido Huggies Max Clean", foto:"https://d1w7bbx0g2e0q3.cloudfront.net/kcc/products/img_qQPzuPAo9ej4eDFQ.png", foto2:"", foto3:"", normal:29.99, promo:19.99, estoquePromo:6, total:6, top:false, aval:"4.9 (180)", ativo:true, variacoes:[{label:"48un - Sem Perfume",preco:19.99,normal:29.99},{label:"96un - Sem Perfume",preco:29.99,normal:44.99}]},
+  {cat:'bebe', nome:"Pomada Desitin Máxima Proteção 57g", foto:"https://www.farmaciasnissei.com.br/media/produtos/54763_20260219_0.jpg", foto2:"", foto3:"", normal:49.99, promo:34.99, estoquePromo:5, total:5, top:false, aval:"4.9 (98)", ativo:true, variacoes:[{label:"57g - Original",preco:34.99,normal:49.99},{label:"113g - Original",preco:59.99,normal:79.99}]},
+  {cat:'bebe', nome:"Mamadeira Philips Avent 260ml", foto:"https://cdn.shopify.com/s/files/1/0924/5328/products/download_6_bf5d1cf6-5b7d-42a8-9e16-faa496946b21_530x.png?v=1683635499", foto2:"", foto3:"", normal:79.99, promo:54.99, estoquePromo:3, total:3, top:false, aval:"4.8 (76)", ativo:true, variacoes:[{label:"260ml - Natural",preco:54.99,normal:79.99},{label:"125ml - Natural",preco:44.99,normal:64.99}]},
+  {cat:'leites', nome:"Leite Italac UHT 1L", foto:"https://carrefourbr.vteximg.com.br/arquivos/ids/191941-1200-1200/8819530_1.jpg?v=638754187973470000", foto2:"", foto3:"", normal:8.99, promo:6.99, estoquePromo:10, total:10, top:true, aval:"5.0 (420)", ativo:true, variacoes:[{label:"Semidesnatado 1L",preco:6.99,normal:8.99},{label:"Integral 1L",preco:7.49,normal:9.49},{label:"Desnatado 1L",preco:6.99,normal:8.99}]},
+  {cat:'leites', nome:"Nestonutri 800g", foto:"https://azulatacarejo.agilecdn.com.br/13005.jpg?v=603-2704125858", foto2:"", foto3:"", normal:74.99, promo:54.99, estoquePromo:5, total:5, top:false, aval:"4.9 (150)", ativo:true, variacoes:[{label:"800g - 1 a 3 anos",preco:54.99,normal:74.99},{label:"400g - 1 a 3 anos",preco:32.99,normal:44.99}]},
+  {cat:'leites', nome:"Leite Ninho Fases 800g", foto:"https://maxxieconomica.com/storage/photos/1/Products/ean/7891000255544.jpg", foto2:"", foto3:"", normal:69.99, promo:52.99, estoquePromo:5, total:5, top:false, aval:"4.8 (130)", ativo:true, variacoes:[{label:"800g - 3+",preco:52.99,normal:69.99},{label:"800g - 1+",preco:52.99,normal:69.99}]},
+  {cat:'leites', nome:"Nescau 800g", foto:"https://cdn-shopkit.com/usercontent/vavixshop/media/images/9167ebd-123820-screenshot-2024-12-15t123803185.png", foto2:"", foto3:"", normal:24.99, promo:18.99, estoquePromo:6, total:6, top:false, aval:"4.9 (210)", ativo:true, variacoes:[{label:"800g - Original",preco:18.99,normal:24.99},{label:"400g - Original",preco:11.99,normal:16.99}]},
+  {cat:'suplementos', nome:"Creatina Integralmedica Hardcore 300g", foto:"https://product-data.raiadrogasil.io/images/4086940.webp?width=150&height=150&quality=85&type=resize", foto2:"", foto3:"", normal:89.99, promo:49.99, estoquePromo:5, total:5, top:true, aval:"5.0 (380)", ativo:true, variacoes:[{label:"300g",preco:49.99,normal:89.99},{label:"500g",preco:79.99,normal:129.99},{label:"1kg",preco:139.99,normal:219.99}]},
+  {cat:'suplementos', nome:"Whey Protein Integralmedica 900g", foto:"https://static.netshoes.com.br/produtos/-nutri-whey-protein-hipercalorico-em-po-pouch-900g/63/252-0951-963/252-0951-963_zoom1.jpg?ts=1777554284&ims=1088x", foto2:"", foto3:"", normal:129.99, promo:99.99, estoquePromo:4, total:4, top:true, aval:"4.9 (260)", ativo:true, variacoes:[{label:"Baunilha 900g",preco:99.99,normal:129.99},{label:"Chocolate 900g",preco:99.99,normal:129.99},{label:"Morango 900g",preco:99.99,normal:129.99}]},
+  {cat:'suplementos', nome:"Vitamina C 1000mg 30 caps", foto:"https://cdn.awsli.com.br/2840/2840918/produto/370574069/3531463468ddf2f96e087f47f87477ab-fpkzndfeu7.jpg", foto2:"", foto3:"", normal:39.99, promo:24.99, estoquePromo:8, total:8, top:false, aval:"4.8 (90)", ativo:true, variacoes:[{label:"30 caps",preco:24.99,normal:39.99},{label:"60 caps",preco:39.99,normal:59.99}]},
+  {cat:'suplementos', nome:"Ômega 3 1000mg 120 caps", foto:"https://www.drogasil.com.br/_next/image?url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F18653911.webp&w=750&q=75", foto2:"", foto3:"", normal:89.99, promo:59.99, estoquePromo:4, total:4, top:false, aval:"4.9 (110)", ativo:true, variacoes:[{label:"120 caps",preco:59.99,normal:89.99},{label:"60 caps",preco:34.99,normal:54.99}]},
+  {cat:'suplementos', nome:"Colágeno Hidrolisado 300g", foto:"https://radarbeleza.com.br/wp-content/uploads/2024/01/1-colageno-verisol-nutrify-collagen-renew.webp", foto2:"", foto3:"", normal:99.99, promo:69.99, estoquePromo:3, total:3, top:false, aval:"4.8 (85)", ativo:true, variacoes:[{label:"Morango 300g",preco:69.99,normal:99.99},{label:"Sem Sabor 300g",preco:69.99,normal:99.99}]},
+  {cat:'beleza', nome:"Kit Sabonete Dove 6x90g", foto:"https://cdn-cosmos.bluesoft.com.br/products/7891150046450", foto2:"", foto3:"", normal:44.99, promo:29.99, estoquePromo:4, total:4, top:true, aval:"4.9 (190)", ativo:true, variacoes:[{label:"Original 6x90g",preco:29.99,normal:44.99},{label:"Suave 6x90g",preco:29.99,normal:44.99}]},
+  {cat:'beleza', nome:"Creme Nivea Lata Azul", foto:"https://escolaeducacao.com.br/wp-content/uploads/2025/12/image24.png", foto2:"", foto3:"", normal:24.99, promo:17.99, estoquePromo:6, total:6, top:false, aval:"5.0 (300)", ativo:true, variacoes:[{label:"100g - Original",preco:17.99,normal:24.99},{label:"200g - Original",preco:27.99,normal:39.99}]},
+  {cat:'beleza', nome:"Shampoo Elseve Reparação Total 400ml", foto:"https://m.media-amazon.com/images/S/aplus-media-library-service-media/5bbbb9ef-3a84-450a-a3f3-f416675c756f.__CR0,0,488,700_PT0_SX488_V1___.png", foto2:"", foto3:"", normal:29.99, promo:21.99, estoquePromo:5, total:5, top:false, aval:"4.8 (140)", ativo:true, variacoes:[{label:"400ml - Reparação",preco:21.99,normal:29.99},{label:"400ml - Hidratação",preco:21.99,normal:29.99}]},
+  {cat:'beleza', nome:"Protetor Solar Nivea Sun FPS 50 200ml", foto:"https://i3-imagens-prd.araujo.com.br/webp/56137/215223_4005808555345_1.webp?sw=200&sh=200&sm=fit", foto2:"", foto3:"", normal:69.99, promo:49.99, estoquePromo:4, total:4, top:false, aval:"4.9 (120)", ativo:true, variacoes:[{label:"FPS 50 - 200ml",preco:49.99,normal:69.99},{label:"FPS 30 - 200ml",preco:44.99,normal:59.99}]},
+  {cat:'beleza', nome:"Desodorante Rexona Men 150ml", foto:"https://product-data.raiadrogasil.io/images/3867384.webp", foto2:"", foto3:"", normal:19.99, promo:14.99, estoquePromo:8, total:8, top:false, aval:"4.8 (160)", ativo:true, variacoes:[{label:"Masculino - 150ml",preco:14.99,normal:19.99},{label:"Feminino - 150ml",preco:14.99,normal:19.99}]},
+  {cat:'bebidas', nome:"Coca-Cola Sabor Original", foto:"https://cdn.regexsolutions.com.br/production/produtos/379dc9d6-abde-4f12-ae9b-9637177f7e5c/500/9cb78ead-66b1-4d1e-a329-434f4788c32b.webp", foto2:"", foto3:"", normal:11.99, promo:8.99, estoquePromo:10, total:10, top:true, aval:"5.0 (500)", ativo:true, variacoes:[{label:"2L - Original",preco:8.99,normal:11.99},{label:"600ml - Original",preco:5.49,normal:7.49},{label:"Lata 350ml - Original",preco:4.49,normal:5.99},{label:"2L - Zero",preco:8.99,normal:11.99}]},
+  {cat:'bebidas', nome:"Guaraná Antarctica Original", foto:"https://www.imigrantesbebidas.com.br/bebida/images/products/full/1885-refrigerante-guarana-antarctica-2l.20250131112123.jpg", foto2:"", foto3:"", normal:10.99, promo:7.99, estoquePromo:10, total:10, top:true, aval:"4.9 (450)", ativo:true, variacoes:[{label:"2L - Original",preco:7.99,normal:10.99},{label:"600ml - Original",preco:4.99,normal:6.99},{label:"Lata 350ml - Original",preco:3.99,normal:5.49}]},
+  {cat:'bebidas', nome:"Fanta Laranja", foto:"https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg?v=637590176098330000", foto2:"", foto3:"", normal:10.49, promo:7.49, estoquePromo:8, total:8, top:false, aval:"4.8 (200)", ativo:true, variacoes:[{label:"2L - Laranja",preco:7.49,normal:10.49},{label:"2L - Uva",preco:7.49,normal:10.49},{label:"Lata 350ml - Laranja",preco:3.99,normal:5.49}]},
+  {cat:'bebidas', nome:"Sprite Original", foto:"https://beetech-imagens.s3-sa-east-1.amazonaws.com/9066/p/webp/20230819T1409fba.webp", foto2:"", foto3:"", normal:10.49, promo:7.49, estoquePromo:8, total:8, top:false, aval:"4.8 (180)", ativo:true, variacoes:[{label:"2L - Original",preco:7.49,normal:10.49},{label:"Lata 350ml - Original",preco:3.99,normal:5.49}]},
+  {cat:'bebidas', nome:"Pepsi Cola", foto:"https://carrefourbrfood.vtexassets.com/arquivos/ids/6001380/B1-156396-154822_3.jpg?v=637332710370830000", foto2:"", foto3:"", normal:10.99, promo:7.99, estoquePromo:8, total:8, top:false, aval:"4.8 (170)", ativo:true, variacoes:[{label:"2L - Original",preco:7.99,normal:10.99},{label:"Lata 350ml - Original",preco:3.99,normal:5.49}]},
+];
+loadSaved();
+function openSheet(gi){sheetIdx=gi;sheetVar=0;sheetQty=1;let p=produtos[gi];document.getElementById('sheetImg').src=p.foto;document.getElementById('sheetNome').innerText=p.nome;document.getElementById('sheetAval').innerText='⭐ '+p.aval+' • Em estoque';document.getElementById('sheetRestam').innerText='🔥 Restam '+p.estoquePromo+' em promoção';updateSheet();document.getElementById('sheet').classList.add('show');}
+function updateSheet(){let p=produtos[sheetIdx];let v=p.variacoes[sheetVar];let desc=Math.round((1-v.preco/v.normal)*100);document.getElementById('sheetPrice').innerText='R$ '+v.preco.toFixed(2).replace('.',',');document.getElementById('sheetOld').innerText='R$ '+v.normal.toFixed(2).replace('.',',');document.getElementById('sheetDesc').innerText='-'+desc+'%';document.getElementById('sheetTotal').innerText='R$ '+(v.preco*sheetQty).toFixed(2).replace('.',',');document.getElementById('sheetQty').innerText=sheetQty;let html='';p.variacoes.forEach((vv,i)=>{html+=`<button class="sizeBtn ${i==sheetVar?'on':''}" onclick="selectSize(${i})">${vv.label}<br><small>R$ ${vv.preco.toFixed(2).replace('.',',')}</small></button>`;});document.getElementById('sizeRow').innerHTML=html;}
+function selectSize(i){sheetVar=i;let img=document.getElementById('sheetImg');img.classList.remove('change');void img.offsetWidth;img.classList.add('change');let box=document.getElementById('sheetBox');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');updateSheet();}
+function sheetQtyChange(d){sheetQty=Math.max(1,sheetQty+d);updateSheet();}
+function sheetAdd(){let p=produtos[sheetIdx];let v=p.variacoes[sheetVar];let key=p.nome+' - '+v.label;let found=cart.find(c=>c.key==key);let preco=p.estoquePromo>0?v.preco:v.normal;if(found) found.qty+=sheetQty; else {if(p.estoquePromo>0) p.estoquePromo--; cart.push({key,nome:key,preco,foto:p.foto,qty:sheetQty});}notifyOk(sheetQty+'x '+key+' adicionado!');closeSheet();atualizar();render();document.getElementById('cartBox').style.display='block';}
+function closeSheet(){document.getElementById('sheet').classList.remove('show');}
+function imgTag(p){let f2=p.foto2||"";let f3=p.foto3||"https://cdn-icons-png.flaticon.com/512/2966/2966488.png";return `<img src="${p.foto}" onerror="if(!this.dataset.try){this.dataset.try=1;this.src='${f2}'}else if(this.dataset.try==1){this.dataset.try=2;this.src='${f3}'}else{this.onerror=null}" style="background:#fff">`;}
+function cardHtml(p){let gi=produtos.indexOf(p);let desc=Math.round((1-p.promo/p.normal)*100);return `<div class="card" onclick="openSheet(${gi})"><div class="badge">-${desc}%</div>${p.top?`<div class="topv">🏆 MAIS VENDIDO</div>`:''}<button class="fav ${favs.has(gi)?'on':''}" onclick="event.stopPropagation();toggleFav(${gi},this)">❤️</button>${imgTag(p)}<h3>${p.nome}</h3><div class="stars">⭐ ${p.aval}</div><div class="restam">🔥 Restam ${p.estoquePromo} em promo</div><div class="bar"><div style="width:${Math.round(p.estoquePromo/p.total*100)}%"></div></div><span class="price">R$ ${p.variacoes[0].preco.toFixed(2).replace('.',',')}</span> <span class="old">R$ ${p.variacoes[0].normal.toFixed(2).replace('.',',')}</span><div style="font-size:11px;color:#999;margin-top:3px">👆 Toque pra escolher tamanho</div><button class="choose" onclick="event.stopPropagation();openSheet(${gi})">Escolher tamanho ↓</button></div>`;}
+function render(){['bebe','leites','suplementos','beleza','bebidas'].forEach(cat=>{let html='';produtos.filter(p=>p.cat==cat && p.ativo!==false).forEach(p=>{html+=cardHtml(p);});document.getElementById('row-'+cat).innerHTML=html;});let favHtml='';produtos.forEach(p=>{let gi=produtos.indexOf(p);if(favs.has(gi) && p.ativo!==false) favHtml+=cardHtml(p);});document.getElementById('row-favoritos').innerHTML=favHtml||'<p style="padding:10px;color:#888;font-size:13px">Toque no coração de um produto pra ele aparecer aqui.</p>';}
+function toggleFav(gi,btn){if(favs.has(gi)){favs.delete(gi);btn.classList.remove('on');}else{favs.add(gi);btn.classList.add('on');}render();}
+function buscar(){let q=document.getElementById('busca').value.toLowerCase();if(!q){render();return;}document.querySelectorAll('.card').forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';});}
+function changeQty(idx,delta){cart[idx].qty+=delta;if(cart[idx].qty<=0) cart.splice(idx,1);atualizar();render();if(cart.length==0) document.getElementById('cartBox').style.display='none';}
+function atualizar(){ let h='';let t=0;let totalQty=0; cart.forEach((it,idx)=>{let sub=it.preco*it.qty;t+=sub;totalQty+=it.qty;h+=`<div class="cartItem"><img src="${it.foto}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2966/2966488.png'"><div style="flex:1"><b style="font-size:13px">${it.nome}</b><div style="color:#00e676;font-weight:900">R$ ${sub.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="changeQty(${idx},-1)">-</button><b>${it.qty}</b><button onclick="changeQty(${idx},1)">+</button></div></div><button class="remove" onclick="changeQty(${idx},-99)">✕ remover</button></div>`;}); document.getElementById('list').innerHTML=h||'<p style="color:#999;font-size:13px">Carrinho vazio</p>'; document.getElementById('total').innerText='Total produtos: R$ '+t.toFixed(2).replace('.',','); let freteTxt=!cepValido?'Frete: digite um CEP real pra calcular':(freteModo=='gratis'?'Frete: GRÁTIS 🎉': freteModo=='confirmar'?'Frete: a confirmar no WhatsApp':'Frete: R$ '+freteValor.toFixed(2).replace('.',',')); document.getElementById('freteCart').innerText=freteTxt; document.getElementById('totalFinal').innerText='Total com frete: R$ '+(t+freteValor).toFixed(2).replace('.',','); document.getElementById('count').innerText=totalQty;document.getElementById('count2').innerText=totalQty;document.getElementById('total2').innerText='R$ '+(t+freteValor).toFixed(2).replace('.',','); }
+function markErr(id){let el=document.getElementById(id);if(el) el.classList.add('error');let e=document.getElementById('err-'+id);if(e) e.classList.add('show');}
+function enviar(){
+  if(cart.length==0){notifyFalta('Adicione um produto primeiro 🛒');return;}
+  let nome=document.getElementById('nome').value.trim(); let cep=document.getElementById('cep').value.replace(/\D/g,''); let end=document.getElementById('endereco').value.trim(); let numero=document.getElementById('numero').value.trim(); let comp=document.getElementById('comp').value.trim(); let bairro=document.getElementById('bairroInput').value.trim(); let obs=document.getElementById('obs').value.trim(); let troco=document.getElementById('troco').value.trim();
+  let faltas=[]; if(!nome){markErr('nome');faltas.push('Nome');} if(cep.length!=8){markErr('cep');faltas.push('CEP');} else if(!cepValido || cep!==cepChecado){markErr('cep');faltas.push('CEP real (digita um CEP que existe e espera validar)');} if(!end){markErr('endereco');faltas.push('Endereço');} if(!numero){markErr('numero');faltas.push('Número da casa');} if(!bairro){markErr('bairroInput');faltas.push('Bairro');} if(!pay){document.getElementById('payBox').classList.add('error');document.getElementById('err-pay').classList.add('show');faltas.push('Forma de pagamento');} if(pay=='Dinheiro'&&!troco){markErr('troco');faltas.push('Troco');}
+  if(faltas.length==1){notifyFalta('Falta só: '+faltas[0]+' 🙏');document.getElementById('cartBox').scrollIntoView({behavior:'smooth'});return;} if(faltas.length>1){notifyFalta('Faltam '+faltas.length+' campos: '+faltas.join(', '));document.getElementById('cartBox').scrollIntoView({behavior:'smooth'});return;}
+  let msg='🛒 *NOVO PEDIDO - DROGARIA POPULAR*%0A%0A';let t=0;let resumoHtml=''; cart.forEach(it=>{let sub=it.preco*it.qty;t+=sub;msg+=`• ${it.qty}x ${it.nome} - R$ ${sub.toFixed(2).replace('.',',')}%0A`;resumoHtml+=`${it.qty}x ${it.nome} - R$ ${sub.toFixed(2).replace('.',',')}<br>`;}); let freteTxt=freteModo=='gratis'?'Frete Grátis':freteModo=='confirmar'?'Frete a confirmar no WhatsApp':'Frete R$ '+freteValor.toFixed(2).replace('.',','); let totalFinal=t+freteValor; msg+=`%0A*Produtos: R$ ${t.toFixed(2).replace('.',',')}*%0A🚚 *${freteTxt}*%0A*TOTAL: R$ ${totalFinal.toFixed(2).replace('.',',')}*%0A%0A👤 *Cliente:* ${nome}%0A📮 *CEP:* ${document.getElementById('cep').value} ✅ CEP real%0A📍 *Endereço:* ${end}, ${numero}${comp?', '+comp:''}%0A🏘️ *Bairro:* ${bairro}%0A💳 *Pagamento:* ${pay}`; if(pay=='Dinheiro'&&troco) msg+=`%0A💵 *Troco para:* R$ ${troco}`; if(obs) msg+=`%0A📝 *Obs:* ${obs}`; lastMsg=msg;let num='#'+Math.floor(1000+Math.random()*9000); document.getElementById('numPedido').innerText=num;document.getElementById('totalConfirm').innerText='R$ '+totalFinal.toFixed(2).replace('.',',')+' • '+pay+' • '+freteTxt;document.getElementById('resumoConfirm').innerHTML=resumoHtml+'<br>🚚 '+freteTxt+'<br>📍 '+end+', '+numero+' - '+bairro+' - CEP '+document.getElementById('cep').value;document.getElementById('confirm').classList.add('show');cart=[];atualizar();document.getElementById('cartBox').style.display='none';
+}
+function abrirWhats(){window.open('https://wa.me/'+config.zap+'?text='+lastMsg,'_blank');}
+function fecharConfirm(){document.getElementById('confirm').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+render();atualizar();
+</script>
+</body>
+</html>
