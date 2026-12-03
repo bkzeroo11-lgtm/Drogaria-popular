@@ -461,5 +461,98 @@ render();atualizar();
   if(typeof render==='function') render();
 })();
 </script>
+  <script>
+// CORREÇÃO TOTAL - CADA TAMANHO COM SUA FOTO
+(function(){
+  // FOTO CERTA POR PRODUTO + TAMANHO
+  var F = {
+    // COCA - 2L é garrafa, Lata é lata, 600ml é garrafinha
+    "Coca-Cola Original": {
+      "2L": "https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp",
+      "600ml": "https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800",
+      "Lata 350ml": "https://perola.agilecdn.com.br/7894900010015.jpg"
+    },
+    "Coca-Cola Zero": {
+      "2L": "https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp",
+      "600ml": "https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800",
+      "Lata 350ml": "https://perola.agilecdn.com.br/7894900010015.jpg"
+    },
+    "Coca-Cola": { // nome antigo, se ainda não separou
+      "2L Original": "https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp",
+      "600ml": "https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800",
+      "Lata 350ml": "https://perola.agilecdn.com.br/7894900010015.jpg",
+      "2L Zero": "https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"
+    },
+    "Guaraná Antarctica": {
+      "2L": "https://www.imigrantesbebidas.com.br/bebida/images/products/full/1885-refrigerante-guarana-antarctica-2l.20250131112123.jpg",
+      "Lata 350ml": "https://emporiodoassadoitp.online/__l5e/assets-v1/75d08b8f-bf70-4a98-94ca-b60000706dd5/guarana-lata-branco.png"
+    },
+    "Fanta Laranja": {
+      "2L": "https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png",
+      "600ml": "https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png",
+      "Lata 350ml": "https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png",
+      "2L Laranja": "https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png"
+    },
+    "Fanta Uva": {
+      "2L": "https://static.saipos.com/saipos-estatico/img-items/95233/store_item/3e41c552d8618044f35bd3cd3b586306_41320780.png",
+      "600ml": "https://static.saipos.com/saipos-estatico/img-items/95233/store_item/3e41c552d8618044f35bd3cd3b586306_41320780.png",
+      "Lata 350ml": "https://static.saipos.com/saipos-estatico/img-items/95233/store_item/3e41c552d8618044f35bd3cd3b586306_41320780.png",
+      "2L Uva": "https://static.saipos.com/saipos-estatico/img-items/95233/store_item/3e41c552d8618044f35bd3cd3b586306_41320780.png"
+    },
+    "Monster Original": {
+      "473ml": "https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp",
+      "250ml": "https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp"
+    },
+    "Monster Mango Loco": {
+      "473ml": "https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png",
+      "250ml": "https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png"
+    },
+    "Monster Zero": {
+      "473ml": "https://www.tacaro.pt/imagem/431897",
+      "250ml": "https://www.tacaro.pt/imagem/431897"
+    },
+    // REMÉDIOS SEM IMAGEM
+    "Omeprazol 20mg": {
+      "14caps": "https://panoramafarmaceutico.com.br/wp-content/uploads/2023/03/Omeprazol.png",
+      "28caps": "https://panoramafarmaceutico.com.br/wp-content/uploads/2023/03/Omeprazol.png"
+    },
+    "Dorflex": {
+      "10cp": "https://www.totalfarmapopular.com.br/images/dorflex.png",
+      "20cp": "https://www.totalfarmapopular.com.br/images/dorflex.png"
+    },
+    "Dipirona 500mg": {
+      "10cp": "https://drogariavenancio.vtexassets.com/arquivos/ids/5521243/6190_Z.jpg.jpg?v=639142164167170000",
+      "20cp": "https://drogariavenancio.vtexassets.com/arquivos/ids/5521243/6190_Z.jpg.jpg?v=639142164167170000"
+    },
+    "Paracetamol 750mg": {
+      "10cp": "https://product-data.raiadrogasil.io/images/3813879.webp?width=150&height=150&quality=85&type=resize",
+      "20cp": "https://product-data.raiadrogasil.io/images/3813879.webp?width=150&height=150&quality=85&type=resize"
+    },
+    "Neosaldina": {
+      "10cp": "https://maxxieconomica.com/storage/photos/1/Products/ean/7896094999992.jpg"
+    },
+    "Cystex 24 Drágeas": {
+      "24 drágeas": "https://farma22.vtexassets.com/arquivos/ids/192712/comprar-na-farma22-cystex-24-drageas.png?v=639057093934500000"
+    }
+  };
+
+  var corrigidos = 0, semFoto = [];
+  produtos.forEach(function(p){
+    var mapa = F[p.nome];
+    if(mapa){
+      p.variacoes.forEach(function(v){
+        if(mapa[v.label]){ v.foto = mapa[v.label]; corrigidos++; }
+      });
+      p.foto = p.variacoes[0].foto;
+    }
+    // Checa se ainda tem foto vazia
+    p.variacoes.forEach(function(v){ if(!v.foto) semFoto.push(p.nome+" - "+v.label); });
+  });
+
+  try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
+  if(typeof render==='function') render();
+  alert("Corrigido: "+corrigidos+" fotos.\nSe ainda faltar: "+(semFoto.length? semFoto.join(", ") : "nenhuma"));
+})();
+  </script>
 </body>
 </html>
