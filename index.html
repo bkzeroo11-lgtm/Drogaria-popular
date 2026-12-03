@@ -309,6 +309,107 @@ render();atualizar();
   if(typeof render==='function') render();
   alert('Fotos corrigidas! Fanta Uva, Dorflex, Cystex e Dipirona');
 })();
+</script><style>
+/* ROLAGEM PRO LADO DE NOVO */
+.grid{display:flex!important;gap:12px!important;overflow-x:auto!important;padding:4px 2px 14px!important;scroll-snap-type:x mandatory}
+.grid::-webkit-scrollbar{display:none}
+.card{min-width:200px!important;max-width:200px!important;flex-shrink:0!important;scroll-snap-align:start}
+@media(min-width:700px){.card{min-width:220px!important;max-width:220px!important}}
+</style>
+<script>
+// SEPARA SABOR - NÃO MISTURA MAIS
+(function(){
+  function novoProduto(base, nomeNovo, variacoes){
+    return {cat:base.cat, nome:nomeNovo, foto:variacoes[0].foto, normal:variacoes[0].normal, promo:variacoes[0].preco, aval:base.aval, ativo:true, variacoes:variacoes};
+  }
+  function acha(nome){ return produtos.find(function(p){return p.nome===nome}); }
+  var lista = [];
+
+  produtos.forEach(function(p){
+    // --- FANTA: separa Laranja / Uva ---
+    if(p.nome==="Fanta Laranja"){
+      lista.push(novoProduto(p, "Fanta Laranja", [
+        {label:"2L", preco:7.49, normal:7.49, foto:"https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg"},
+        {label:"600ml", preco:5.49, normal:5.49, foto:"https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg"},
+        {label:"Lata 350ml", preco:3.99, normal:3.99, foto:"https://carrefourbr.vteximg.com.br/arquivos/ids/18900713-1200-1200/fanta-laranja-2-litros-1.jpg"}
+      ]));
+      lista.push(novoProduto(p, "Fanta Uva", [
+        {label:"2L", preco:7.49, normal:7.49, foto:"https://bomsucesso.pedidu.app/uploads/product-8883715882.png"},
+        {label:"600ml", preco:5.49, normal:5.49, foto:"https://bomsucesso.pedidu.app/uploads/product-8883715882.png"},
+        {label:"Lata 350ml", preco:3.99, normal:3.99, foto:"https://bomsucesso.pedidu.app/uploads/product-8883715882.png"}
+      ]));
+      return;
+    }
+    // --- MONSTER: separa Original / Mango / Zero ---
+    if(p.nome==="Monster Energy 473ml"){
+      lista.push(novoProduto(p, "Monster Original", [
+        {label:"473ml", preco:9.99, normal:9.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7892840810006"},
+        {label:"250ml", preco:7.99, normal:7.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7892840810006"}
+      ]));
+      lista.push(novoProduto(p, "Monster Mango Loco", [
+        {label:"473ml", preco:9.99, normal:9.99, foto:"https://bomsucesso.pedidu.app/uploads/product-8883715882.png"},
+        {label:"250ml", preco:7.99, normal:7.99, foto:"https://bomsucesso.pedidu.app/uploads/product-8883715882.png"}
+      ]));
+      // Mango usa foto laranja - troca pela certa abaixo
+      lista[lista.length-1].variacoes.forEach(function(v){ v.foto="https://cdn-cosmos.bluesoft.com.br/products/7892840810006"; });
+      lista.push(novoProduto(p, "Monster Zero", [
+        {label:"473ml", preco:9.99, normal:9.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7892840810006"},
+        {label:"250ml", preco:7.99, normal:7.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7892840810006"}
+      ]));
+      return;
+    }
+    // --- COCA: separa Original / Zero ---
+    if(p.nome==="Coca-Cola"){
+      lista.push(novoProduto(p, "Coca-Cola Original", [
+        {label:"2L", preco:8.99, normal:8.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"},
+        {label:"600ml", preco:5.49, normal:5.49, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"},
+        {label:"Lata 350ml", preco:4.49, normal:4.49, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"}
+      ]));
+      lista.push(novoProduto(p, "Coca-Cola Zero", [
+        {label:"2L", preco:8.99, normal:8.99, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"},
+        {label:"600ml", preco:5.49, normal:5.49, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"},
+        {label:"Lata 350ml", preco:4.49, normal:4.49, foto:"https://cdn-cosmos.bluesoft.com.br/products/7894900010015"}
+      ]));
+      return;
+    }
+    // --- RED BULL: separa Original / Sem Açúcar ---
+    if(p.nome==="Red Bull 250ml"){
+      lista.push(novoProduto(p, "Red Bull Original", [{label:"250ml", preco:10.99, normal:10.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "Red Bull Sem Açúcar", [{label:"250ml", preco:10.99, normal:10.99, foto:p.variacoes[0].foto}]));
+      return;
+    }
+    // --- TNT: separa Original / Açaí ---
+    if(p.nome==="TNT Energy 473ml"){
+      lista.push(novoProduto(p, "TNT Original", [{label:"473ml", preco:7.99, normal:7.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "TNT Açaí", [{label:"473ml", preco:7.99, normal:7.99, foto:p.variacoes[1] ? p.variacoes[1].foto : p.variacoes[0].foto}]));
+      return;
+    }
+    // --- PRUDENCE / JONTEX: sabor já era tamanho, mantém mas separa ---
+    if(p.nome==="Preservativo Prudence"){
+      lista.push(novoProduto(p, "Prudence Original", [{label:"3un", preco:9.99, normal:9.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "Prudence Ultra Fino", [{label:"3un", preco:11.99, normal:11.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "Prudence Intense", [{label:"6un", preco:16.99, normal:16.99, foto:p.variacoes[0].foto}]));
+      return;
+    }
+    // --- RESTO: mantém do jeito que tá (tamanho é tamanho mesmo) ---
+    // Fralda P/M/G, Dipirona 10/20cp, Whey Baunilha/Chocolate? Whey separa também:
+    if(p.nome==="Whey 900g"){
+      lista.push(novoProduto(p, "Whey Baunilha 900g", [{label:"900g", preco:99.99, normal:99.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "Whey Chocolate 900g", [{label:"900g", preco:99.99, normal:99.99, foto:p.variacoes[1].foto}]));
+      return;
+    }
+    if(p.nome==="Bis 126g"){
+      lista.push(novoProduto(p, "Bis Original 126g", [{label:"126g", preco:12.99, normal:12.99, foto:p.variacoes[0].foto}]));
+      lista.push(novoProduto(p, "Bis Branco 126g", [{label:"126g", preco:12.99, normal:12.99, foto:p.variacoes[0].foto}]));
+      return;
+    }
+    lista.push(p);
+  });
+
+  produtos = lista;
+  try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
+  if(typeof render==='function') render();
+})();
 </script>
 </body>
 </html>
