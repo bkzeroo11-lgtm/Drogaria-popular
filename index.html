@@ -265,6 +265,10 @@ cart=[];limparCarrinhoSalvo();atualizar();cartBox.style.display='none';
 function abrirWhats(){window.open('https://wa.me/'+config.zap+'?text='+lastMsg,'_blank')}
 function fecharConfirm(){confirm.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
 render();atualizar();
+</script><script>
+function renderAdmin(){let q=(buscaAdmin.value||'').toLowerCase();let h='';produtos.forEach((p,i)=>{if(q&&!p.nome.toLowerCase().includes(q))return;h+='<div class="adminProd"><img src="'+(p.variacoes[0].foto||p.foto)+'"><div style="flex:1"><b>'+p.nome+'</b>';p.variacoes.forEach((v,vi)=>{h+='<div style="background:#fff;border:1px solid #eee;border-radius:10px;padding:8px;margin:6px 0"><b>'+v.label+'</b><div style="display:flex;gap:6px;margin-top:6px"><div style="flex:1"><label style="font-size:11px">Preço que vende</label><input type="number" step="0.01" value="'+v.preco+'" onchange="editVarPreco('+i+','+vi+',this.value)"></div><div style="flex:1"><label style="font-size:11px">Preço riscado</label><input type="number" step="0.01" value="'+v.normal+'" onchange="editVarNormal('+i+','+vi+',this.value)"></div></div><div style="display:flex;gap:6px;margin-top:6px"><img src="'+(v.foto||p.foto)+'" style="width:40px;height:40px;object-fit:contain"><input value="'+(v.foto||'')+'" placeholder="Link foto" onchange="editVarFoto('+i+','+vi+',this.value)"></div></div>'});h+='<button class="btnSmall '+(p.ativo===false?'btnRed':'btnGreen')+'" onclick="toggleProd('+i+')">'+(p.ativo===false?'Desligado':'Ligado')+'</button> <button class="btnSmall btnRed" onclick="delProd('+i+')">Apagar</button></div></div>'});listaAdmin.innerHTML=h;totalProds.innerText=produtos.length}
+function editVarPreco(i,vi,v){produtos[i].variacoes[vi].preco=parseFloat(v)||0;saveAll();render();showNotify('Preço salvo ✅','Novo preço: R$ '+parseFloat(v).toFixed(2),true)}
+function editVarNormal(i,vi,v){produtos[i].variacoes[vi].normal=parseFloat(v)||0;saveAll();render();showNotify('Preço riscado salvo ✅','Atualizado!',true)}
 </script>
 </body>
 </html>
