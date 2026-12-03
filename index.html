@@ -7,72 +7,70 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui}
-body{background:#FFF8F0;color:#221407;padding-bottom:110px}
-.top{background:#221407;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.top b{font-family:Fraunces,serif;font-size:22px}
+body{background:#FFF8F0;color:#221407;padding-bottom:110px;overflow-x:hidden}
+.top{background:#221407;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;gap:10px}
+.top b{font-family:Fraunces,serif;font-size:21px;line-height:1;white-space:nowrap}
 .top b span{color:#FFC53D}
-.top .menu{display:flex;gap:14px;font-size:13px;overflow-x:auto}
-.top .menu a{color:#fff;text-decoration:none;white-space:nowrap;opacity:.9}
-.top .cta{background:#FFC53D;color:#221407;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;border:0;cursor:pointer}
-/* HERO estilo Cacau Show */
-.hero{background:#221407;color:#fff;padding:28px 16px 32px;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+.top .cta{background:#FFC53D;color:#221407;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;border:0;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.menuBar{background:#221407;padding:0 16px 12px;display:flex;gap:18px;overflow-x:auto;position:sticky;top:52px;z-index:19}
+.menuBar a{color:#fff;text-decoration:none;white-space:nowrap;font-size:13px;opacity:.9}
+.hero{background:#221407;color:#fff;padding:20px 16px 28px;border-radius:0 0 28px 28px}
 .hero small{color:#FFC53D;font-weight:800;letter-spacing:1px;font-size:12px;text-transform:uppercase}
-.hero h1{font-family:Fraunces,serif;font-size:38px;line-height:.95;margin:10px 0}
+.hero h1{font-family:Fraunces,serif;font-size:36px;line-height:.95;margin:10px 0}
 .hero h1 i{color:#FFC53D;font-family:Fraunces,serif}
-.hero p{opacity:.85;font-size:14px;line-height:1.5;max-width:320px}
-.hero .btns{display:flex;gap:10px;margin-top:16px}
+.hero p{opacity:.85;font-size:14px;line-height:1.5}
+.hero .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .hero .btns button{padding:13px 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer}
 .btnAmarelo{background:#FFC53D}
 .btnBorda{background:transparent;color:#fff;border:1px solid #fff!important}
-.hero img{width:100%;height:210px;object-fit:cover;border-radius:20px;margin-top:18px}
+.hero img{width:100%;height:190px;object-fit:cover;border-radius:20px;margin-top:16px;display:block}
 .busca{padding:14px 16px}
 .busca input{width:100%;padding:14px 16px;border:1px solid #E8D9C8;border-radius:999px;font-size:15px;background:#fff}
-/* CATEGORIAS estilo Cacau Show */
 h2{padding:10px 16px;font-family:Fraunces,serif;font-size:26px;line-height:1}
 h2 span{color:#B85C00}
 .sub{padding:0 16px 10px;font-size:13px;color:#7a6a5c}
 .catsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px}
-.catCard{border-radius:20px;padding:16px;min-height:150px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
-.catCard b{font-family:Fraunces,serif;font-size:22px;display:block;line-height:1}
+.catCard{border-radius:20px;padding:16px;min-height:140px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.catCard b{font-family:Fraunces,serif;font-size:21px;display:block;line-height:1}
 .catCard small{display:block;margin-top:4px;opacity:.9;font-size:12px}
-.catCard .explorar{background:#fff;color:#111;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block;margin-top:12px}
-.catCard img{position:absolute;right:6px;bottom:6px;width:90px;height:90px;object-fit:cover;border-radius:14px}
-.c1{background:#C1272D}.c2{background:#E86AA0}.c3{background:#0E7A4B}.c4{background:#B86A1A}.c5{background:#6B2F1A}.c6{background:#E8A800;color:#221407!important}
-/* PRODUTOS */
+.catCard .explorar{background:#fff;color:#111;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block;margin-top:12px;position:relative;z-index:2}
+.catCard img{position:absolute;right:6px;bottom:6px;width:82px;height:82px;object-fit:cover;border-radius:14px;z-index:1}
+.c1{background:#C1272D}.c3{background:#0E7A4B}.c5{background:#6B2F1A}.c6{background:#E8A800;color:#221407!important}
 .sec{padding:14px 0 0}
-.grid{display:flex;gap:12px;overflow-x:auto;padding:6px 16px 16px;scroll-snap-type:x mandatory}
-.grid::-webkit-scrollbar{display:none}
-.card{min-width:205px;max-width:205px;background:#fff;border-radius:20px;overflow:hidden;flex-shrink:0;scroll-snap-align:start;border:1px solid #F0E2D0}
-.card img{width:100%;height:175px;object-fit:cover;background:#fff}
-.card .p{padding:12px}
-.card h3{font-size:15px;line-height:1.2;min-height:36px}
-.card .preco{color:#0B7A3E;font-weight:900;font-size:18px;margin-top:6px}
-.card .ant{font-size:12px;color:#999;text-decoration:line-through}
-.var{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.var button{padding:6px 10px;border:1px solid #ddd;background:#fff;border-radius:999px;font-size:12px;cursor:pointer}
+.grid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 16px;width:100%}
+.card{width:100%!important;min-width:0!important;max-width:none!important;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #F0E2D0;display:flex;flex-direction:column}
+.card img{width:100%;height:150px;object-fit:contain;background:#fff;padding:8px;display:block}
+.card .p{padding:10px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:14px;line-height:1.2;min-height:34px;overflow:hidden}
+.card .preco{color:#0B7A3E;font-weight:900;font-size:17px;margin-top:6px}
+.var{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.var button{padding:6px 8px;border:1px solid #ddd;background:#fff;border-radius:999px;font-size:11px;cursor:pointer;flex:1;white-space:nowrap}
 .var button.on{background:#221407;color:#fff}
-.add{width:100%;margin-top:10px;background:#221407;color:#fff;border:0;padding:12px;border-radius:999px;font-weight:800;cursor:pointer}
-/* MONTE SUA CAIXA */
+.add{width:100%;padding:11px;border-radius:999px;font-weight:800;cursor:pointer;background:#221407;color:#fff;border:0;margin-top:10px;font-size:13px}
 .monte{margin:16px;background:#FFF0D6;border-radius:24px;padding:18px;border:2px dashed #E8A800}
 .monte h3{font-family:Fraunces,serif;font-size:24px}
 .monte p{font-size:13px;color:#6b5a4a;margin:6px 0 12px}
 .monteBox{background:#221407;color:#fff;border-radius:16px;padding:14px}
 .monteBox .slots{display:flex;gap:8px;flex-wrap:wrap}
-.slot{width:52px;height:52px;border-radius:12px;background:#3a2a1e;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px}
+.slot{width:48px;height:48px;border-radius:12px;background:#3a2a1e;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:18px}
 .slot img{width:100%;height:100%;object-fit:cover}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;background:#221407;color:#fff;border-radius:999px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;z-index:20;cursor:pointer;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 body.checkout-aberto .bar{display:none!important}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30;align-items:flex-end;justify-content:center}
 .modal.aberto{display:flex}
-.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 30px}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 40px}
 .close{float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px;cursor:pointer}
 .item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
 .item img{width:56px;height:56px;object-fit:cover;border-radius:12px}
 .item .q{display:flex;gap:8px;align-items:center;margin-top:6px}
 .item .q button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:#221407}
 input.erro{border-color:#e11d48}
+.pagOpts{display:flex;gap:8px;flex-wrap:wrap}
+.pagOpts button{flex:1;min-width:90px;padding:13px 8px;border:1px solid #ddd;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
+.pagOpts button.on{background:#221407;color:#fff;border-color:#221407}
 .resumo{background:#FFF8F0;padding:12px;border-radius:12px;margin-top:14px;font-size:14px;line-height:1.6}
 .btnZap{width:100%;background:#25D366;color:#fff;border:0;padding:16px;border-radius:999px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
 .btnCont{width:100%;background:#221407;color:#fff;border:0;padding:13px;border-radius:999px;margin-top:10px;cursor:pointer}
@@ -80,8 +78,8 @@ input.erro{border-color:#e11d48}
 </style>
 </head>
 <body>
-<div class="top"><b>Drogaria <span>Popular</span></b><div class="menu"><a href="#cats">Categorias</a><a href="#monte">Monte seu Kit</a><a href="#lista">Produtos</a></div><button class="cta" onclick="abrirCarrinho()">🛒 Ver pedido</button></div>
-
+<div class="top"><b>Drogaria <span>Popular</span></b><button class="cta" onclick="abrirCarrinho()">🛒 Ver pedido</button></div>
+<div class="menuBar"><a href="#cats">Categorias</a><a href="#monte">Monte seu Kit</a><a href="#lista">Produtos</a><a href="#lista">Remédios</a><a href="#lista">Bebidas</a></div>
 <div class="hero">
 <small>Entrega rápida • Frete Grátis</small>
 <h1>O mundo da sua <i>saúde</i> em um só lugar.</h1>
@@ -89,47 +87,42 @@ input.erro{border-color:#e11d48}
 <div class="btns"><button class="btnAmarelo" onclick="document.getElementById('lista').scrollIntoView({behavior:'smooth'})">Pedir agora →</button><button class="btnBorda" onclick="document.getElementById('monte').scrollIntoView({behavior:'smooth'})">Montar meu kit</button></div>
 <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80" alt="Drogaria">
 </div>
-
 <div class="busca"><input id="busca" placeholder="🔍 Buscar: Coca, Dorflex, Omeprazol..." oninput="render()"></div>
-
 <h2>Um mundo de <span>sabores e saúde</span><br>pra você explorar</h2>
 <div class="sub">Toque numa categoria pra filtrar</div>
 <div class="catsGrid" id="cats"></div>
-
 <div class="monte" id="monte">
 <h3>Monte sua cesta com 6 itens</h3>
-<p>Toque em qualquer produto abaixo pra ir montando sua cesta. Quando completar 6, você ganha frete grátis + prioridade.</p>
+<p>Toque em qualquer produto abaixo pra ir montando sua cesta.</p>
 <div class="monteBox"><b>Sua cesta</b><div class="slots" id="slots"></div><div id="monteTotal" style="margin-top:10px;font-weight:800">0 de 6 itens • R$ 0,00</div><button class="btnAmarelo" style="margin-top:10px;padding:11px 16px;border-radius:999px;border:0;font-weight:800;cursor:pointer" onclick="finalizarMonte()">Finalizar cesta →</button></div>
 </div>
-
 <div id="lista"></div>
-
 <div class="bar" id="bar" onclick="abrirCarrinho()">Ver pedido • <span id="barQtd">0</span> • R$ <span id="barTotal">0,00</span> →</div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-
 <script>
 const WHATS="5511987654321";
 const produtos=[
-{cat:"Bebidas",nome:"Coca-Cola Original",aval:"4.9",variacoes:[{label:"2L",preco:8.99,normal:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,normal:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,normal:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
-{cat:"Bebidas",nome:"Coca-Cola Zero",aval:"4.8",variacoes:[{label:"2L",preco:8.99,normal:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,normal:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,normal:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
-{cat:"Bebidas",nome:"Fanta Laranja",aval:"4.8",variacoes:[{label:"2L",preco:7.49,normal:7.49,foto:"https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png"},{label:"600ml",preco:5.49,normal:5.49,foto:"https://duisktnou8b89.cloudfront.net/img/items/673df963deee6.jpeg"},{label:"Lata 350ml",preco:3.99,normal:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
-{cat:"Bebidas",nome:"Fanta Uva",aval:"4.8",variacoes:[{label:"2L",preco:7.49,normal:7.49,foto:"https://assets.ibecom.com.br/ib.item.image.large/l-b792cdb8d5394bf09df18555e41931b6.jpeg"},{label:"600ml",preco:5.49,normal:5.49,foto:"https://www.sondadelivery.com.br/img.aspx/sku/87378/530/7894900053630_1.jpg"},{label:"Lata 350ml",preco:3.99,normal:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
-{cat:"Bebidas",nome:"Guaraná Antarctica",aval:"4.9",variacoes:[{label:"2L",preco:7.99,normal:7.99,foto:"https://www.imigrantesbebidas.com.br/bebida/images/products/full/1885-refrigerante-guarana-antarctica-2l.20250131112123.jpg"},{label:"Lata 350ml",preco:4.49,normal:4.49,foto:"https://emporiodoassadoitp.online/__l5e/assets-v1/75d08b8f-bf70-4a98-94ca-b60000706dd5/guarana-lata-branco.png"}]},
-{cat:"Energéticos",nome:"Monster Original",aval:"4.9",variacoes:[{label:"473ml",preco:9.99,normal:9.99,foto:"https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp"}]},
-{cat:"Energéticos",nome:"Monster Mango Loco",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,normal:9.99,foto:"https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png"}]},
-{cat:"Energéticos",nome:"Monster Zero",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,normal:9.99,foto:"https://www.tacaro.pt/imagem/431897"}]},
-{cat:"Energéticos",nome:"Red Bull Original",aval:"4.9",variacoes:[{label:"250ml",preco:10.99,normal:10.99,foto:"https://cdn.vendizap.com/vendizap-produtos-thumbs/0401b7dae3d3c0f39edc3a0692e8a9cd.jpg"}]},
-{cat:"Remédios",nome:"Omeprazol 20mg",aval:"4.9",variacoes:[{label:"28 cápsulas",preco:14.99,normal:14.99,foto:"https://panoramafarmaceutico.com.br/wp-content/uploads/2023/03/Omeprazol.png"}]},
-{cat:"Remédios",nome:"Dorflex",aval:"4.9",variacoes:[{label:"10 comprimidos",preco:12.99,normal:12.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"},{label:"20 comprimidos",preco:19.99,normal:19.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"}]},
-{cat:"Remédios",nome:"Dipirona 500mg",aval:"4.8",variacoes:[{label:"10 comprimidos",preco:6.99,normal:6.99,foto:"https://drogariavenancio.vtexassets.com/arquivos/ids/5521243/6190_Z.jpg.jpg?v=639142164167170000"}]},
-{cat:"Remédios",nome:"Paracetamol 750mg",aval:"4.8",variacoes:[{label:"20 comprimidos",preco:11.99,normal:11.99,foto:"https://product-data.raiadrogasil.io/images/3813879.webp?width=300&height=300&quality=85&type=resize"}]},
-{cat:"Remédios",nome:"Cystex 24 Drágeas",aval:"4.7",variacoes:[{label:"24 drágeas",preco:24.99,normal:24.99,foto:"https://farma22.vtexassets.com/arquivos/ids/192712/comprar-na-farma22-cystex-24-drageas.png?v=639057093934500000"}]},
-{cat:"Remédios",nome:"Neosaldina",aval:"4.8",variacoes:[{label:"10 drágeas",preco:14.99,normal:14.99,foto:"https://maxxieconomica.com/storage/photos/1/Products/ean/7896094999992.jpg"}]}
+{cat:"Bebidas",nome:"Coca-Cola Original",aval:"4.9",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
+{cat:"Bebidas",nome:"Coca-Cola Zero",aval:"4.8",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
+{cat:"Bebidas",nome:"Fanta Laranja",aval:"4.8",variacoes:[{label:"2L",preco:7.49,foto:"https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png"},{label:"600ml",preco:5.49,foto:"https://duisktnou8b89.cloudfront.net/img/items/673df963deee6.jpeg"},{label:"Lata 350ml",preco:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
+{cat:"Bebidas",nome:"Fanta Uva",aval:"4.8",variacoes:[{label:"2L",preco:7.49,foto:"https://assets.ibecom.com.br/ib.item.image.large/l-b792cdb8d5394bf09df18555e41931b6.jpeg"},{label:"600ml",preco:5.49,foto:"https://www.sondadelivery.com.br/img.aspx/sku/87378/530/7894900053630_1.jpg"},{label:"Lata 350ml",preco:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
+{cat:"Bebidas",nome:"Guaraná Antarctica",aval:"4.9",variacoes:[{label:"2L",preco:7.99,foto:"https://www.imigrantesbebidas.com.br/bebida/images/products/full/1885-refrigerante-guarana-antarctica-2l.20250131112123.jpg"},{label:"Lata 350ml",preco:4.49,foto:"https://emporiodoassadoitp.online/__l5e/assets-v1/75d08b8f-bf70-4a98-94ca-b60000706dd5/guarana-lata-branco.png"}]},
+{cat:"Energéticos",nome:"Monster Original",aval:"4.9",variacoes:[{label:"473ml",preco:9.99,foto:"https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp"}]},
+{cat:"Energéticos",nome:"Monster Mango Loco",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,foto:"https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png"}]},
+{cat:"Energéticos",nome:"Monster Zero",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,foto:"https://www.tacaro.pt/imagem/431897"}]},
+{cat:"Energéticos",nome:"Red Bull Original",aval:"4.9",variacoes:[{label:"250ml",preco:10.99,foto:"https://cdn.vendizap.com/vendizap-produtos-thumbs/0401b7dae3d3c0f39edc3a0692e8a9cd.jpg"}]},
+{cat:"Remédios",nome:"Omeprazol 20mg",aval:"4.9",variacoes:[{label:"28 cápsulas",preco:14.99,foto:"https://panoramafarmaceutico.com.br/wp-content/uploads/2023/03/Omeprazol.png"}]},
+{cat:"Remédios",nome:"Dorflex",aval:"4.9",variacoes:[{label:"10 comprimidos",preco:12.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"},{label:"20 comprimidos",preco:19.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"}]},
+{cat:"Remédios",nome:"Dipirona 500mg",aval:"4.8",variacoes:[{label:"10 comprimidos",preco:6.99,foto:"https://drogariavenancio.vtexassets.com/arquivos/ids/5521243/6190_Z.jpg.jpg?v=639142164167170000"}]},
+{cat:"Remédios",nome:"Paracetamol 750mg",aval:"4.8",variacoes:[{label:"20 comprimidos",preco:11.99,foto:"https://product-data.raiadrogasil.io/images/3813879.webp?width=300&height=300&quality=85&type=resize"}]},
+{cat:"Remédios",nome:"Cystex 24 Drágeas",aval:"4.7",variacoes:[{label:"24 drágeas",preco:24.99,foto:"https://farma22.vtexassets.com/arquivos/ids/192712/comprar-na-farma22-cystex-24-drageas.png?v=639057093934500000"}]},
+{cat:"Remédios",nome:"Neosaldina",aval:"4.8",variacoes:[{label:"10 drágeas",preco:14.99,foto:"https://maxxieconomica.com/storage/photos/1/Products/ean/7896094999992.jpg"}]}
 ];
 let catAtual="Todos";
 let carrinho=JSON.parse(localStorage.getItem("carrinho_popular")||"[]");
 let cesta=[];
 let sel={}; produtos.forEach((p,i)=>sel[i]=0);
+let pagamento="Pix";
 function fmt(v){return v.toFixed(2).replace(".",",");}
 function salvar(){localStorage.setItem("carrinho_popular",JSON.stringify(carrinho));atualizarBar();}
 const catInfo={Bebidas:{cls:"c1",desc:"Geladas pra agora",img:produtos[0].variacoes[0].foto},Energéticos:{cls:"c3",desc:"Energia na hora",img:produtos[5].variacoes[0].foto},Remédios:{cls:"c5",desc:"Cuidado completo",img:produtos[9].variacoes[0].foto}};
@@ -144,7 +137,7 @@ const itens=produtos.map((p,i)=>({p,i})).filter(x=>x.p.cat===cat&&x.p.nome.toLow
 if(!itens.length)return;
 html+=`<div class="sec"><h2>${cat}</h2><div class="grid">`+itens.map(({p,i})=>{
 const v=p.variacoes[sel[i]];
-return `<div class="card"><img src="${v.foto}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x400?text=${encodeURIComponent(p.nome)}'"><div class="p"><h3>${p.nome}</h3><div style="font-size:12px;color:#888">⭐ ${p.aval}</div><div class="preco">R$ ${fmt(v.preco)}</div><div class="var">${p.variacoes.map((vv,vi)=>`<button class="${vi===sel[i]?'on':''}" onclick="event.stopPropagation();sel[${i}]=${vi};render()">${vv.label}</button>`).join("")}</div><button class="add" onclick="add(${i});addCesta(${i})">+ Adicionar</button></div></div>`;
+return `<div class="card"><img src="${v.foto}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x400?text=${encodeURIComponent(p.nome)}'"><div class="p"><h3>${p.nome}</h3><div style="font-size:12px;color:#888">⭐ ${p.aval}</div><div class="preco">R$ ${fmt(v.preco)}</div><div class="var">${p.variacoes.map((vv,vi)=>`<button class="${vi===sel[i]?'on':''}" onclick="sel[${i}]=${vi};render()">${vv.label}</button>`).join("")}</div><button class="add" onclick="add(${i});addCesta(${i})">+ Adicionar</button></div></div>`;
 }).join("")+`</div></div>`;
 });
 document.getElementById("lista").innerHTML=html||`<div class="vazio">Nenhum produto encontrado.</div>`;
@@ -155,11 +148,12 @@ function renderCesta(){let slots="";for(let k=0;k<6;k++){slots+=`<div class="slo
 function finalizarMonte(){if(!cesta.length){alert("Adicione um produto na cesta primeiro");return;}abrirCarrinho();}
 function add(i){const p=produtos[i];const v=p.variacoes[sel[i]];const achou=carrinho.find(x=>x.nome===p.nome&&x.label===v.label);if(achou)achou.qtd++;else carrinho.push({nome:p.nome,label:v.label,preco:v.preco,foto:v.foto,qtd:1});salvar();}
 function atualizarBar(){const q=carrinho.reduce((s,x)=>s+x.qtd,0);const t=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);document.getElementById("barQtd").textContent=q;document.getElementById("barTotal").textContent=fmt(t);document.getElementById("bar").style.display=q?"flex":"none";}
+function escolherPag(v,btn){pagamento=v;document.querySelectorAll(".pagOpts button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
 function abrirCarrinho(){
 document.body.classList.add("checkout-aberto");
 let total=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);
 let itens=carrinho.length?carrinho.map((x,idx)=>`<div class="item"><img src="${x.foto}"><div style="flex:1"><b>${x.nome}</b><div style="font-size:13px;color:#666">${x.label} • R$ ${fmt(x.preco)}</div><div class="q"><button onclick="mudar(${idx},-1)">-</button><b>${x.qtd}</b><button onclick="mudar(${idx},1)">+</button><button onclick="remover(${idx})" style="color:#e11d48;border:0;background:none;cursor:pointer;margin-left:8px">Remover</button></div></div><b>R$ ${fmt(x.preco*x.qtd)}</b></div>`).join(""):`<div class="vazio">Seu carrinho está vazio.<br>Adicione um produto para continuar.</div>`;
-document.getElementById("sheet").innerHTML=`<button class="close" onclick="fechar()">✕ Fechar</button><h2 style="padding:0">🛒 Seu Pedido</h2><div style="margin-top:12px">${itens}</div>${carrinho.length?`<div class="resumo"><b>Subtotal:</b> R$ ${fmt(total)}<br><b>Frete:</b> Grátis<br><b>Total:</b> R$ ${fmt(total)}</div><label>Nome completo *</label><input id="fNome" placeholder="Ex: Maria Silva Santos"><label>CEP *</label><input id="fCep" placeholder="00000-000" maxlength="9" oninput="mascaraCep(this)" onblur="buscarCep()"><label>Endereço *</label><input id="fEnd" placeholder="Rua, Avenida..."><label>Número *</label><input id="fNum" placeholder="123"><label>Complemento</label><input id="fComp" placeholder="Apto, Bloco (opcional)"><label>Forma de pagamento *</label><select id="fPag"><option>Pix</option><option>Dinheiro</option><option>Cartão na entrega</option></select><label>Observação</label><textarea id="fObs" rows="2" placeholder="Ex: Troco para R$ 50, tocar interfone..."></textarea><button class="btnZap" onclick="finalizar()">✅ Finalizar no WhatsApp</button><button class="btnCont" onclick="fechar()">Continuar comprando</button>`:``}`;
+document.getElementById("sheet").innerHTML=`<button class="close" onclick="fechar()">✕ Fechar</button><h2 style="padding:0">🛒 Seu Pedido</h2><div style="margin-top:12px">${itens}</div>${carrinho.length?`<div class="resumo"><b>Subtotal:</b> R$ ${fmt(total)}<br><b>Frete:</b> Grátis<br><b>Total:</b> R$ ${fmt(total)}</div><label>Nome completo *</label><input id="fNome" placeholder="Ex: Maria Silva Santos"><label>CEP *</label><input id="fCep" placeholder="00000-000" maxlength="9" oninput="mascaraCep(this)" onblur="buscarCep()"><label>Endereço *</label><input id="fEnd" placeholder="Rua, Avenida..."><label>Número *</label><input id="fNum" placeholder="123"><label>Complemento</label><input id="fComp" placeholder="Apto, Bloco (opcional)"><label>Forma de pagamento *</label><div class="pagOpts"><button class="${pagamento==='Pix'?'on':''}" onclick="escolherPag('Pix',this)">💠 Pix</button><button class="${pagamento==='Dinheiro'?'on':''}" onclick="escolherPag('Dinheiro',this)">💵 Dinheiro</button><button class="${pagamento==='Cartão na entrega'?'on':''}" onclick="escolherPag('Cartão na entrega',this)">💳 Cartão</button></div><label>Observação</label><textarea id="fObs" rows="2" placeholder="Ex: Troco para R$ 50, tocar interfone..."></textarea><button class="btnZap" onclick="finalizar()">✅ Finalizar no WhatsApp</button><button class="btnCont" onclick="fechar()">Continuar comprando</button>`:``}`;
 document.getElementById("modal").classList.add("aberto");
 }
 function fechar(){document.body.classList.remove("checkout-aberto");document.getElementById("modal").classList.remove("aberto");}
@@ -177,7 +171,7 @@ if(!carrinho.length){alert("Carrinho vazio.");return;}
 let total=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);
 let msg="🛒 *NOVO PEDIDO - DROGARIA POPULAR*\n━━━━━━━━━━━━\n";
 carrinho.forEach(x=>{msg+=`• ${x.nome} (${x.label}) x${x.qtd} - R$ ${fmt(x.preco*x.qtd)}\n`;});
-msg+=`━━━━━━━━━━━━\n💰 Total: R$ ${fmt(total)} (Frete Grátis)\n💳 Pagamento: ${document.getElementById("fPag").value}\n👤 Nome: ${nome.value}\n📍 CEP: ${cep.value}\n🏠 Endereço: ${end.value}, ${num.value} ${document.getElementById("fComp").value}\n📝 Obs: ${document.getElementById("fObs").value||"—"}`;
+msg+=`━━━━━━━━━━━━\n💰 Total: R$ ${fmt(total)} (Frete Grátis)\n💳 Pagamento: ${pagamento}\n👤 Nome: ${nome.value}\n📍 CEP: ${cep.value}\n🏠 Endereço: ${end.value}, ${num.value} ${document.getElementById("fComp").value}\n📝 Obs: ${document.getElementById("fObs").value||"—"}`;
 window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
 }
 document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")fechar();});
