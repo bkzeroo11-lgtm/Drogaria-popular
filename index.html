@@ -554,5 +554,43 @@ render();atualizar();
   alert("Corrigido: "+corrigidos+" fotos.\nSe ainda faltar: "+(semFoto.length? semFoto.join(", ") : "nenhuma"));
 })();
   </script>
+  <script>
+// TIRA DUPLICADO + CADA TAMANHO COM FOTO DIFERENTE - FANTA UVA
+(function(){
+  var foto2L = "https://assets.ibecom.com.br/ib.item.image.large/l-b792cdb8d5394bf09df18555e41931b6.jpeg";
+  var foto600 = "https://www.sondadelivery.com.br/img.aspx/sku/87378/530/7894900053630_1.jpg";
+  var fotoLata = "https://arede.jgracia.com.br/www/i1158x260416.png";
+
+  // 1. Tira o duplicado - deixa só o PRIMEIRO Fanta Uva
+  var viuUva = false;
+  produtos = produtos.filter(function(p){
+    if(p.nome === "Fanta Uva"){
+      if(viuUva) return false; // segundo, terceiro... apaga
+      viuUva = true;
+    }
+    // Tira Uva de dentro do Fanta Laranja também, se ainda tiver
+    if(p.nome === "Fanta Laranja"){
+      p.variacoes = p.variacoes.filter(function(v){ return v.label.indexOf("Uva") === -1; });
+    }
+    return true;
+  });
+
+  // 2. Aplica foto diferente por tamanho
+  produtos.forEach(function(p){
+    if(p.nome === "Fanta Uva"){
+      p.variacoes = [
+        {label:"2L", preco:7.49, normal:7.49, foto:foto2L},
+        {label:"600ml", preco:5.49, normal:5.49, foto:foto600},
+        {label:"Lata 350ml", preco:3.99, normal:3.99, foto:fotoLata}
+      ];
+      p.foto = foto2L;
+    }
+  });
+
+  try{ localStorage.setItem('farmacia_produtos', JSON.stringify(produtos)); }catch(e){}
+  if(typeof render==='function') render();
+  alert("Fanta Uva corrigida: 1 item só, 3 fotos diferentes");
+})();
+  </script>
 </body>
 </html>
