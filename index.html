@@ -3,173 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURUM - Rise Above The Park</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>AURUM - Rise Above The Park | Tour em Movimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui;background:#0E0E0E;color:#fff;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-/* TOPO */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
-.top b{letter-spacing:3px;font-size:15px;font-weight:700}
-.top b span{font-weight:400;opacity:.7;font-size:11px;letter-spacing:2px;display:block}
-.top nav{display:none;gap:22px;font-size:12px;letter-spacing:1px;opacity:.9}
-@media(min-width:700px){.top nav{display:flex}}
-.top .cta{background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;border:0;cursor:pointer}
-/* HERO - FACHADA */
-.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.65))}
-.heroContent{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:80px 20px 100px;max-width:1100px;margin:auto}
-.heroContent small{letter-spacing:3px;font-size:11px;opacity:.8;text-transform:uppercase}
-.heroContent h1{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:.9;font-weight:600;margin:14px 0}
-@media(min-width:700px){.heroContent h1{font-size:96px}}
-.heroContent p{max-width:380px;font-size:14px;line-height:1.6;opacity:.85}
-.heroBtns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-.heroBtns button{padding:13px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;font-size:13px}
-.btnWhite{background:#fff;color:#111}
-.btnGhost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)!important;backdrop-filter:blur(8px)}
-/* SELETOR ANDAR - igual video lado direito */
-.floorBox{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:3;background:rgba(10,10,10,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;width:172px;display:none}
-@media(min-width:700px){.floorBox{display:block}}
-.floorBox b{font-size:38px;line-height:1}
-.floorBox small{font-size:11px;opacity:.7;display:block;margin:2px 0 10px}
-.floorBox .row{display:flex;justify-content:space-between;font-size:11px;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);opacity:.7}
-.floorBox .row.on{opacity:1;color:#FFD88A}
-.floorBox .row.on::after{content:"●";color:#FFD88A}
-/* STATS */
-.stats{position:absolute;left:20px;right:20px;bottom:22px;z-index:3;display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
-.stats div b{display:block;font-size:20px}
-.stats div span{opacity:.7}
-/* SEÇÕES */
-.section{padding:70px 20px;max-width:1100px;margin:auto}
-.kicker{letter-spacing:3px;font-size:11px;text-transform:uppercase;color:#C9A86A}
-.section h2{font-family:"Cormorant Garamond",serif;font-size:42px;line-height:1;margin:10px 0}
-@media(min-width:700px){.section h2{font-size:62px}}
-.section p{color:#B9B9B9;line-height:1.7;font-size:14px;max-width:560px}
-/* PLANTA 3D */
-.planta{background:#F2EFE9;color:#111;padding:0}
-.plantaInner{max-width:1100px;margin:auto;padding:70px 20px}
-.plantaInner h2{color:#111}
-.plantaInner p{color:#666}
-.plantaImg{position:relative;border-radius:20px;overflow:hidden;margin-top:24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
-.plantaImg img{width:100%;height:380px;object-fit:cover;display:block}
-@media(min-width:700px){.plantaImg img{height:480px}}
-.plantaTag{position:absolute;left:16px;bottom:16px;background:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.plantaTag b{font-size:14px}
-.plantaTag p{font-size:12px;color:#666;margin:0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#C9A86A;border-radius:99px}
+/* BARRA DE PROGRESSO DO ROLAR */
+.progress{position:fixed;top:0;left:0;height:3px;background:#C9A86A;z-index:100;width:0%}
+.top{position:fixed;top:3px;left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent);transition:.3s}
+.top b{letter-spacing:3px;font-size:14px}
+.top b span{font-weight:400;opacity:.7;font-size:10px;letter-spacing:2px;display:block}
+.top button{background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;border:0;cursor:pointer}
+.hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:999px;font-size:12px;animation:pulse 1.8s infinite;white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+/* 1 - HERO QUE DÁ ZOOM AO ROLAR */
+.hero{height:200vh;position:relative}
+.heroSticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.heroSticky img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.heroOverlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 40%,rgba(0,0,0,.7));display:flex;flex-direction:column;justify-content:center;padding:0 20px}
+.heroOverlay small{letter-spacing:3px;font-size:11px;text-transform:uppercase;color:#FFD88A}
+.heroOverlay h1{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:.9;margin:14px 0;will-change:transform,opacity}
+@media(min-width:700px){.heroOverlay h1{font-size:96px}}
+.heroOverlay p{max-width:380px;font-size:14px;line-height:1.6;opacity:.85}
+.scrollDown{position:absolute;bottom:24px;left:20px;font-size:12px;letter-spacing:2px;opacity:.8}
+.scrollDown span{display:block;font-size:22px;margin-top:4px;animation:pulse 1.5s infinite}
+/* 2 - SEÇÃO PRESA QUE ANDA PRO LADO AO ROLAR - IGUAL VIDEO */
+.horizontalWrap{height:500vh;position:relative;background:#0E0E0E}
+.horizontalSticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;height:100vh;will-change:transform;transition:transform .05s linear}
+.panel{width:100vw;min-width:100vw;height:100vh;position:relative;overflow:hidden;flex-shrink:0}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
+.panelContent{position:absolute;left:20px;bottom:28px;z-index:2;background:#fff;color:#111;border-radius:16px;padding:18px;max-width:350px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.panelContent small{letter-spacing:2px;font-size:10px;text-transform:uppercase;color:#A67C2E;font-weight:700}
+.panelContent h3{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;margin:6px 0}
+.panelContent p{font-size:13px;color:#666;line-height:1.5}
+.panelNum{position:absolute;right:20px;top:90px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px;font-size:12px;letter-spacing:1px}
+.panelFloor{position:absolute;right:20px;bottom:28px;z-index:2;background:#111;color:#fff;padding:12px 16px;border-radius:14px;font-size:12px}
+.panelFloor b{font-size:22px;display:block}
+/* INDICADOR DOS CÔMODOS */
+.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:8px}
+.dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s;cursor:pointer}
+.dots span.on{height:28px;border-radius:99px;background:#C9A86A}
+/* PLANTA QUE APARECE */
+.planta{background:#F2EFE9;color:#111;padding:80px 20px}
+.plantaInner{max-width:1100px;margin:auto}
+.plantaInner h2{font-family:"Cormorant Garamond",serif;font-size:46px;line-height:1;margin:10px 0}
+@media(min-width:700px){.plantaInner h2{font-size:64px}}
+.plantaInner p{color:#666;line-height:1.7;font-size:14px;max-width:560px}
+.plantaImg{position:relative;border-radius:20px;overflow:hidden;margin-top:24px}
+.plantaImg img{width:100%;height:420px;object-fit:cover;display:block}
 .andares{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .andares button{padding:11px 16px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:600}
-.andares button.on{background:#111;color:#fff;border-color:#111}
-/* TOUR - IGUAL VIDEO */
-.tour{padding:0}
-.room{position:relative;height:100vh;min-height:600px;overflow:hidden}
-.room img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
-.roomCard{position:absolute;left:20px;bottom:28px;z-index:2;background:#fff;color:#111;border-radius:16px;padding:18px;max-width:340px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.roomCard small{letter-spacing:2px;font-size:10px;text-transform:uppercase;color:#A67C2E;font-weight:700}
-.roomCard h3{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.05;margin:6px 0}
-.roomCard p{font-size:13px;color:#666;line-height:1.5;margin:0}
-.roomCard .meta{display:flex;gap:14px;margin-top:12px;font-size:11px;font-weight:700;border-top:1px solid #eee;padding-top:10px}
-.roomNum{position:absolute;right:20px;bottom:28px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px;font-size:12px;letter-spacing:1px}
-/* GRID DETALHES */
-.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
-@media(min-width:700px){.grid3{grid-template-columns:1fr 1fr 1fr}}
-.card3{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:18px;padding:20px}
-.card3 b{font-family:"Cormorant Garamond",serif;font-size:22px}
-.card3 p{margin-top:6px}
-/* CTA FINAL */
-.ctaFinal{background:#F2EFE9;color:#111;padding:70px 20px;text-align:center}
-.ctaFinal h2{font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1}
-@media(min-width:700px){.ctaFinal h2{font-size:72px}}
+.andares button.on{background:#111;color:#fff}
+/* REVEAL AO ROLAR */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+/* FINAL */
+.ctaFinal{background:#F2EFE9;color:#111;padding:80px 20px;text-align:center}
+.ctaFinal h2{font-family:"Cormorant Garamond",serif;font-size:52px;line-height:1}
+@media(min-width:700px){.ctaFinal h2{font-size:76px}}
 .ctaFinal p{color:#666;max-width:480px;margin:14px auto}
 .ctaFinal .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .ctaFinal button{padding:15px 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer;font-size:14px}
 .btnDark{background:#111;color:#fff}
 .btnZap{background:#25D366;color:#fff}
 .footer{background:#0E0E0E;padding:28px 20px;text-align:center;font-size:12px;color:#777}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;color:#111;border-radius:999px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 15px 35px rgba(0,0,0,.35);cursor:pointer;font-size:14px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:95;background:#fff;color:#111;border-radius:999px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 15px 35px rgba(0,0,0,.35);cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<div class="top"><b>AURUM <span>RISE ABOVE THE PARK</span></b><button onclick="agendar()">Agendar visita →</button></div>
+<div class="hint" id="hint">⬇ Role pra entrar na obra</div>
+<div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
 
-<div class="top"><b>AURUM <span>RISE ABOVE THE PARK</span></b><nav><a href="#planta">PLANTA</a><a href="#tour">TOUR</a><a href="#detalhes">DETALHES</a></nav><button class="cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Agendar visita →</button></div>
-
-<!-- 1 - FACHADA -->
-<section class="hero">
-<img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80">
-<div class="heroContent">
+<!-- 1 - HERO COM ZOOM AO ROLAR -->
+<section class="hero" id="hero">
+<div class="heroSticky">
+<img id="heroImg" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80">
+<div class="heroOverlay">
 <small>◆ Residencial • Obra Entregue • Frente para o Parque</small>
-<h1>RISE<br>ABOVE<br>THE PARK.</h1>
-<p>Vinte andares sobre o parque. Luz natural nos dois lados, vista para o verde e acabamento que você só entende quando entra.</p>
-<div class="heroBtns"><button class="btnWhite" onclick="document.getElementById('planta').scrollIntoView({behavior:'smooth'})">Ver planta do apê →</button><button class="btnGhost" onclick="document.getElementById('tour').scrollIntoView({behavior:'smooth'})">Fazer o tour por dentro</button></div>
+<h1 id="heroTitle">RISE<br>ABOVE<br>THE PARK.</h1>
+<p>Role pra baixo e entre dentro do apartamento. É o efeito do vídeo: a câmera vai andando sozinha.</p>
 </div>
-<div class="floorBox"><b id="floorNum">18</b><small>ANDAR • VISTA PARQUE</small><div class="row on"><span>Andar 18</span><span>187m²</span></div><div class="row"><span>Andar 17</span><span>187m²</span></div><div class="row"><span>Andar 15</span><span>172m²</span></div><div class="row"><span>Disponível</span><span>● 2 un.</span></div></div>
-<div class="stats"><div><b>20</b><span>Andares</span></div><div><b>187m²</b><span>Planta tipo</span></div><div><b>3</b><span>Suítes</span></div><div><b>Entregue</b><span>Obra pronta</span></div></div>
-</section>
-
-<!-- 2 - PLANTA 3D -->
-<section class="planta" id="planta"><div class="plantaInner">
-<span class="kicker">Planta • Level 18</span>
-<h2>Um andar,<br>uma planta inteira pra você.</h2>
-<p>Escolha o andar e veja como fica. A planta do vídeo é essa: sala gigante integrada, cozinha voltada pro parque e 3 suítes com luz da manhã.</p>
-<div class="andares"><button class="on" onclick="trocarAndar(15,this)">Andar 15 • 172m²</button><button onclick="trocarAndar(17,this)">Andar 17 • 187m²</button><button class="on" onclick="trocarAndar(18,this)" id="btn18">Andar 18 • 187m² ★</button></div>
-<div class="plantaImg"><img id="plantaImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"><div class="plantaTag"><b id="plantaTitulo">Level 18 • 187m²</b><p>3 suítes • Sala integrada • Varanda parque</p></div></div>
-</div></section>
-
-<!-- 3 - TOUR POR DENTRO - IGUAL VIDEO -->
-<div id="tour"></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80"><div class="roomCard"><small>Living</small><h3>Oak, bouclé e um toque de cor</h3><p>Madeira, tecido bouclé e luz quente. A sala que parece foto, mas é a obra entregue.</p><div class="meta"><span>↔ 42m²</span><span>☀ Manhã + Tarde</span></div></div><div class="roomNum">01 / 06 • SALA</div></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80"><div class="roomCard"><small>Living • Vista</small><h3>Dawn on two sides</h3><p>Sol da manhã de um lado, pôr do sol do outro. Janela do chão ao teto pra vista do parque.</p><div class="meta"><span>🌳 Vista Parque</span><span>↔ Pé-direito 2,80m</span></div></div><div class="roomNum">02 / 06 • VISTA</div></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80"><div class="roomCard"><small>Cozinha • Jantar</small><h3>A table for eight by the glass</h3><p>Mesa pra 8 colada no vidro. Cozinha integrada pra quem gosta de receber.</p><div class="meta"><span>🍳 Ilha Calacatta</span><span>🪵 Carvalho + Nogal</span></div></div><div class="roomNum">03 / 06 • COZINHA</div></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80"><div class="roomCard"><small>Hall • Entrada</small><h3>Arrive on travertine and walnut</h3><p>Chegada com travertino e nogal. O hall já avisa: essa obra é outro nível.</p><div class="meta"><span>🚪 Hall privativo</span><span>🪨 Travertino</span></div></div><div class="roomNum">04 / 06 • HALL</div></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"><div class="roomCard"><small>Suíte Master</small><h3>Wake above the treetops</h3><p>Acorda acima das copas das árvores. Quarto com vista total pro parque.</p><div class="meta"><span>🛏 Suíte 28m²</span><span>🌳 Vista verde</span></div></div><div class="roomNum">05 / 06 • SUÍTE</div></div>
-
-<div class="room"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1600&q=80"><div class="roomCard"><small>Banheiro</small><h3>Travertine, light and water</h3><p>Banheiro em travertino, luz natural e ducha dupla. Spa dentro de casa.</p><div class="meta"><span>🛁 Ducha dupla</span><span>💡 Luz natural</span></div></div><div class="roomNum">06 / 06 • BANHEIRO</div></div>
-
-<!-- 4 - DETALHES -->
-<section class="section" id="detalhes">
-<span class="kicker">Obra entregue • Detalhes</span>
-<h2>Não é render.<br>É obra pronta.</h2>
-<p>Essa é a obra que já foi feita. Tudo que você viu no tour é real, entregue e pronto pra morar. Quer uma igual?</p>
-<div class="grid3">
-<div class="card3"><b>187m²</b><p>Planta tipo do Level 18. 3 suítes, sala integrada e varanda voltada pro parque.</p></div>
-<div class="card3"><b>Acabamento Premium</b><p>Travertino, Carvalho, Nogal, Calacatta e marcenaria sob medida em todos os ambientes.</p></div>
-<div class="card3"><b>Vista Parque</b><p>Frente total para o parque. Sol da manhã na suíte, pôr do sol na sala.</p></div>
+<div class="scrollDown">SCROLL<span>↓</span></div>
 </div>
 </section>
 
-<!-- 5 - CTA -->
-<section class="ctaFinal" id="cta">
-<span class="kicker">Make it yours</span>
-<h2>Make it<br>yours.</h2>
-<p>Essa obra já foi entregue. A próxima pode ser a sua. Agende uma visita e veja tudo de perto.</p>
-<div class="btns"><button class="btnDark" onclick="agendar()">Agendar visita →</button><button class="btnZap" onclick="agendar()">💬 Chamar no WhatsApp</button></div>
-<p style="font-size:12px;margin-top:16px">Resposta em até 24h • Visita sem compromisso</p>
-</section>
+<!-- 2 - TOUR QUE ANDA PRO LADO QUANDO VOCÊ ROLA - IGUAL VIDEO -->
+<section class="horizontalWrap" id="tourWrap">
+<div class="horizontalSticky">
+<div class="track" id="track">
 
-<div class="footer">© 2026 AURUM • Rise Above The Park • Obra Entregue • (11) 97971-6604</div>
-<div class="bar" onclick="agendar()">Quero uma igual a essa → <span>💬</span></div>
-
-<script>
-const WHATS="5511979716604";
-function trocarAndar(n,btn){
-document.querySelectorAll('.andares button').forEach(b=>b.classList.remove('on'));
-btn.classList.add('on');
-document.getElementById('floorNum').textContent=n;
-document.getElementById('plantaTitulo').textContent=`Level ${n} • ${n===15?'172m²':'187m²'}`;
-document.getElementById('plantaImg').src=n===15?"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80";
-}
-function agendar(){
-let msg="🏛️ *AURUM - RISE ABOVE THE PARK*\n\nVi o tour da obra entregue e quero uma igual!\n\n• Andar que gostei: 18 (187m²)\n• Quero: Agendar visita / Orçamento\n\nPode me passar mais detalhes?";
-window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
-}
-</script>
-</body>
-</html>
+<div class="panel"><img src="
