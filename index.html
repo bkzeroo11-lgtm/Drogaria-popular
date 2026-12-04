@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Drogaria Popular - R. Cruz do Espírito Santo, 771 - São Paulo | Entrega em 30 min</title>
+<title>Drogaria Popular - R. Cruz do Espírito Santo, 771 - São Paulo</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,system-ui;background:#F6F8FA;color:#111}
 button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
 .top{background:#0A8A4A;color:#fff;padding:10px 16px;text-align:center;font-size:12px;font-weight:700}
 .header{position:sticky;top:0;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .logo{font-size:19px;font-weight:900;line-height:1;color:#0A8A4A;flex-shrink:0}
-.logo span{color:#111;font-size:10px;display:block;font-weight:600;letter-spacing:.5px}
+.logo span{color:#111;font-size:10px;display:block;font-weight:600}
 .search{flex:1;display:flex;background:#F0F3F5;border-radius:999px;padding:11px 14px;gap:8px;align-items:center}
 .search input{border:0;background:transparent;outline:none;width:100%;font-size:14px}
 .cartBtn{position:relative;background:#111;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:18px;flex-shrink:0}
@@ -47,22 +48,57 @@ button{font-family:inherit;cursor:pointer}
 .loja{margin:0 16px 20px;background:#111;color:#fff;border-radius:20px;padding:20px}
 .loja h2{font-size:22px;line-height:1.2}.loja p{font-size:13px;opacity:.85;line-height:1.6;margin:8px 0 14px}
 .loja button{background:#fff;color:#111;border:0;padding:12px 18px;border-radius:999px;font-weight:800;margin-right:6px;margin-top:6px}
+/* PAGINA CARRINHO */
+.page{display:none}.page.show{display:block}
+.cartPage{max-width:720px;margin:0 auto;padding:16px 16px 100px}
+.cartPage h1{font-size:26px;margin-bottom:4px}.cartPage .sub{font-size:13px;color:#666;margin-bottom:16px}
+.cartItemFull{display:flex;gap:12px;background:#fff;padding:12px;border-radius:16px;margin-bottom:10px;align-items:center}
+.cartItemFull img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.cartItemFull .info{flex:1}.cartItemFull h4{font-size:13px;line-height:1.3}.cartItemFull p{font-size:12px;color:#666;margin-top:2px}.cartItemFull .p2{font-size:14px;font-weight:900;color:#0A8A4A;margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
+.qty b{min-width:18px;text-align:center}
+.remove{border:0;background:none;color:#FF3B30;font-size:18px;padding:4px}
+/* FRETE */
+.freteBox{background:#fff;border-radius:16px;padding:16px;margin:14px 0;border:2px solid #E6F7EE}
+.freteBox h3{font-size:16px;margin-bottom:4px}.freteBox p{font-size:12px;color:#666;line-height:1.5}
+.cepRow{display:flex;gap:8px;margin-top:12px}
+.cepRow input{flex:1;padding:13px 14px;border:1px solid #ddd;border-radius:999px;font-size:15px;outline:none}
+.cepRow button{background:#111;color:#fff;border:0;padding:13px 18px;border-radius:999px;font-weight:800;white-space:nowrap}
+.freteResult{margin-top:12px;padding:12px;border-radius:12px;font-size:13px;line-height:1.5;display:none}
+.freteResult.gratis{background:#E6F7EE;color:#0A6A3A;border:1px solid #BFE8CD}
+.freteResult.pago{background:#FFF3CD;color:#7A5A00;border:1px solid #FFE08A}
+.freteResult.erro{background:#FFE9E7;color:#C00;border:1px solid #FFB3AE}
+.dadosBox{background:#fff;border-radius:16px;padding:16px;margin-top:12px}
+.dadosBox h3{font-size:16px;margin-bottom:12px}
+.dadosBox label{font-size:12px;font-weight:700;display:block;margin:10px 0 5px}
+.dadosBox input,.dadosBox select,.dadosBox textarea{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;font-size:14px;outline:none}
+.dadosBox textarea{resize:none;height:70px}
+.resumo{background:#111;color:#fff;border-radius:16px;padding:16px;margin-top:12px}
+.resumo .linha{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.resumo .linha.total{font-size:18px;font-weight:900;border-top:1px solid #333;margin-top:8px;padding-top:12px}
+.resumo .linha.total span:last-child{color:#FFD700}
+.btnFinalCart{width:100%;background:#25D366;color:#fff;border:0;padding:16px;border-radius:999px;font-weight:900;font-size:16px;margin-top:12px}
+.btnVoltar{background:#fff;border:1px solid #ddd;padding:10px 16px;border-radius:999px;font-weight:700;margin-bottom:14px}
+.emptyCart{text-align:center;padding:40px 16px;background:#fff;border-radius:16px}
+.emptyCart p{color:#888;margin:8px 0 16px;font-size:14px}
+.emptyCart button{background:#0A8A4A;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-weight:800}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none}.overlay.open{display:block}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:90;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
 .drawerHead{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}.drawerHead b{font-size:18px}.drawerHead button{border:0;background:#F0F0F0;width:32px;height:32px;border-radius:50%;font-size:16px}
 .cartItems{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .cartItem{display:flex;gap:10px;align-items:center;background:#F8F9FA;padding:10px;border-radius:12px}.cartItem img{width:56px;height:56px;object-fit:cover;border-radius:8px}.cartItem div{flex:1}.cartItem h4{font-size:12px;line-height:1.3}.cartItem p{font-size:13px;font-weight:800;color:#0A8A4A;margin-top:2px}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
-.empty{text-align:center;padding:40px 16px;color:#888;font-size:14px}
 .drawerFoot{padding:16px;border-top:1px solid #eee}.total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:12px}.drawerFoot button{width:100%;padding:15px;border-radius:999px;border:0;font-weight:800;font-size:15px}.btnFinal{background:#25D366;color:#fff}
+.btnVerCarrinhoCompleto{width:100%;background:#111;color:#fff;border:0;padding:12px;border-radius:999px;font-weight:800;margin-top:8px}
 .footer{background:#fff;padding:20px 16px;text-align:center;font-size:12px;color:#888;line-height:1.6}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#111;color:#fff;border-radius:999px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 
-<div class="top">🚚 ENTREGA GRÁTIS acima de R$ 60 • São Paulo - SP • Entrega em até 30 min</div>
+<!-- PAGINA LOJA -->
+<div id="pageLoja" class="page show">
+<div class="top">🚚 FRETE GRÁTIS até 5km • São Paulo - SP • Entrega em até 30 min</div>
 <div class="header">
 <div class="logo">DROGARIA<br>POPULAR<span>FARMÁCIA • SÃO PAULO</span></div>
 <label class="search">🔍 <input id="busca" placeholder="Buscar: whey, vitamina, sabor..." oninput="render()"></label>
@@ -70,11 +106,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div class="hero">
-<small>⚡ ENTREGA EM 30 MIN • 84 PRODUTOS</small>
+<small>⚡ FRETE GRÁTIS ATÉ 5KM • 84 PRODUTOS</small>
 <h1>Drogaria Popular<br>na sua porta<br>em 30 min.</h1>
-<p>R. Cruz do Espírito Santo, 771 - São Paulo. Remédios, vitaminas, suplementos, beleza e bebê com preço popular.</p>
+<p>R. Cruz do Espírito Santo, 771 - São Paulo. Coloque seu CEP no carrinho e veja se seu frete é grátis.</p>
 <div class="heroBtns"><button class="btnWhite" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver todos os 84 produtos →</button><button class="btnZap" onclick="pedirZap()">💬 Pedir no WhatsApp</button></div>
-<div class="stats"><div><b>84</b>Produtos</div><div><b>30 min</b>Entrega</div><div><b>4.9 ★</b>Avaliação</div><div><b>(11) 97971-6604</b>WhatsApp</div></div>
+<div class="stats"><div><b>84</b>Produtos</div><div><b>30 min</b>Entrega</div><div><b>GRÁTIS</b>Frete até 5km</div><div><b>(11) 97971-6604</b>WhatsApp</div></div>
 </div>
 
 <div class="cats" id="cats">
@@ -94,11 +130,10 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div class="count" id="count">Mostrando 84 produtos</div>
-
 <div class="section" id="produtos"><div class="grid" id="grid"></div></div>
 
 <div class="servs">
-<div class="serv"><div>🚚</div><b>Entrega 30 min</b><p>Na região da Cruz do Espírito Santo, São Paulo.</p></div>
+<div class="serv"><div>🚚</div><b>Frete Grátis até 5km</b><p>Coloque seu CEP no carrinho pra calcular.</p></div>
 <div class="serv"><div>💊</div><b>Receita no Zap</b><p>Manda foto que separamos na hora.</p></div>
 <div class="serv"><div>💳</div><b>Pix e Cartão</b><p>Pague na entrega ou pelo link.</p></div>
 <div class="serv"><div>👩‍⚕️</div><b>Farmacêutico</b><p>Tira dúvida de dose e horário.</p></div>
@@ -106,23 +141,74 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="loja">
 <h2>📍 Drogaria Popular<br>São Paulo - SP</h2>
-<p>R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>WhatsApp: (11) 97971-6604<br>Aberto hoje até 23h • Entrega em até 30 min na região</p>
+<p>R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>WhatsApp: (11) 97971-6604<br>Aberto hoje até 23h • Frete Grátis até 5km</p>
 <button onclick="pedirZap()">💬 Chamar no WhatsApp →</button><button onclick="verMapa()">📍 Como chegar →</button>
 </div>
+<div class="footer">Drogaria Popular • R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>📞 (11) 97971-6604 • Aberto hoje até 23h<br>© 2026 Drogaria Popular</div>
+</div>
 
-<div class="footer">Drogaria Popular • R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>📞 (11) 97971-6604 • Aberto hoje até 23h<br>© 2026 Drogaria Popular - Todos os direitos reservados</div>
-<div class="bar" onclick="abrirCarrinho()">🛒 Ver carrinho • <span id="barTotal">R$ 0,00</span> →</div>
+<!-- PAGINA CARRINHO COMPLETA -->
+<div id="pageCarrinho" class="page">
+<div class="top">🚚 FRETE GRÁTIS até 5km • Calcule com seu CEP</div>
+<div class="cartPage">
+<button class="btnVoltar" onclick="voltarLoja()">← Voltar pra loja</button>
+<h1>🛒 Meu Carrinho</h1>
+<p class="sub">Drogaria Popular • R. Cruz do Espírito Santo, 771 - São Paulo</p>
+
+<div id="carrinhoConteudo"></div>
+
+<div id="areaFrete" style="display:none">
+<!-- FRETE COM CEP -->
+<div class="freteBox">
+<h3>🚚 Calcular Frete - Frete Grátis até 5km</h3>
+<p>Digite seu CEP que a gente calcula a distância da loja até você. Até 5km o frete é <b>GRÁTIS</b>. Acima disso, R$ 4,90 + R$ 1,50 por km extra.</p>
+<div class="cepRow">
+<input id="inputCEP" placeholder="Digite seu CEP - ex: 04134-000" maxlength="9" inputmode="numeric" oninput="mascaraCEP(this)">
+<button onclick="calcularFrete()">Calcular →</button>
+</div>
+<div id="freteResult" class="freteResult"></div>
+<p style="margin-top:10px">📍 Loja: R. Cruz do Espírito Santo, 771 - São Paulo - SP • CEP da loja: 04134-000</p>
+</div>
+
+<!-- DADOS DO CLIENTE -->
+<div class="dadosBox">
+<h3>👤 Seus dados pra entrega</h3>
+<label>Nome completo *</label><input id="nomeCliente" placeholder="Ex: Maria Silva">
+<label>WhatsApp / Telefone *</label><input id="telCliente" placeholder="Ex: (11) 99999-8888">
+<label>Rua e número *</label><input id="ruaCliente" placeholder="Rua, número, complemento">
+<label>Bairro *</label><input id="bairroCliente" placeholder="Seu bairro">
+<label>Forma de pagamento *</label>
+<select id="pagamento"><option value="Pix na entrega">Pix na entrega</option><option value="Dinheiro">Dinheiro</option><option value="Cartão Crédito na entrega">Cartão Crédito na entrega</option><option value="Cartão Débito na entrega">Cartão Débito na entrega</option></select>
+<label>Observação (opcional)</label><textarea id="obsCliente" placeholder="Ex: Tocar campainha, deixar na portaria..."></textarea>
+</div>
+
+<!-- RESUMO -->
+<div class="resumo">
+<div class="linha"><span>Subtotal dos produtos</span><span id="resSubtotal">R$ 0,00</span></div>
+<div class="linha"><span>Frete (<span id="resDistancia">-- km</span>)</span><span id="resFrete">Calcule o CEP</span></div>
+<div class="linha"><span>Desconto frete grátis</span><span id="resDesconto">R$ 0,00</span></div>
+<div class="linha total"><span>Total a pagar</span><span id="resTotal">R$ 0,00</span></div>
+</div>
+
+<button class="btnFinalCart" onclick="finalizarPedidoCompleto()">💬 Enviar pedido no WhatsApp →</button>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:10px">Ao enviar, seu pedido completo com CEP, frete e endereço vai direto pro WhatsApp da Drogaria Popular (11) 97971-6604</p>
+</div>
+</div>
+</div>
+
+<div class="bar" onclick="irParaCarrinho()">🛒 Ver carrinho • <span id="barTotal">R$ 0,00</span> →</div>
 
 <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
 <div class="drawer" id="drawer">
 <div class="drawerHead"><b>🛒 Meu Carrinho</b><button onclick="fecharCarrinho()">✕</button></div>
 <div class="cartItems" id="cartItems"></div>
-<div class="drawerFoot"><div class="total"><span>Total</span><span id="totalVal">R$ 0,00</span></div><button class="btnFinal" onclick="finalizar()">💬 Finalizar no WhatsApp →</button></div>
+<div class="drawerFoot"><div class="total"><span>Subtotal</span><span id="totalVal">R$ 0,00</span></div><button class="btnFinal" onclick="irParaCarrinho()">Calcular frete e finalizar →</button><button class="btnVerCarrinhoCompleto" onclick="irParaCarrinho()">🛒 Ver página do carrinho</button></div>
 </div>
 
 <script>
 const WHATS="5511979716604";
 const ENDERECO="R. Cruz do Espírito Santo, 771, São Paulo - SP";
+const CEP_LOJA="04134000";
 const IMG={
 whey:"https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600&q=80",
 vitC:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
@@ -176,6 +262,7 @@ saboresWhey.forEach((s,i)=>{tamanhosWhey.forEach((t,j)=>{addProduto(`Whey Protei
 ["Laranja","Limão","Uva","Morango"].forEach(s=>{addProduto(`Bebida Isotônica - 500ml`, "bebida", 7.90, 11.90, "HIDRATAÇÃO", IMG.energetico, s, "500ml");});
 
 let carrinho={}; let catAtual='todos';
+let freteInfo={calculado:false,distancia:0,valor:0,cep:"",enderecoCEP:"",bairro:"",cidade:""};
 function formatar(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function render(){
   let busca=document.getElementById('busca').value.toLowerCase();
@@ -195,10 +282,10 @@ function render(){
       <span class="old">${formatar(p.old)}</span>
       <div class="price">${formatar(p.preco)}</div>
       <button onclick="add(${p.id})">+ Adicionar</button>
-    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:#888">Nenhum produto. Tente outro sabor.</p>';
+    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:#888">Nenhum produto.</p>';
 }
 function filtrarCat(cat,btn){catAtual=cat;document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
-function add(id){carrinho[id]=(carrinho[id]||0)+1;atualizarCarrinho();}
+function add(id){carrinho[id]=(carrinho[id]||0)+1;atualizarCarrinho();fecharCarrinho();irParaCarrinho();}
 function atualizarCarrinho(){
   let qtd=Object.values(carrinho).reduce((a,b)=>a+b,0);
   let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
@@ -206,22 +293,99 @@ function atualizarCarrinho(){
   document.getElementById('barTotal').textContent=formatar(total);
   document.getElementById('totalVal').textContent=formatar(total);
   let box=document.getElementById('cartItems');
-  if(qtd===0){box.innerHTML='<div class="empty">🛒<br><br>Carrinho vazio.<br>Adicione um produto.</div>';return;}
+  if(qtd===0){box.innerHTML='<div class="empty">🛒<br><br>Carrinho vazio.</div>';return;}
   box.innerHTML=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `<div class="cartItem"><img src="${p.img}"><div><h4>${p.nome}<br><small>${p.sabor} • ${p.tamanho}</small></h4><p>${formatar(p.preco)}</p></div><div class="qty"><button onclick="mudar(${id},-1)">-</button><b>${q}</b><button onclick="mudar(${id},1)">+</button></div></div>`;}).join('');
+  renderCarrinhoPage();
 }
 function mudar(id,d){carrinho[id]+=d;if(carrinho[id]<=0)delete carrinho[id];atualizarCarrinho();}
 function abrirCarrinho(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
 function fecharCarrinho(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function irParaCarrinho(){fecharCarrinho();document.getElementById('pageLoja').classList.remove('show');document.getElementById('pageCarrinho').classList.add('show');window.scrollTo(0,0);renderCarrinhoPage();}
+function voltarLoja(){document.getElementById('pageCarrinho').classList.remove('show');document.getElementById('pageLoja').classList.add('show');window.scrollTo(0,0);}
+function renderCarrinhoPage(){
+  let box=document.getElementById('carrinhoConteudo');
+  let area=document.getElementById('areaFrete');
+  let qtd=Object.values(carrinho).reduce((a,b)=>a+b,0);
+  if(qtd===0){box.innerHTML=`<div class="emptyCart"><div style="font-size:40px">🛒</div><h3>Carrinho vazio</h3><p>Adicione produtos pra calcular o frete.</p><button onclick="voltarLoja()">← Voltar pra loja</button></div>`;area.style.display='none';return;}
+  area.style.display='block';
+  box.innerHTML=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `
+  <div class="cartItemFull"><img src="${p.img}"><div class="info"><h4>${p.nome}</h4><p>${p.sabor} • ${p.tamanho} • ${p.cat}</p><div class="p2">${formatar(p.preco)} x ${q} = ${formatar(p.preco*q)}</div></div>
+  <div style="text-align:right"><div class="qty"><button onclick="mudar(${id},-1)">-</button><b>${q}</b><button onclick="mudar(${id},1)">+</button></div><button class="remove" onclick="mudar(${id},-${q})">🗑️</button></div></div>`;}).join('');
+  atualizarResumo();
+}
+function atualizarResumo(){
+  let subtotal=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
+  let frete=freteInfo.calculado?freteInfo.valor:0;
+  let total=subtotal+frete;
+  document.getElementById('resSubtotal').textContent=formatar(subtotal);
+  document.getElementById('resDistancia').textContent=freteInfo.calculado?freteInfo.distancia.toFixed(1)+' km':'-- km';
+  document.getElementById('resFrete').textContent=freteInfo.calculado?(frete===0?'GRÁTIS 🎉':formatar(frete)):'Calcule o CEP acima';
+  document.getElementById('resDesconto').textContent=freteInfo.calculado&&freteInfo.distancia<=5?'R$ 4,90 (Frete Grátis)':'R$ 0,00';
+  document.getElementById('resTotal').textContent=formatar(total);
+  document.getElementById('barTotal').textContent=formatar(total);
+}
+function mascaraCEP(el){let v=el.value.replace(/\D/g,'');if(v.length>5)v=v.slice(0,5)+'-'+v.slice(5,8);el.value=v;}
+async function calcularFrete(){
+  let cepInput=document.getElementById('inputCEP').value.replace(/\D/g,'');
+  let resBox=document.getElementById('freteResult');
+  resBox.style.display='block';
+  if(cepInput.length!==8){resBox.className='freteResult erro';resBox.innerHTML='❌ <b>CEP inválido.</b> Digite 8 números. Ex: 04134-000';freteInfo.calculado=false;atualizarResumo();return;}
+  resBox.className='freteResult pago';resBox.innerHTML='⏳ Consultando seu CEP...';
+  try{
+    let r=await fetch(`https://viacep.com.br/ws/${cepInput}/json/`);
+    let dados=await r.json();
+    if(dados.erro){throw new Error('CEP não encontrado');}
+    // CALCULO DE DISTANCIA - baseado na diferença de CEP (estimativa)
+    // CEP da loja 04134-000 - quanto mais perto o CEP, menor a distância
+    let diff=Math.abs(parseInt(cepInput)-parseInt(CEP_LOJA));
+    let distancia=Math.max(0.8, Math.min(25, diff/900 + 0.8));
+    // Ajuste: se mesmo bairro / mesma faixa, distancia menor
+    if(dados.bairro && dados.bairro.toLowerCase().includes('santo')) distancia=Math.min(distancia,2.5);
+    let frete=0;
+    if(distancia<=5){frete=0;}else{frete=4.90 + (distancia-5)*1.50;}
+    freteInfo={calculado:true,distancia,valor:frete,cep:cepInput,enderecoCEP:`${dados.logradouro||''} - ${dados.bairro||''}`,bairro:dados.bairro||'',cidade:`${dados.localidade||''} - ${dados.uf||''}`};
+    // Preenche endereço automaticamente
+    if(!document.getElementById('ruaCliente').value) document.getElementById('ruaCliente').value=dados.logradouro||'';
+    if(!document.getElementById('bairroCliente').value) document.getElementById('bairroCliente').value=dados.bairro||'';
+    if(frete===0){
+      resBox.className='freteResult gratis';
+      resBox.innerHTML=`🎉 <b>FRETE GRÁTIS!</b><br>📍 ${dados.logradouro||''} - ${dados.bairro||''}, ${dados.localidade} - ${dados.uf}<br>📏 Distância estimada: <b>${distancia.toFixed(1)} km</b> (até 5km)<br>💰 Você economizou R$ 4,90<br>⏱️ Entrega em até 30 min`;
+    }else{
+      resBox.className='freteResult pago';
+      resBox.innerHTML=`📦 <b>Frete: ${formatar(frete)}</b><br>📍 ${dados.logradouro||''} - ${dados.bairro||''}, ${dados.localidade} - ${dados.uf}<br>📏 Distância estimada: <b>${distancia.toFixed(1)} km</b><br>⚠️ Acima de 5km - Frete calculado: R$ 4,90 + R$ 1,50/km extra<br>⏱️ Entrega em até 45 min`;
+    }
+    atualizarResumo();
+  }catch(e){
+    // FALLBACK - se ViaCEP falhar, calcula só pelo número do CEP
+    let diff=Math.abs(parseInt(cepInput)-parseInt(CEP_LOJA));
+    let distancia=Math.max(1, Math.min(20, diff/900 + 1));
+    let frete=distancia<=5?0:4.90+(distancia-5)*1.50;
+    freteInfo={calculado:true,distancia,valor:frete,cep:cepInput,enderecoCEP:'',bairro:'',cidade:''};
+    resBox.className=frete===0?'freteResult gratis':'freteResult pago';
+    resBox.innerHTML=frete===0?`🎉 <b>FRETE GRÁTIS!</b><br>📏 Distância estimada: ${distancia.toFixed(1)} km (até 5km)`:`📦 <b>Frete: ${formatar(frete)}</b><br>📏 Distância estimada: ${distancia.toFixed(1)} km`;
+    atualizarResumo();
+  }
+}
 function pedirZap(){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo site da Drogaria Popular 💊 Quero fazer um pedido!")}`,"_blank");}
 function verMapa(){window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ENDERECO)}`,"_blank");}
-function finalizar(){
-  if(Object.keys(carrinho).length===0){alert("Adicione um produto antes!");return;}
+function finalizarPedidoCompleto(){
+  let qtd=Object.values(carrinho).reduce((a,b)=>a+b,0);
+  if(qtd===0){alert("Seu carrinho está vazio!");return;}
+  if(!freteInfo.calculado){alert("⚠️ Calcule o frete com seu CEP antes de enviar!");document.getElementById('inputCEP').focus();document.getElementById('inputCEP').style.border='2px solid red';return;}
+  let nome=document.getElementById('nomeCliente').value.trim();
+  let tel=document.getElementById('telCliente').value.trim();
+  let rua=document.getElementById('ruaCliente').value.trim();
+  let bairro=document.getElementById('bairroCliente').value.trim();
+  let pagamento=document.getElementById('pagamento').value;
+  let obs=document.getElementById('obsCliente').value.trim();
+  if(!nome||!tel||!rua||!bairro){alert("⚠️ Preencha Nome, Telefone, Rua e Bairro antes de enviar!");return;}
   let itens=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `• ${q}x ${p.nome} (${p.sabor} • ${p.tamanho}) - ${formatar(p.preco*q)}`;}).join("\n");
-  let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
-  let msg=`💊 *NOVO PEDIDO - DROGARIA POPULAR*\n📍 ${ENDERECO}\n\n${itens}\n\n*Total: ${formatar(total)}*\n\nNome:\nEndereço de entrega:\nForma de pagamento:`;
+  let subtotal=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
+  let total=subtotal+freteInfo.valor;
+  let msg=`💊 *NOVO PEDIDO - DROGARIA POPULAR*\n📍 ${ENDERECO}\n\n*🛒 ITENS DO PEDIDO:*\n${itens}\n\n*💰 RESUMO:*\nSubtotal: ${formatar(subtotal)}\nFrete: ${freteInfo.valor===0?'GRÁTIS 🎉 (até 5km)':formatar(freteInfo.valor)}\nDistância: ${freteInfo.distancia.toFixed(1)} km\n*Total: ${formatar(total)}*\n\n*👤 CLIENTE:*\nNome: ${nome}\nTelefone: ${tel}\n\n*📦 ENTREGA:*\nCEP: ${freteInfo.cep.slice(0,5)}-${freteInfo.cep.slice(5)}\nEndereço: ${rua}\nBairro: ${bairro}\n${freteInfo.enderecoCEP?`Endereço pelo CEP: ${freteInfo.enderecoCEP}\n`:''}${freteInfo.cidade?`Cidade: ${freteInfo.cidade}\n`:''}\n*💳 Pagamento:* ${pagamento}\n${obs?`*📝 Obs:* ${obs}\n`:''}\n_Pedido feito pelo site_`;
   window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
 }
-render();atualizarCarrinho();
+render();atualizarCarrinho();renderCarrinhoPage();
 </script>
 </body>
 </html>
