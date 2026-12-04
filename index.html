@@ -3,136 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Farmácia Vida Mais - Entrega em 30 min</title>
+<title>Drogaria Popular - R. Cruz do Espírito Santo, 771 - São Paulo | Entrega em 30 min</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Inter,system-ui;background:#F6F8FA;color:#111}
-a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-/* TOPO */
-.top{background:#0A8A4A;color:#fff;padding:10px 16px;text-align:center;font-size:12px;font-weight:600}
+.top{background:#0A8A4A;color:#fff;padding:10px 16px;text-align:center;font-size:12px;font-weight:700}
 .header{position:sticky;top:0;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.logo{font-size:20px;font-weight:900;line-height:1;color:#0A8A4A}
-.logo span{color:#111;font-size:11px;display:block;font-weight:600;letter-spacing:1px}
-.search{flex:1;display:flex;background:#F0F3F5;border-radius:999px;padding:10px 14px;gap:8px;align-items:center}
+.logo{font-size:19px;font-weight:900;line-height:1;color:#0A8A4A;flex-shrink:0}
+.logo span{color:#111;font-size:10px;display:block;font-weight:600;letter-spacing:.5px}
+.search{flex:1;display:flex;background:#F0F3F5;border-radius:999px;padding:11px 14px;gap:8px;align-items:center}
 .search input{border:0;background:transparent;outline:none;width:100%;font-size:14px}
-.cartBtn{position:relative;background:#111;color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:18px;flex-shrink:0}
+.cartBtn{position:relative;background:#111;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:18px;flex-shrink:0}
 .cartBtn b{position:absolute;top:-4px;right:-4px;background:#FF3B30;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-/* HERO */
-.hero{margin:14px 16px;background:#0A8A4A;color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.hero{margin:14px 16px;background:#0A8A4A;color:#fff;border-radius:20px;padding:20px}
 .hero small{background:#FFD700;color:#111;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.hero h1{font-size:32px;line-height:1.05;margin:12px 0 8px;font-weight:900}
+.hero h1{font-size:31px;line-height:1.05;margin:12px 0 8px;font-weight:900}
 .hero p{font-size:14px;opacity:.9;line-height:1.5}
 .heroBtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .heroBtns button{padding:12px 16px;border-radius:999px;border:0;font-weight:800;font-size:13px}
-.btnWhite{background:#fff;color:#111}
-.btnZap{background:#25D366;color:#fff}
-.heroInfo{display:flex;gap:16px;margin-top:16px;font-size:12px;font-weight:600}
-.heroInfo b{display:block;font-size:16px}
-/* CATEGORIAS */
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
+.btnWhite{background:#fff;color:#111}.btnZap{background:#25D366;color:#fff}
+.stats{display:flex;gap:14px;margin-top:14px;font-size:12px;font-weight:600;flex-wrap:wrap}.stats b{display:block;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 .cats button{white-space:nowrap;padding:10px 16px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:13px;flex-shrink:0}
 .cats button.on{background:#111;color:#fff;border-color:#111}
-/* OFERTAS */
+.filtros{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.filtros select{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:600;font-size:13px;flex:1}
+.count{padding:0 16px 10px;font-size:13px;color:#666;font-weight:600}
 .section{padding:6px 16px 20px}
-.section h2{font-size:20px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
 .card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column}
-.card img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:10px;background:#eee}
 .card .tag{font-size:10px;font-weight:800;color:#0A8A4A;background:#E6F7EE;padding:4px 8px;border-radius:999px;width:fit-content;margin:8px 0 6px}
-.card .tag.red{color:#FF3B30;background:#FFE9E7}
-.card h3{font-size:13px;line-height:1.3;min-height:34px}
+.card h3{font-size:13px;line-height:1.3;min-height:52px}
+.card .sabor{font-size:11px;color:#666;background:#F0F3F5;padding:4px 8px;border-radius:999px;width:fit-content;margin-top:4px}
 .card .old{font-size:11px;color:#999;text-decoration:line-through;margin-top:6px}
 .card .price{font-size:18px;font-weight:900;color:#0A8A4A}
-.card .price small{font-size:11px;color:#666;font-weight:600}
 .card button{margin-top:10px;background:#0A8A4A;color:#fff;border:0;padding:11px;border-radius:999px;font-weight:800;font-size:13px}
-.card button.added{background:#111}
-/* SERVIÇOS */
 .servs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 20px}
-.serv{background:#fff;border-radius:16px;padding:16px;text-align:center}
-.serv div{font-size:28px}
-.serv b{display:block;margin:6px 0 4px;font-size:14px}
-.serv p{font-size:12px;color:#666;line-height:1.4}
-/* SOBRE */
-.about{margin:0 16px 20px;background:#111;color:#fff;border-radius:20px;padding:20px}
-.about h2{font-size:22px;line-height:1.2}
-.about p{font-size:13px;opacity:.8;line-height:1.6;margin:8px 0 14px}
-.about button{background:#fff;color:#111;border:0;padding:12px 18px;border-radius:999px;font-weight:800}
-/* CARRINHO */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none}
-.overlay.open{display:block}
+.serv{background:#fff;border-radius:16px;padding:16px;text-align:center}.serv div{font-size:28px}.serv b{display:block;margin:6px 0 4px;font-size:14px}.serv p{font-size:12px;color:#666;line-height:1.4}
+.loja{margin:0 16px 20px;background:#111;color:#fff;border-radius:20px;padding:20px}
+.loja h2{font-size:22px;line-height:1.2}.loja p{font-size:13px;opacity:.85;line-height:1.6;margin:8px 0 14px}
+.loja button{background:#fff;color:#111;border:0;padding:12px 18px;border-radius:999px;font-weight:800;margin-right:6px;margin-top:6px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none}.overlay.open{display:block}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:90;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
-.drawerHead{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.drawerHead b{font-size:18px}
-.drawerHead button{border:0;background:#F0F0F0;width:32px;height:32px;border-radius:50%;font-size:16px}
+.drawerHead{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}.drawerHead b{font-size:18px}.drawerHead button{border:0;background:#F0F0F0;width:32px;height:32px;border-radius:50%;font-size:16px}
 .cartItems{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.cartItem{display:flex;gap:10px;align-items:center;background:#F8F9FA;padding:10px;border-radius:12px}
-.cartItem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.cartItem div{flex:1}
-.cartItem h4{font-size:13px;line-height:1.3}
-.cartItem p{font-size:13px;font-weight:800;color:#0A8A4A;margin-top:2px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
+.cartItem{display:flex;gap:10px;align-items:center;background:#F8F9FA;padding:10px;border-radius:12px}.cartItem img{width:56px;height:56px;object-fit:cover;border-radius:8px}.cartItem div{flex:1}.cartItem h4{font-size:12px;line-height:1.3}.cartItem p{font-size:13px;font-weight:800;color:#0A8A4A;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
 .empty{text-align:center;padding:40px 16px;color:#888;font-size:14px}
-.drawerFoot{padding:16px;border-top:1px solid #eee}
-.total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:12px}
-.drawerFoot button{width:100%;padding:15px;border-radius:999px;border:0;font-weight:800;font-size:15px}
-.btnFinal{background:#25D366;color:#fff}
+.drawerFoot{padding:16px;border-top:1px solid #eee}.total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:12px}.drawerFoot button{width:100%;padding:15px;border-radius:999px;border:0;font-weight:800;font-size:15px}.btnFinal{background:#25D366;color:#fff}
 .footer{background:#fff;padding:20px 16px;text-align:center;font-size:12px;color:#888;line-height:1.6}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#111;color:#fff;border-radius:999px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 
-<div class="top">🚚 ENTREGA GRÁTIS acima de R$ 60 • Em até 30 min na sua região</div>
-
+<div class="top">🚚 ENTREGA GRÁTIS acima de R$ 60 • São Paulo - SP • Entrega em até 30 min</div>
 <div class="header">
-<div class="logo">VIDA MAIS<span>FARMÁCIA • DROGARIA</span></div>
-<label class="search">🔍 <input id="busca" placeholder="Buscar remédio, vitamina..." oninput="filtrar()"></label>
+<div class="logo">DROGARIA<br>POPULAR<span>FARMÁCIA • SÃO PAULO</span></div>
+<label class="search">🔍 <input id="busca" placeholder="Buscar: whey, vitamina, sabor..." oninput="render()"></label>
 <button class="cartBtn" onclick="abrirCarrinho()">🛒 <b id="cartCount">0</b></button>
 </div>
 
 <div class="hero">
-<small>⚡ ENTREGA EM 30 MIN</small>
-<h1>Seu remédio<br>na sua porta<br>em 30 min.</h1>
-<p>Peça pelo site e receba em casa. Sem fila, sem sair de casa. Aceitamos pix, crédito e convênios.</p>
-<div class="heroBtns"><button class="btnWhite" onclick="irPara('ofertas')">Ver ofertas do dia →</button><button class="btnZap" onclick="pedirZap()">💬 Pedir no WhatsApp</button></div>
-<div class="heroInfo"><div><b>30 min</b>Entrega média</div><div><b>4.9 ★</b>2.400 avaliações</div><div><b>24h</b>Aberto hoje</div></div>
+<small>⚡ ENTREGA EM 30 MIN • 84 PRODUTOS</small>
+<h1>Drogaria Popular<br>na sua porta<br>em 30 min.</h1>
+<p>R. Cruz do Espírito Santo, 771 - São Paulo. Remédios, vitaminas, suplementos, beleza e bebê com preço popular.</p>
+<div class="heroBtns"><button class="btnWhite" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver todos os 84 produtos →</button><button class="btnZap" onclick="pedirZap()">💬 Pedir no WhatsApp</button></div>
+<div class="stats"><div><b>84</b>Produtos</div><div><b>30 min</b>Entrega</div><div><b>4.9 ★</b>Avaliação</div><div><b>(11) 97971-6604</b>WhatsApp</div></div>
 </div>
 
 <div class="cats" id="cats">
-<button class="on" onclick="filtrarCat('todos',this)">Todos</button>
-<button onclick="filtrarCat('dor',this)">💊 Dor e Febre</button>
-<button onclick="filtrarCat('vitamina',this)">💪 Vitaminas</button>
+<button class="on" onclick="filtrarCat('todos',this)">Todos • 84</button>
+<button onclick="filtrarCat('suplemento',this)">💪 Suplementos</button>
+<button onclick="filtrarCat('vitamina',this)">💊 Vitaminas</button>
+<button onclick="filtrarCat('dor',this)">🤒 Dor e Febre</button>
 <button onclick="filtrarCat('beleza',this)">✨ Beleza</button>
 <button onclick="filtrarCat('bebe',this)">👶 Bebê</button>
 <button onclick="filtrarCat('higiene',this)">🧼 Higiene</button>
+<button onclick="filtrarCat('bebida',this)">🥤 Bebidas</button>
 </div>
 
-<div class="section" id="ofertas">
-<h2>🔥 Ofertas do dia</h2>
-<div class="grid" id="grid"></div>
+<div class="filtros">
+<select id="filtroSabor" onchange="render()"><option value="todos">Todos os sabores</option><option value="Chocolate">Chocolate</option><option value="Morango">Morango</option><option value="Baunilha">Baunilha</option><option value="Laranja">Laranja</option><option value="Limão">Limão</option><option value="Uva">Uva</option><option value="Coco">Coco</option><option value="Neutro">Neutro</option></select>
+<select id="ordem" onchange="render()"><option value="relev">Mais relevantes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="promo">Maior desconto</option></select>
 </div>
+
+<div class="count" id="count">Mostrando 84 produtos</div>
+
+<div class="section" id="produtos"><div class="grid" id="grid"></div></div>
 
 <div class="servs">
-<div class="serv"><div>🚚</div><b>Entrega Rápida</b><p>Em até 30 min na sua região, com rastreio.</p></div>
-<div class="serv"><div>💊</div><b>Receita no WhatsApp</b><p>Manda foto da receita que a gente separa.</p></div>
+<div class="serv"><div>🚚</div><b>Entrega 30 min</b><p>Na região da Cruz do Espírito Santo, São Paulo.</p></div>
+<div class="serv"><div>💊</div><b>Receita no Zap</b><p>Manda foto que separamos na hora.</p></div>
 <div class="serv"><div>💳</div><b>Pix e Cartão</b><p>Pague na entrega ou pelo link.</p></div>
-<div class="serv"><div>👩‍⚕️</div><b>Farmacêutico Online</b><p>Tira dúvida de dose e horário.</p></div>
+<div class="serv"><div>👩‍⚕️</div><b>Farmacêutico</b><p>Tira dúvida de dose e horário.</p></div>
 </div>
 
-<div class="about">
-<h2>Farmácia de bairro,<br>com preço de rede.</h2>
-<p>Atendemos Cuiabá e região há mais de 10 anos. Estoque real, preço na hora e entrega que chega de verdade.</p>
-<button onclick="pedirZap()">📍 Ver endereço e horário →</button>
+<div class="loja">
+<h2>📍 Drogaria Popular<br>São Paulo - SP</h2>
+<p>R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>WhatsApp: (11) 97971-6604<br>Aberto hoje até 23h • Entrega em até 30 min na região</p>
+<button onclick="pedirZap()">💬 Chamar no WhatsApp →</button><button onclick="verMapa()">📍 Como chegar →</button>
 </div>
 
-<div class="footer">Farmácia Vida Mais • Cuiabá - MT<br>Av. Principal, 123 • Aberto hoje até 23h<br>📞 (65) 99999-0000 • CNPJ 00.000.000/0001-00<br>© 2026 - Todos os direitos reservados</div>
-<div class="bar" onclick="abrirCarrinho()">🛒 Ver meu carrinho • <span id="barTotal">R$ 0,00</span> →</div>
+<div class="footer">Drogaria Popular • R. Cruz do Espírito Santo, 771 - São Paulo - SP<br>📞 (11) 97971-6604 • Aberto hoje até 23h<br>© 2026 Drogaria Popular - Todos os direitos reservados</div>
+<div class="bar" onclick="abrirCarrinho()">🛒 Ver carrinho • <span id="barTotal">R$ 0,00</span> →</div>
 
 <div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
 <div class="drawer" id="drawer">
@@ -142,41 +121,84 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <script>
-const WHATS="5565999990000";
-const produtos=[
-{id:1,nome:"Paracetamol 750mg - 20 comprimidos",cat:"dor",preco:12.90,old:18.90,tag:"-32% HOJE",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"},
-{id:2,nome:"Vitamina C 1000mg - 30 comprimidos",cat:"vitamina",preco:29.90,old:42.90,tag:"MAIS VENDIDO",img:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80"},
-{id:3,nome:"Protetor Solar FPS 60 - 120ml",cat:"beleza",preco:49.90,old:69.90,tag:"-29%",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80"},
-{id:4,nome:"Fralda Pampers G - 48 unidades",cat:"bebe",preco:89.90,old:119.90,tag:"OFERTA",img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80"},
-{id:5,nome:"Dipirona 500mg - 20 comprimidos",cat:"dor",preco:9.90,old:14.90,tag:"BARATO",img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=80"},
-{id:6,nome:"Vitamina D3 2000UI - 90 cápsulas",cat:"vitamina",preco:39.90,old:54.90,tag:"-27%",img:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80"},
-{id:7,nome:"Hidratante Facial - 50ml",cat:"beleza",preco:34.90,old:49.90,tag:"NOVO",img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80"},
-{id:8,nome:"Shampoo Neutro 400ml",cat:"higiene",preco:19.90,old:27.90,tag:"-29%",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"},
-{id:9,nome:"Lenço Umedecido - 96 unidades",cat:"bebe",preco:24.90,old:32.90,tag:"LEVE 2",img:"https://images.unsplash.com/photo-1584839404042-8bc21d240e91?w=600&q=80"},
-{id:10,nome:"Álcool em Gel 70% - 500ml",cat:"higiene",preco:14.90,old:19.90,tag:"ESSENCIAL",img:"https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=600&q=80"},
-{id:11,nome:"Ibuprofeno 400mg - 20 comprimidos",cat:"dor",preco:16.90,old:22.90,tag:"-26%",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"},
-{id:12,nome:"Colágeno Hidrolisado - 300g",cat:"vitamina",preco:59.90,old:89.90,tag:"TOP",img:"https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?w=600&q=80"},
-];
-let carrinho={};
-let catAtual='todos';
+const WHATS="5511979716604";
+const ENDERECO="R. Cruz do Espírito Santo, 771, São Paulo - SP";
+const IMG={
+whey:"https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600&q=80",
+vitC:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+colageno:"https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?w=600&q=80",
+creatina:"https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=600&q=80",
+paracetamol:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+dipirona:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=80",
+protetor:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80",
+hidratante:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80",
+shampoo:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80",
+fralda:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80",
+lenco:"https://images.unsplash.com/photo-1584839404042-8bc21d240e91?w=600&q=80",
+alcool:"https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=600&q=80",
+vitD:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+omega:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+energetico:"https://images.unsplash.com/photo-1622543925917-763c34d1a86e?w=600&q=80"
+};
+let produtos=[]; let id=1;
+function addProduto(nome,cat,preco,old,tag,img,sabor,tamanho){produtos.push({id:id++,nome,cat,preco,old,tag,img,sabor,tamanho});}
+let saboresWhey=["Chocolate","Morango","Baunilha","Coco","Neutro"];
+let tamanhosWhey=["900g","1,8kg","450g"];
+saboresWhey.forEach((s,i)=>{tamanhosWhey.forEach((t,j)=>{addProduto(`Whey Protein Concentrado - ${t}`, "suplemento", 89.90 + i*10 + j*40, 129.90 + i*10 + j*50, j===1?"MAIS VENDIDO":"-31%", IMG.whey, s, t);});});
+["Chocolate","Morango","Baunilha","Limão","Uva"].forEach(s=>{addProduto(`Creatina Monohidratada - 300g`, "suplemento", 69.90, 99.90, "TOP", IMG.creatina, s, "300g");});
+["Morango","Laranja","Limão","Uva","Neutro"].forEach(s=>{addProduto(`Colágeno Hidrolisado - 300g`, "suplemento", 59.90, 89.90, "-33%", IMG.colageno, s, "300g");});
+["Chocolate","Baunilha","Morango"].forEach(s=>{addProduto(`Hipercalórico - 1,4kg`, "suplemento", 79.90, 109.90, "GANHO MASSA", IMG.whey, s, "1,4kg");});
+["Laranja","Limão","Uva"].forEach(s=>{addProduto(`BCAA 2:1:1 - 300g`, "suplemento", 64.90, 84.90, "-24%", IMG.creatina, s, "300g");});
+["Laranja","Limão","Uva","Morango","Neutro"].forEach(s=>{addProduto(`Vitamina C 1000mg - 30 comp`, "vitamina", 29.90, 42.90, "IMUNIDADE", IMG.vitC, s, "30 comp");});
+["Neutro","Laranja"].forEach(s=>{addProduto(`Vitamina D3 2000UI - 90 cáps`, "vitamina", 39.90, 54.90, "-27%", IMG.vitD, s, "90 cáps");});
+["Neutro","Limão"].forEach(s=>{addProduto(`Ômega 3 - 120 cáps`, "vitamina", 54.90, 74.90, "CORAÇÃO", IMG.omega, s, "120 cáps");});
+["Morango","Laranja","Uva"].forEach(s=>{addProduto(`Multivitamínico - 60 comp`, "vitamina", 44.90, 59.90, "COMPLETO", IMG.vitC, s, "60 comp");});
+["Chocolate","Morango","Baunilha"].forEach(s=>{addProduto(`Vitamina Kids Goma - 60 gomas`, "vitamina", 49.90, 69.90, "KIDS", IMG.vitC, s, "60 gomas");});
+["Neutro"].forEach(s=>{addProduto(`Complexo B - 60 comp`, "vitamina", 24.90, 34.90, "-29%", IMG.vitD, s, "60 comp");});
+["Laranja","Limão"].forEach(s=>{addProduto(`Vitamina C Efervescente - 20 comp`, "vitamina", 22.90, 32.90, "EFERVESCENTE", IMG.vitC, s, "20 comp");});
+["Neutro","Neutro","Neutro"].forEach((s,i)=>{let t=["10 comp","20 comp","30 comp"][i]; addProduto(`Paracetamol 750mg - ${t}`, "dor", 9.90+i*4, 14.90+i*5, "-33%", IMG.paracetamol, s, t);});
+["Neutro","Neutro"].forEach((s,i)=>{let t=["10 comp","20 comp"][i]; addProduto(`Dipirona 500mg - ${t}`, "dor", 7.90+i*4, 12.90+i*4, "BARATO", IMG.dipirona, s, t);});
+["Neutro","Neutro"].forEach((s,i)=>{let t=["12 comp","20 comp"][i]; addProduto(`Ibuprofeno 400mg - ${t}`, "dor", 14.90+i*5, 21.90+i*5, "-31%", IMG.paracetamol, s, t);});
+["Neutro","Neutro","Neutro"].forEach((s,i)=>{let t=["10 comp","20 comp","30 comp"][i]; addProduto(`Dorflex - ${t}`, "dor", 12.90+i*5, 18.90+i*5, "ALÍVIO RÁPIDO", IMG.dipirona, s, t);});
+["Neutro"].forEach(s=>{addProduto(`Neosaldina - 20 comp`, "dor", 18.90, 26.90, "-30%", IMG.paracetamol, s, "20 comp");});
+["Neutro"].forEach(s=>{addProduto(`Buscopan - 20 comp`, "dor", 21.90, 29.90, "CÓLICA", IMG.dipirona, s, "20 comp");});
+["Neutro","Neutro","Neutro"].forEach((s,i)=>{let t=["FPS 30 - 120ml","FPS 50 - 120ml","FPS 60 - 120ml"][i]; addProduto(`Protetor Solar - ${t}`, "beleza", 39.90+i*8, 59.90+i*8, "-33%", IMG.protetor, s, t);});
+["Coco","Neutro","Morango"].forEach(s=>{addProduto(`Hidratante Facial - 50ml`, "beleza", 34.90, 49.90, "PELE SECA", IMG.hidratante, s, "50ml");});
+["Neutro","Coco"].forEach(s=>{addProduto(`Hidratante Corporal - 400ml`, "beleza", 28.90, 39.90, "-28%", IMG.hidratante, s, "400ml");});
+["Neutro"].forEach(s=>{addProduto(`Sérum Vitamina C - 30ml`, "beleza", 59.90, 89.90, "ANTI-IDADE", IMG.protetor, s, "30ml");});
+["Neutro"].forEach(s=>{addProduto(`Água Micelar - 200ml`, "beleza", 24.90, 34.90, "LIMPEZA", IMG.hidratante, s, "200ml");});
+["Neutro","Neutro","Neutro","Neutro"].forEach((s,i)=>{let t=["P - 48 un","M - 44 un","G - 40 un","XG - 36 un"][i]; addProduto(`Fralda Premium - ${t}`, "bebe", 79.90+i*5, 109.90+i*5, "OFERTA", IMG.fralda, s, t);});
+["Neutro","Neutro"].forEach((s,i)=>{let t=["48 un","96 un"][i]; addProduto(`Lenço Umedecido - ${t}`, "bebe", 19.90+i*8, 29.90+i*8, "LEVE MAIS", IMG.lenco, s, t);});
+["Neutro","Neutro"].forEach((s,i)=>{let t=["400g","800g"][i]; addProduto(`Leite em Pó Infantil - ${t}`, "bebe", 49.90+i*40, 69.90+i*40, "ESSENCIAL", IMG.fralda, s, t);});
+["Neutro","Coco","Neutro"].forEach((s,i)=>{let t=["200ml","400ml","750ml"][i]; addProduto(`Shampoo Neutro - ${t}`, "higiene", 16.90+i*6, 24.90+i*6, "-32%", IMG.shampoo, s, t);});
+["Neutro","Neutro"].forEach((s,i)=>{let t=["500ml","1L"][i]; addProduto(`Álcool em Gel 70% - ${t}`, "higiene", 12.90+i*8, 19.90+i*8, "PROTEÇÃO", IMG.alcool, s, t);});
+["Neutro"].forEach(s=>{addProduto(`Sabonete Líquido - 500ml`, "higiene", 18.90, 26.90, "SUAVE", IMG.shampoo, s, "500ml");});
+["Laranja","Limão","Uva","Morango"].forEach(s=>{addProduto(`Bebida Isotônica - 500ml`, "bebida", 7.90, 11.90, "HIDRATAÇÃO", IMG.energetico, s, "500ml");});
+
+let carrinho={}; let catAtual='todos';
 function formatar(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
 function render(){
   let busca=document.getElementById('busca').value.toLowerCase();
-  let lista=produtos.filter(p=>(catAtual==='todos'||p.cat===catAtual)&&(p.nome.toLowerCase().includes(busca)));
+  let saborFiltro=document.getElementById('filtroSabor').value;
+  let ordem=document.getElementById('ordem').value;
+  let lista=produtos.filter(p=>(catAtual==='todos'||p.cat===catAtual)&&(saborFiltro==='todos'||p.sabor===saborFiltro)&&(p.nome.toLowerCase().includes(busca)||p.sabor.toLowerCase().includes(busca)||p.tamanho.toLowerCase().includes(busca)));
+  if(ordem==='menor') lista.sort((a,b)=>a.preco-b.preco);
+  if(ordem==='maior') lista.sort((a,b)=>b.preco-a.preco);
+  if(ordem==='promo') lista.sort((a,b)=>(b.old-b.preco)-(a.old-a.preco));
+  document.getElementById('count').textContent=`Mostrando ${lista.length} produtos • ${produtos.length} no total`;
   document.getElementById('grid').innerHTML=lista.map(p=>`
     <div class="card">
-      <img src="${p.img}">
-      <span class="tag">${p.tag}</span>
+      <img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80'" alt="${p.nome}">
+      <span class="tag">${p.tag} • ${p.cat.toUpperCase()}</span>
       <h3>${p.nome}</h3>
+      <span class="sabor">🍓 Sabor: ${p.sabor} • 📦 ${p.tamanho}</span>
       <span class="old">${formatar(p.old)}</span>
-      <div class="price">${formatar(p.preco)} <small>/ un</small></div>
-      <button onclick="add(${p.id},this)">+ Adicionar</button>
-    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:#888">Nenhum produto encontrado. Tenta buscar por outro nome.</p>';
+      <div class="price">${formatar(p.preco)}</div>
+      <button onclick="add(${p.id})">+ Adicionar</button>
+    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:#888">Nenhum produto. Tente outro sabor.</p>';
 }
-function filtrar(){render();}
 function filtrarCat(cat,btn){catAtual=cat;document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
-function irPara(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function add(id,btn){carrinho[id]=(carrinho[id]||0)+1;btn.textContent='✓ Adicionado';btn.className='added';setTimeout(()=>{btn.textContent='+ Adicionar';btn.className='';},800);atualizarCarrinho();}
+function add(id){carrinho[id]=(carrinho[id]||0)+1;atualizarCarrinho();}
 function atualizarCarrinho(){
   let qtd=Object.values(carrinho).reduce((a,b)=>a+b,0);
   let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
@@ -184,20 +206,19 @@ function atualizarCarrinho(){
   document.getElementById('barTotal').textContent=formatar(total);
   document.getElementById('totalVal').textContent=formatar(total);
   let box=document.getElementById('cartItems');
-  if(qtd===0){box.innerHTML='<div class="empty">🛒<br><br>Seu carrinho está vazio.<br>Adicione um produto pra continuar.</div>';return;}
-  box.innerHTML=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `
-    <div class="cartItem"><img src="${p.img}"><div><h4>${p.nome}</h4><p>${formatar(p.preco)}</p></div>
-    <div class="qty"><button onclick="mudar(${id},-1)">-</button><b>${q}</b><button onclick="mudar(${id},1)">+</button></div></div>`;}).join('');
+  if(qtd===0){box.innerHTML='<div class="empty">🛒<br><br>Carrinho vazio.<br>Adicione um produto.</div>';return;}
+  box.innerHTML=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `<div class="cartItem"><img src="${p.img}"><div><h4>${p.nome}<br><small>${p.sabor} • ${p.tamanho}</small></h4><p>${formatar(p.preco)}</p></div><div class="qty"><button onclick="mudar(${id},-1)">-</button><b>${q}</b><button onclick="mudar(${id},1)">+</button></div></div>`;}).join('');
 }
 function mudar(id,d){carrinho[id]+=d;if(carrinho[id]<=0)delete carrinho[id];atualizarCarrinho();}
 function abrirCarrinho(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
 function fecharCarrinho(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
-function pedirZap(){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo site da Farmácia Vida Mais e quero fazer um pedido 💊")}`,"_blank");}
+function pedirZap(){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo site da Drogaria Popular 💊 Quero fazer um pedido!")}`,"_blank");}
+function verMapa(){window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ENDERECO)}`,"_blank");}
 function finalizar(){
-  if(Object.keys(carrinho).length===0){alert("Adicione um produto antes de finalizar!");return;}
-  let itens=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `• ${q}x ${p.nome} - ${formatar(p.preco*q)}`;}).join("\n");
+  if(Object.keys(carrinho).length===0){alert("Adicione um produto antes!");return;}
+  let itens=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `• ${q}x ${p.nome} (${p.sabor} • ${p.tamanho}) - ${formatar(p.preco*q)}`;}).join("\n");
   let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
-  let msg=`💊 *NOVO PEDIDO - FARMÁCIA VIDA MAIS*\n\n${itens}\n\n*Total: ${formatar(total)}*\n\nNome:\nEndereço:\nForma de pagamento:`;
+  let msg=`💊 *NOVO PEDIDO - DROGARIA POPULAR*\n📍 ${ENDERECO}\n\n${itens}\n\n*Total: ${formatar(total)}*\n\nNome:\nEndereço de entrega:\nForma de pagamento:`;
   window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
 }
 render();atualizarCarrinho();
