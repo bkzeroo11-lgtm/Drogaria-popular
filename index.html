@@ -3,125 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURUM - Rise Above The Park</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Farmácia Vida Mais - Entrega em 30 min</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:Inter,system-ui;background:#0E0E0E;color:#fff;overflow-x:hidden}
-img{display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui;background:#F6F8FA;color:#111}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
 /* TOPO */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent)}
-.top b{letter-spacing:2px;font-size:14px;line-height:1}
-.top b span{font-size:9px;opacity:.7;letter-spacing:1px;display:block;font-weight:400}
-.top button{background:#fff;color:#111;border:0;padding:10px 14px;border-radius:999px;font-weight:800;font-size:12px}
+.top{background:#0A8A4A;color:#fff;padding:10px 16px;text-align:center;font-size:12px;font-weight:600}
+.header{position:sticky;top:0;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{font-size:20px;font-weight:900;line-height:1;color:#0A8A4A}
+.logo span{color:#111;font-size:11px;display:block;font-weight:600;letter-spacing:1px}
+.search{flex:1;display:flex;background:#F0F3F5;border-radius:999px;padding:10px 14px;gap:8px;align-items:center}
+.search input{border:0;background:transparent;outline:none;width:100%;font-size:14px}
+.cartBtn{position:relative;background:#111;color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:18px;flex-shrink:0}
+.cartBtn b{position:absolute;top:-4px;right:-4px;background:#FF3B30;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 /* HERO */
-.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 45%,rgba(0,0,0,.75))}
-.heroTxt{position:absolute;left:16px;right:16px;bottom:90px;z-index:2}
-.heroTxt small{letter-spacing:3px;font-size:11px;color:#FFD88A;text-transform:uppercase}
-.heroTxt h1{font-family:"Cormorant Garamond",serif;font-size:56px;line-height:.9;margin:10px 0}
-.heroTxt p{font-size:14px;line-height:1.6;opacity:.85;max-width:360px}
-.heroTxt button{margin-top:14px;padding:13px 20px;border-radius:999px;border:0;font-weight:800;background:#fff;color:#111}
-/* BARRA ARRASTAR */
-.swipeHint{background:#C9A86A;color:#111;text-align:center;padding:12px;font-weight:800;font-size:13px;position:sticky;top:0;z-index:40}
-/* TOUR - AGORA É ARRASTAR PRO LADO, FUNCIONA SEMPRE */
-.tourWrap{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.tourWrap::-webkit-scrollbar{display:none}
-.slide{min-width:100vw;width:100vw;height:82vh;min-height:520px;position:relative;scroll-snap-align:start;flex-shrink:0;overflow:hidden}
-.slide img{width:100%;height:100%;object-fit:cover}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65))}
-.slideCard{position:absolute;left:16px;right:16px;bottom:20px;z-index:2;background:#fff;color:#111;border-radius:16px;padding:16px}
-.slideCard small{letter-spacing:2px;font-size:10px;color:#A67C2E;font-weight:800;text-transform:uppercase}
-.slideCard h3{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1;margin:6px 0}
-.slideCard p{font-size:13px;color:#666;line-height:1.5}
-.slideNum{position:absolute;right:16px;top:16px;z-index:2;background:rgba(0,0,0,.55);padding:9px 13px;border-radius:999px;font-size:12px}
-/* BOLINHAS */
-.dots{display:flex;justify-content:center;gap:8px;padding:16px;background:#0E0E0E}
-.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#444;cursor:pointer;padding:0}
-.dots button.on{width:28px;border-radius:99px;background:#C9A86A}
-/* SETAS */
-.arrows{display:flex;gap:10px;justify-content:center;padding:0 16px 20px;background:#0E0E0E}
-.arrows button{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1A1A1A;color:#fff;font-weight:800;cursor:pointer}
-/* PLANTA */
-.planta{background:#F2EFE9;color:#111;padding:30px 16px 40px}
-.planta h2{font-family:"Cormorant Garamond",serif;font-size:42px;line-height:1;margin:10px 0}
-.planta p{color:#666;font-size:14px;line-height:1.6}
-.andares{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.andares button{padding:11px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700}
-.andares button.on{background:#111;color:#fff}
-.planta img{width:100%;height:320px;object-fit:cover;border-radius:16px;margin-top:16px}
-/* CTA */
-.cta{background:#F2EFE9;color:#111;padding:40px 16px 50px;text-align:center;border-top:1px solid #E5DDD2}
-.cta h2{font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1}
-.cta p{color:#666;margin:12px auto;max-width:420px;font-size:14px;line-height:1.6}
-.cta button{padding:15px 22px;border-radius:999px;border:0;font-weight:800;margin:6px 4px;cursor:pointer}
-.btnDark{background:#111;color:#fff}
+.hero{margin:14px 16px;background:#0A8A4A;color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.hero small{background:#FFD700;color:#111;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.hero h1{font-size:32px;line-height:1.05;margin:12px 0 8px;font-weight:900}
+.hero p{font-size:14px;opacity:.9;line-height:1.5}
+.heroBtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.heroBtns button{padding:12px 16px;border-radius:999px;border:0;font-weight:800;font-size:13px}
+.btnWhite{background:#fff;color:#111}
 .btnZap{background:#25D366;color:#fff}
-.footer{background:#0E0E0E;padding:20px;text-align:center;font-size:12px;color:#777}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;color:#111;border-radius:999px;padding:14px 16px;display:flex;justify-content:space-between;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer}
+.heroInfo{display:flex;gap:16px;margin-top:16px;font-size:12px;font-weight:600}
+.heroInfo b{display:block;font-size:16px}
+/* CATEGORIAS */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{white-space:nowrap;padding:10px 16px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:13px;flex-shrink:0}
+.cats button.on{background:#111;color:#fff;border-color:#111}
+/* OFERTAS */
+.section{padding:6px 16px 20px}
+.section h2{font-size:20px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;flex-direction:column}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.card .tag{font-size:10px;font-weight:800;color:#0A8A4A;background:#E6F7EE;padding:4px 8px;border-radius:999px;width:fit-content;margin:8px 0 6px}
+.card .tag.red{color:#FF3B30;background:#FFE9E7}
+.card h3{font-size:13px;line-height:1.3;min-height:34px}
+.card .old{font-size:11px;color:#999;text-decoration:line-through;margin-top:6px}
+.card .price{font-size:18px;font-weight:900;color:#0A8A4A}
+.card .price small{font-size:11px;color:#666;font-weight:600}
+.card button{margin-top:10px;background:#0A8A4A;color:#fff;border:0;padding:11px;border-radius:999px;font-weight:800;font-size:13px}
+.card button.added{background:#111}
+/* SERVIÇOS */
+.servs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 20px}
+.serv{background:#fff;border-radius:16px;padding:16px;text-align:center}
+.serv div{font-size:28px}
+.serv b{display:block;margin:6px 0 4px;font-size:14px}
+.serv p{font-size:12px;color:#666;line-height:1.4}
+/* SOBRE */
+.about{margin:0 16px 20px;background:#111;color:#fff;border-radius:20px;padding:20px}
+.about h2{font-size:22px;line-height:1.2}
+.about p{font-size:13px;opacity:.8;line-height:1.6;margin:8px 0 14px}
+.about button{background:#fff;color:#111;border:0;padding:12px 18px;border-radius:999px;font-weight:800}
+/* CARRINHO */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:90;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawerHead{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.drawerHead b{font-size:18px}
+.drawerHead button{border:0;background:#F0F0F0;width:32px;height:32px;border-radius:50%;font-size:16px}
+.cartItems{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cartItem{display:flex;gap:10px;align-items:center;background:#F8F9FA;padding:10px;border-radius:12px}
+.cartItem img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.cartItem div{flex:1}
+.cartItem h4{font-size:13px;line-height:1.3}
+.cartItem p{font-size:13px;font-weight:800;color:#0A8A4A;margin-top:2px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800}
+.empty{text-align:center;padding:40px 16px;color:#888;font-size:14px}
+.drawerFoot{padding:16px;border-top:1px solid #eee}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:12px}
+.drawerFoot button{width:100%;padding:15px;border-radius:999px;border:0;font-weight:800;font-size:15px}
+.btnFinal{background:#25D366;color:#fff}
+.footer{background:#fff;padding:20px 16px;text-align:center;font-size:12px;color:#888;line-height:1.6}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#111;color:#fff;border-radius:999px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 
-<div class="top"><b>AURUM<span>RISE ABOVE THE PARK</span></b><button onclick="agendar()">Agendar visita →</button></div>
+<div class="top">🚚 ENTREGA GRÁTIS acima de R$ 60 • Em até 30 min na sua região</div>
+
+<div class="header">
+<div class="logo">VIDA MAIS<span>FARMÁCIA • DROGARIA</span></div>
+<label class="search">🔍 <input id="busca" placeholder="Buscar remédio, vitamina..." oninput="filtrar()"></label>
+<button class="cartBtn" onclick="abrirCarrinho()">🛒 <b id="cartCount">0</b></button>
+</div>
 
 <div class="hero">
-<img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80">
-<div class="heroTxt">
-<small>◆ Obra Entregue • Frente para o Parque</small>
-<h1>RISE<br>ABOVE<br>THE PARK.</h1>
-<p>Obra já feita. Arraste pro lado e entre dentro do apartamento.</p>
-<button onclick="document.getElementById('tour').scrollIntoView({behavior:'smooth'})">Entrar no apê →</button>
-</div>
+<small>⚡ ENTREGA EM 30 MIN</small>
+<h1>Seu remédio<br>na sua porta<br>em 30 min.</h1>
+<p>Peça pelo site e receba em casa. Sem fila, sem sair de casa. Aceitamos pix, crédito e convênios.</p>
+<div class="heroBtns"><button class="btnWhite" onclick="irPara('ofertas')">Ver ofertas do dia →</button><button class="btnZap" onclick="pedirZap()">💬 Pedir no WhatsApp</button></div>
+<div class="heroInfo"><div><b>30 min</b>Entrega média</div><div><b>4.9 ★</b>2.400 avaliações</div><div><b>24h</b>Aberto hoje</div></div>
 </div>
 
-<div class="swipeHint" id="swipeHint">👉 ARRASTE PRO LADO PRA ENTRAR NA OBRA 👉</div>
-
-<!-- TOUR QUE FUNCIONA -->
-<div class="tourWrap" id="tour">
-<div class="slide"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80"><div class="slideNum">01 / 06 • SALA</div><div class="slideCard"><small>Living</small><h3>Oak, bouclé e um toque de cor</h3><p>Sala integrada com vista total. Continue arrastando.</p></div></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=80"><div class="slideNum">02 / 06 • VISTA</div><div class="slideCard"><small>Vista</small><h3>Dawn on two sides</h3><p>Sol da manhã de um lado, pôr do sol do outro.</p></div></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1200&q=80"><div class="slideNum">03 / 06 • COZINHA</div><div class="slideCard"><small>Cozinha</small><h3>A table for eight by the glass</h3><p>Mesa pra 8 colada no vidro, cozinha integrada.</p></div></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=80"><div class="slideNum">04 / 06 • HALL</div><div class="slideCard"><small>Hall</small><h3>Arrive on travertine and walnut</h3><p>Chegada com travertino e nogal.</p></div></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"><div class="slideNum">05 / 06 • SUÍTE</div><div class="slideCard"><small>Suíte Master</small><h3>Wake above the treetops</h3><p>Acorda acima das copas das árvores.</p></div></div>
-<div class="slide"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1200&q=80"><div class="slideNum">06 / 06 • BANHEIRO</div><div class="slideCard"><small>Banheiro</small><h3>Travertine, light and water</h3><p>Banheiro spa, travertino e ducha dupla.</p></div></div>
+<div class="cats" id="cats">
+<button class="on" onclick="filtrarCat('todos',this)">Todos</button>
+<button onclick="filtrarCat('dor',this)">💊 Dor e Febre</button>
+<button onclick="filtrarCat('vitamina',this)">💪 Vitaminas</button>
+<button onclick="filtrarCat('beleza',this)">✨ Beleza</button>
+<button onclick="filtrarCat('bebe',this)">👶 Bebê</button>
+<button onclick="filtrarCat('higiene',this)">🧼 Higiene</button>
 </div>
 
-<div class="dots" id="dots"></div>
-<div class="arrows"><button onclick="mover(-1)">← Anterior</button><button onclick="mover(1)">Próximo →</button></div>
-
-<div class="planta">
-<span style="letter-spacing:3px;font-size:11px;color:#A67C2E;font-weight:800">PLANTA • LEVEL 18</span>
-<h2>Um andar,<br>uma planta inteira.</h2>
-<p>Troque de andar e veja a planta mudar.</p>
-<div class="andares"><button onclick="trocar(15,this)">Andar 15 • 172m²</button><button onclick="trocar(17,this)">Andar 17 • 187m²</button><button class="on" onclick="trocar(18,this)">Andar 18 • 187m² ★</button></div>
-<img id="plantaImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
+<div class="section" id="ofertas">
+<h2>🔥 Ofertas do dia</h2>
+<div class="grid" id="grid"></div>
 </div>
 
-<div class="cta">
-<span style="letter-spacing:3px;font-size:11px;color:#A67C2E;font-weight:800">MAKE IT YOURS</span>
-<h2>Make it<br>yours.</h2>
-<p>Essa obra já foi entregue. A próxima pode ser a sua.</p>
-<button class="btnDark" onclick="agendar()">Agendar visita →</button><button class="btnZap" onclick="agendar()">💬 WhatsApp</button>
+<div class="servs">
+<div class="serv"><div>🚚</div><b>Entrega Rápida</b><p>Em até 30 min na sua região, com rastreio.</p></div>
+<div class="serv"><div>💊</div><b>Receita no WhatsApp</b><p>Manda foto da receita que a gente separa.</p></div>
+<div class="serv"><div>💳</div><b>Pix e Cartão</b><p>Pague na entrega ou pelo link.</p></div>
+<div class="serv"><div>👩‍⚕️</div><b>Farmacêutico Online</b><p>Tira dúvida de dose e horário.</p></div>
 </div>
-<div class="footer">© 2026 AURUM • Obra Entregue • (11) 97971-6604</div>
-<div class="bar" onclick="agendar()">Quero uma igual a essa → <span>💬</span></div>
+
+<div class="about">
+<h2>Farmácia de bairro,<br>com preço de rede.</h2>
+<p>Atendemos Cuiabá e região há mais de 10 anos. Estoque real, preço na hora e entrega que chega de verdade.</p>
+<button onclick="pedirZap()">📍 Ver endereço e horário →</button>
+</div>
+
+<div class="footer">Farmácia Vida Mais • Cuiabá - MT<br>Av. Principal, 123 • Aberto hoje até 23h<br>📞 (65) 99999-0000 • CNPJ 00.000.000/0001-00<br>© 2026 - Todos os direitos reservados</div>
+<div class="bar" onclick="abrirCarrinho()">🛒 Ver meu carrinho • <span id="barTotal">R$ 0,00</span> →</div>
+
+<div class="overlay" id="overlay" onclick="fecharCarrinho()"></div>
+<div class="drawer" id="drawer">
+<div class="drawerHead"><b>🛒 Meu Carrinho</b><button onclick="fecharCarrinho()">✕</button></div>
+<div class="cartItems" id="cartItems"></div>
+<div class="drawerFoot"><div class="total"><span>Total</span><span id="totalVal">R$ 0,00</span></div><button class="btnFinal" onclick="finalizar()">💬 Finalizar no WhatsApp →</button></div>
+</div>
 
 <script>
-const WHATS="5511979716604";
-const tour=document.getElementById('tour');
-const dotsBox=document.getElementById('dots');
-let atual=0;
-for(let i=0;i<6;i++){let b=document.createElement('button');if(i===0)b.className='on';b.onclick=()=>irPara(i);dotsBox.appendChild(b);}
-function irPara(i){atual=i;tour.scrollTo({left:i*window.innerWidth,behavior:'smooth'});atualizarDots();}
-function mover(d){irPara(Math.max(0,Math.min(5,atual+d)));}
-function atualizarDots(){dotsBox.querySelectorAll('button').forEach((b,i)=>b.className=i===atual?'on':'');}
-tour.addEventListener('scroll',()=>{let i=Math.round(tour.scrollLeft/window.innerWidth);if(i!==atual){atual=i;atualizarDots();}});
-function trocar(n,btn){document.querySelectorAll('.andares button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.getElementById('plantaImg').src=n===15?"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80";}
-function agendar(){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent("🏛️ AURUM - Vi o tour da obra e quero uma igual! Pode me passar mais detalhes?")}`,"_blank");}
-// esconde dica depois que arrastar
-tour.addEventListener('scroll',()=>{document.getElementById('swipeHint').style.display='none';},{once:true});
+const WHATS="5565999990000";
+const produtos=[
+{id:1,nome:"Paracetamol 750mg - 20 comprimidos",cat:"dor",preco:12.90,old:18.90,tag:"-32% HOJE",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"},
+{id:2,nome:"Vitamina C 1000mg - 30 comprimidos",cat:"vitamina",preco:29.90,old:42.90,tag:"MAIS VENDIDO",img:"https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80"},
+{id:3,nome:"Protetor Solar FPS 60 - 120ml",cat:"beleza",preco:49.90,old:69.90,tag:"-29%",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80"},
+{id:4,nome:"Fralda Pampers G - 48 unidades",cat:"bebe",preco:89.90,old:119.90,tag:"OFERTA",img:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80"},
+{id:5,nome:"Dipirona 500mg - 20 comprimidos",cat:"dor",preco:9.90,old:14.90,tag:"BARATO",img:"https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=80"},
+{id:6,nome:"Vitamina D3 2000UI - 90 cápsulas",cat:"vitamina",preco:39.90,old:54.90,tag:"-27%",img:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80"},
+{id:7,nome:"Hidratante Facial - 50ml",cat:"beleza",preco:34.90,old:49.90,tag:"NOVO",img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80"},
+{id:8,nome:"Shampoo Neutro 400ml",cat:"higiene",preco:19.90,old:27.90,tag:"-29%",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"},
+{id:9,nome:"Lenço Umedecido - 96 unidades",cat:"bebe",preco:24.90,old:32.90,tag:"LEVE 2",img:"https://images.unsplash.com/photo-1584839404042-8bc21d240e91?w=600&q=80"},
+{id:10,nome:"Álcool em Gel 70% - 500ml",cat:"higiene",preco:14.90,old:19.90,tag:"ESSENCIAL",img:"https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=600&q=80"},
+{id:11,nome:"Ibuprofeno 400mg - 20 comprimidos",cat:"dor",preco:16.90,old:22.90,tag:"-26%",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"},
+{id:12,nome:"Colágeno Hidrolisado - 300g",cat:"vitamina",preco:59.90,old:89.90,tag:"TOP",img:"https://images.unsplash.com/photo-1610725664285-7c57e6eeac3f?w=600&q=80"},
+];
+let carrinho={};
+let catAtual='todos';
+function formatar(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function render(){
+  let busca=document.getElementById('busca').value.toLowerCase();
+  let lista=produtos.filter(p=>(catAtual==='todos'||p.cat===catAtual)&&(p.nome.toLowerCase().includes(busca)));
+  document.getElementById('grid').innerHTML=lista.map(p=>`
+    <div class="card">
+      <img src="${p.img}">
+      <span class="tag">${p.tag}</span>
+      <h3>${p.nome}</h3>
+      <span class="old">${formatar(p.old)}</span>
+      <div class="price">${formatar(p.preco)} <small>/ un</small></div>
+      <button onclick="add(${p.id},this)">+ Adicionar</button>
+    </div>`).join('') || '<p style="grid-column:1/-1;text-align:center;padding:20px;color:#888">Nenhum produto encontrado. Tenta buscar por outro nome.</p>';
+}
+function filtrar(){render();}
+function filtrarCat(cat,btn){catAtual=cat;document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render();}
+function irPara(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function add(id,btn){carrinho[id]=(carrinho[id]||0)+1;btn.textContent='✓ Adicionado';btn.className='added';setTimeout(()=>{btn.textContent='+ Adicionar';btn.className='';},800);atualizarCarrinho();}
+function atualizarCarrinho(){
+  let qtd=Object.values(carrinho).reduce((a,b)=>a+b,0);
+  let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
+  document.getElementById('cartCount').textContent=qtd;
+  document.getElementById('barTotal').textContent=formatar(total);
+  document.getElementById('totalVal').textContent=formatar(total);
+  let box=document.getElementById('cartItems');
+  if(qtd===0){box.innerHTML='<div class="empty">🛒<br><br>Seu carrinho está vazio.<br>Adicione um produto pra continuar.</div>';return;}
+  box.innerHTML=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `
+    <div class="cartItem"><img src="${p.img}"><div><h4>${p.nome}</h4><p>${formatar(p.preco)}</p></div>
+    <div class="qty"><button onclick="mudar(${id},-1)">-</button><b>${q}</b><button onclick="mudar(${id},1)">+</button></div></div>`;}).join('');
+}
+function mudar(id,d){carrinho[id]+=d;if(carrinho[id]<=0)delete carrinho[id];atualizarCarrinho();}
+function abrirCarrinho(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
+function fecharCarrinho(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function pedirZap(){window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent("Olá! Vim pelo site da Farmácia Vida Mais e quero fazer um pedido 💊")}`,"_blank");}
+function finalizar(){
+  if(Object.keys(carrinho).length===0){alert("Adicione um produto antes de finalizar!");return;}
+  let itens=Object.entries(carrinho).map(([id,q])=>{let p=produtos.find(x=>x.id==id);return `• ${q}x ${p.nome} - ${formatar(p.preco*q)}`;}).join("\n");
+  let total=Object.entries(carrinho).reduce((s,[id,q])=>s+produtos.find(p=>p.id==id).preco*q,0);
+  let msg=`💊 *NOVO PEDIDO - FARMÁCIA VIDA MAIS*\n\n${itens}\n\n*Total: ${formatar(total)}*\n\nNome:\nEndereço:\nForma de pagamento:`;
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+render();atualizarCarrinho();
 </script>
 </body>
 </html>
