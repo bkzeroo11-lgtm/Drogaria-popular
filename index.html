@@ -14,7 +14,7 @@ body{background:#FFF8F0;color:#221407;padding-bottom:110px;overflow-x:hidden}
 .top .cta{background:#FFC53D;color:#221407;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;border:0;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .menuBar{background:#221407;padding:0 16px 12px;display:flex;gap:18px;overflow-x:auto;position:sticky;top:52px;z-index:19}
 .menuBar a{color:#fff;text-decoration:none;white-space:nowrap;font-size:13px;opacity:.9}
-.hero{background:#221407;color:#fff;padding:20px 16px 28px;border-radius:0 0 28px 28px}
+.hero{background:#221407;color:#fff;padding:20px 16px 28px;border-radius:0 0 28px 28px;overflow:hidden}
 .hero small{color:#FFC53D;font-weight:800;letter-spacing:1px;font-size:12px;text-transform:uppercase}
 .hero h1{font-family:Fraunces,serif;font-size:36px;line-height:.95;margin:10px 0}
 .hero h1 i{color:#FFC53D;font-family:Fraunces,serif}
@@ -23,7 +23,21 @@ body{background:#FFF8F0;color:#221407;padding-bottom:110px;overflow-x:hidden}
 .hero .btns button{padding:13px 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer}
 .btnAmarelo{background:#FFC53D}
 .btnBorda{background:transparent;color:#fff;border:1px solid #fff!important}
-.hero img{width:100%;height:190px;object-fit:cover;border-radius:20px;margin-top:16px;display:block}
+/* ANIMAÇÃO A+B - SEM FOTO DE PESSOA */
+.animacao{position:relative;height:180px;background:linear-gradient(180deg,#3a2a1e,#221407);border-radius:20px;margin-top:16px;overflow:hidden;border:1px solid #4a3a2a}
+.animacao .ceu{position:absolute;top:12px;left:0;right:0;text-align:center;font-weight:900;color:#FFC53D;font-size:15px;letter-spacing:.5px;animation:piscar 1.4s infinite}
+@keyframes piscar{0%,100%{opacity:1}50%{opacity:.4}}
+.pilula{position:absolute;font-size:30px;animation:flutuar 3s ease-in-out infinite}
+.p1{left:12px;top:45px;animation-delay:0s}
+.p2{left:55px;top:95px;animation-delay:.5s;font-size:24px}
+.p3{right:55px;top:45px;animation-delay:1s}
+.p4{right:15px;top:100px;animation-delay:1.4s;font-size:24px}
+.p5{left:42%;top:65px;animation-delay:.8s;font-size:22px}
+@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+.estrada{position:absolute;left:0;right:0;bottom:0;height:52px;background:#111;border-top:3px dashed #FFC53D}
+.moto{position:absolute;bottom:8px;font-size:42px;animation:andar 3.2s linear infinite;white-space:nowrap}
+@keyframes andar{0%{left:-70px}100%{left:105%}}
+.balao{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:#fff;color:#221407;padding:7px 12px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap;animation:piscar 1.4s infinite}
 .busca{padding:14px 16px}
 .busca input{width:100%;padding:14px 16px;border:1px solid #E8D9C8;border-radius:999px;font-size:15px;background:#fff}
 h2{padding:10px 16px;font-family:Fraunces,serif;font-size:26px;line-height:1}
@@ -85,7 +99,13 @@ input.erro{border-color:#e11d48}
 <h1>O mundo da sua <i>saúde</i> em um só lugar.</h1>
 <p>Remédios, bebidas geladas e energéticos com entrega rápida. Peça em 1 minuto pelo WhatsApp.</p>
 <div class="btns"><button class="btnAmarelo" onclick="document.getElementById('lista').scrollIntoView({behavior:'smooth'})">Pedir agora →</button><button class="btnBorda" onclick="document.getElementById('monte').scrollIntoView({behavior:'smooth'})">Montar meu kit</button></div>
-<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80" alt="Drogaria">
+<div class="animacao">
+<div class="ceu">⚡ ENTREGA RÁPIDA • FRETE GRÁTIS ⚡</div>
+<div class="pilula p1">💊</div><div class="pilula p2">💊</div><div class="pilula p3">💊</div><div class="pilula p4">💊</div><div class="pilula p5">💊</div>
+<div class="balao">🛵 Saindo pra sua casa...</div>
+<div class="estrada"></div>
+<div class="moto">🛵💨</div>
+</div>
 </div>
 <div class="busca"><input id="busca" placeholder="🔍 Buscar: Coca, Dorflex, Omeprazol..." oninput="render()"></div>
 <h2>Um mundo de <span>sabores e saúde</span><br>pra você explorar</h2>
@@ -100,7 +120,7 @@ input.erro{border-color:#e11d48}
 <div class="bar" id="bar" onclick="abrirCarrinho()">Ver pedido • <span id="barQtd">0</span> • R$ <span id="barTotal">0,00</span> →</div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <script>
-const WHATS="5511987654321";
+const WHATS="5511979716604";
 const produtos=[
 {cat:"Bebidas",nome:"Coca-Cola Original",aval:"4.9",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
 {cat:"Bebidas",nome:"Coca-Cola Zero",aval:"4.8",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
