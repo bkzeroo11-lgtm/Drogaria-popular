@@ -3,199 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Drogaria Popular - Peça pelo WhatsApp</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<title>AURUM - Rise Above The Park</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui}
-body{background:#FFF8F0;color:#221407;padding-bottom:110px;overflow-x:hidden}
-.top{background:#221407;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;gap:10px}
-.top b{font-family:Fraunces,serif;font-size:21px;line-height:1;white-space:nowrap}
-.top b span{color:#FFC53D}
-.top .cta{background:#FFC53D;color:#221407;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;border:0;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.menuBar{background:#221407;padding:0 16px 12px;display:flex;gap:18px;overflow-x:auto;position:sticky;top:52px;z-index:19}
-.menuBar a{color:#fff;text-decoration:none;white-space:nowrap;font-size:13px;opacity:.9}
-.hero{background:#221407;color:#fff;padding:20px 16px 28px;border-radius:0 0 28px 28px;overflow:hidden}
-.hero small{color:#FFC53D;font-weight:800;letter-spacing:1px;font-size:12px;text-transform:uppercase}
-.hero h1{font-family:Fraunces,serif;font-size:36px;line-height:.95;margin:10px 0}
-.hero h1 i{color:#FFC53D;font-family:Fraunces,serif}
-.hero p{opacity:.85;font-size:14px;line-height:1.5}
-.hero .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.hero .btns button{padding:13px 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer}
-.btnAmarelo{background:#FFC53D}
-.btnBorda{background:transparent;color:#fff;border:1px solid #fff!important}
-/* ANIMAÇÃO A+B - SEM FOTO DE PESSOA */
-.animacao{position:relative;height:180px;background:linear-gradient(180deg,#3a2a1e,#221407);border-radius:20px;margin-top:16px;overflow:hidden;border:1px solid #4a3a2a}
-.animacao .ceu{position:absolute;top:12px;left:0;right:0;text-align:center;font-weight:900;color:#FFC53D;font-size:15px;letter-spacing:.5px;animation:piscar 1.4s infinite}
-@keyframes piscar{0%,100%{opacity:1}50%{opacity:.4}}
-.pilula{position:absolute;font-size:30px;animation:flutuar 3s ease-in-out infinite}
-.p1{left:12px;top:45px;animation-delay:0s}
-.p2{left:55px;top:95px;animation-delay:.5s;font-size:24px}
-.p3{right:55px;top:45px;animation-delay:1s}
-.p4{right:15px;top:100px;animation-delay:1.4s;font-size:24px}
-.p5{left:42%;top:65px;animation-delay:.8s;font-size:22px}
-@keyframes flutuar{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(8deg)}}
-.estrada{position:absolute;left:0;right:0;bottom:0;height:52px;background:#111;border-top:3px dashed #FFC53D}
-.moto{position:absolute;bottom:8px;font-size:42px;animation:andar 3.2s linear infinite;white-space:nowrap}
-@keyframes andar{0%{left:-70px}100%{left:105%}}
-.balao{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);background:#fff;color:#221407;padding:7px 12px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap;animation:piscar 1.4s infinite}
-.busca{padding:14px 16px}
-.busca input{width:100%;padding:14px 16px;border:1px solid #E8D9C8;border-radius:999px;font-size:15px;background:#fff}
-h2{padding:10px 16px;font-family:Fraunces,serif;font-size:26px;line-height:1}
-h2 span{color:#B85C00}
-.sub{padding:0 16px 10px;font-size:13px;color:#7a6a5c}
-.catsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px}
-.catCard{border-radius:20px;padding:16px;min-height:140px;color:#fff;position:relative;overflow:hidden;cursor:pointer}
-.catCard b{font-family:Fraunces,serif;font-size:21px;display:block;line-height:1}
-.catCard small{display:block;margin-top:4px;opacity:.9;font-size:12px}
-.catCard .explorar{background:#fff;color:#111;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block;margin-top:12px;position:relative;z-index:2}
-.catCard img{position:absolute;right:6px;bottom:6px;width:82px;height:82px;object-fit:cover;border-radius:14px;z-index:1}
-.c1{background:#C1272D}.c3{background:#0E7A4B}.c5{background:#6B2F1A}.c6{background:#E8A800;color:#221407!important}
-.sec{padding:14px 0 0}
-.grid{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 16px;width:100%}
-.card{width:100%!important;min-width:0!important;max-width:none!important;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #F0E2D0;display:flex;flex-direction:column}
-.card img{width:100%;height:150px;object-fit:contain;background:#fff;padding:8px;display:block}
-.card .p{padding:10px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:14px;line-height:1.2;min-height:34px;overflow:hidden}
-.card .preco{color:#0B7A3E;font-weight:900;font-size:17px;margin-top:6px}
-.var{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.var button{padding:6px 8px;border:1px solid #ddd;background:#fff;border-radius:999px;font-size:11px;cursor:pointer;flex:1;white-space:nowrap}
-.var button.on{background:#221407;color:#fff}
-.add{width:100%;padding:11px;border-radius:999px;font-weight:800;cursor:pointer;background:#221407;color:#fff;border:0;margin-top:10px;font-size:13px}
-.monte{margin:16px;background:#FFF0D6;border-radius:24px;padding:18px;border:2px dashed #E8A800}
-.monte h3{font-family:Fraunces,serif;font-size:24px}
-.monte p{font-size:13px;color:#6b5a4a;margin:6px 0 12px}
-.monteBox{background:#221407;color:#fff;border-radius:16px;padding:14px}
-.monteBox .slots{display:flex;gap:8px;flex-wrap:wrap}
-.slot{width:48px;height:48px;border-radius:12px;background:#3a2a1e;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:18px}
-.slot img{width:100%;height:100%;object-fit:cover}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;background:#221407;color:#fff;border-radius:999px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;z-index:20;cursor:pointer;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-body.checkout-aberto .bar{display:none!important}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:30;align-items:flex-end;justify-content:center}
-.modal.aberto{display:flex}
-.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 40px}
-.close{float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px;cursor:pointer}
-.item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
-.item img{width:56px;height:56px;object-fit:cover;border-radius:12px}
-.item .q{display:flex;gap:8px;align-items:center;margin-top:6px}
-.item .q button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#fff;outline:none}
-input:focus,textarea:focus{border-color:#221407}
-input.erro{border-color:#e11d48}
-.pagOpts{display:flex;gap:8px;flex-wrap:wrap}
-.pagOpts button{flex:1;min-width:90px;padding:13px 8px;border:1px solid #ddd;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}
-.pagOpts button.on{background:#221407;color:#fff;border-color:#221407}
-.resumo{background:#FFF8F0;padding:12px;border-radius:12px;margin-top:14px;font-size:14px;line-height:1.6}
-.btnZap{width:100%;background:#25D366;color:#fff;border:0;padding:16px;border-radius:999px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
-.btnCont{width:100%;background:#221407;color:#fff;border:0;padding:13px;border-radius:999px;margin-top:10px;cursor:pointer}
-.vazio{padding:20px;text-align:center;color:#777}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui;background:#0E0E0E;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* TOPO */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)}
+.top b{letter-spacing:3px;font-size:15px;font-weight:700}
+.top b span{font-weight:400;opacity:.7;font-size:11px;letter-spacing:2px;display:block}
+.top nav{display:none;gap:22px;font-size:12px;letter-spacing:1px;opacity:.9}
+@media(min-width:700px){.top nav{display:flex}}
+.top .cta{background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;border:0;cursor:pointer}
+/* HERO - FACHADA */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.65))}
+.heroContent{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:80px 20px 100px;max-width:1100px;margin:auto}
+.heroContent small{letter-spacing:3px;font-size:11px;opacity:.8;text-transform:uppercase}
+.heroContent h1{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:.9;font-weight:600;margin:14px 0}
+@media(min-width:700px){.heroContent h1{font-size:96px}}
+.heroContent p{max-width:380px;font-size:14px;line-height:1.6;opacity:.85}
+.heroBtns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.heroBtns button{padding:13px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;font-size:13px}
+.btnWhite{background:#fff;color:#111}
+.btnGhost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)!important;backdrop-filter:blur(8px)}
+/* SELETOR ANDAR - igual video lado direito */
+.floorBox{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:3;background:rgba(10,10,10,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px;width:172px;display:none}
+@media(min-width:700px){.floorBox{display:block}}
+.floorBox b{font-size:38px;line-height:1}
+.floorBox small{font-size:11px;opacity:.7;display:block;margin:2px 0 10px}
+.floorBox .row{display:flex;justify-content:space-between;font-size:11px;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);opacity:.7}
+.floorBox .row.on{opacity:1;color:#FFD88A}
+.floorBox .row.on::after{content:"●";color:#FFD88A}
+/* STATS */
+.stats{position:absolute;left:20px;right:20px;bottom:22px;z-index:3;display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+.stats div b{display:block;font-size:20px}
+.stats div span{opacity:.7}
+/* SEÇÕES */
+.section{padding:70px 20px;max-width:1100px;margin:auto}
+.kicker{letter-spacing:3px;font-size:11px;text-transform:uppercase;color:#C9A86A}
+.section h2{font-family:"Cormorant Garamond",serif;font-size:42px;line-height:1;margin:10px 0}
+@media(min-width:700px){.section h2{font-size:62px}}
+.section p{color:#B9B9B9;line-height:1.7;font-size:14px;max-width:560px}
+/* PLANTA 3D */
+.planta{background:#F2EFE9;color:#111;padding:0}
+.plantaInner{max-width:1100px;margin:auto;padding:70px 20px}
+.plantaInner h2{color:#111}
+.plantaInner p{color:#666}
+.plantaImg{position:relative;border-radius:20px;overflow:hidden;margin-top:24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.plantaImg img{width:100%;height:380px;object-fit:cover;display:block}
+@media(min-width:700px){.plantaImg img{height:480px}}
+.plantaTag{position:absolute;left:16px;bottom:16px;background:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.plantaTag b{font-size:14px}
+.plantaTag p{font-size:12px;color:#666;margin:0}
+.andares{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.andares button{padding:11px 16px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:600}
+.andares button.on{background:#111;color:#fff;border-color:#111}
+/* TOUR - IGUAL VIDEO */
+.tour{padding:0}
+.room{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+.roomCard{position:absolute;left:20px;bottom:28px;z-index:2;background:#fff;color:#111;border-radius:16px;padding:18px;max-width:340px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.roomCard small{letter-spacing:2px;font-size:10px;text-transform:uppercase;color:#A67C2E;font-weight:700}
+.roomCard h3{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.05;margin:6px 0}
+.roomCard p{font-size:13px;color:#666;line-height:1.5;margin:0}
+.roomCard .meta{display:flex;gap:14px;margin-top:12px;font-size:11px;font-weight:700;border-top:1px solid #eee;padding-top:10px}
+.roomNum{position:absolute;right:20px;bottom:28px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px;font-size:12px;letter-spacing:1px}
+/* GRID DETALHES */
+.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+@media(min-width:700px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card3{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:18px;padding:20px}
+.card3 b{font-family:"Cormorant Garamond",serif;font-size:22px}
+.card3 p{margin-top:6px}
+/* CTA FINAL */
+.ctaFinal{background:#F2EFE9;color:#111;padding:70px 20px;text-align:center}
+.ctaFinal h2{font-family:"Cormorant Garamond",serif;font-size:48px;line-height:1}
+@media(min-width:700px){.ctaFinal h2{font-size:72px}}
+.ctaFinal p{color:#666;max-width:480px;margin:14px auto}
+.ctaFinal .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.ctaFinal button{padding:15px 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer;font-size:14px}
+.btnDark{background:#111;color:#fff}
+.btnZap{background:#25D366;color:#fff}
+.footer{background:#0E0E0E;padding:28px 20px;text-align:center;font-size:12px;color:#777}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;color:#111;border-radius:999px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 15px 35px rgba(0,0,0,.35);cursor:pointer;font-size:14px}
 </style>
 </head>
 <body>
-<div class="top"><b>Drogaria <span>Popular</span></b><button class="cta" onclick="abrirCarrinho()">🛒 Ver pedido</button></div>
-<div class="menuBar"><a href="#cats">Categorias</a><a href="#monte">Monte seu Kit</a><a href="#lista">Produtos</a><a href="#lista">Remédios</a><a href="#lista">Bebidas</a></div>
-<div class="hero">
-<small>Entrega rápida • Frete Grátis</small>
-<h1>O mundo da sua <i>saúde</i> em um só lugar.</h1>
-<p>Remédios, bebidas geladas e energéticos com entrega rápida. Peça em 1 minuto pelo WhatsApp.</p>
-<div class="btns"><button class="btnAmarelo" onclick="document.getElementById('lista').scrollIntoView({behavior:'smooth'})">Pedir agora →</button><button class="btnBorda" onclick="document.getElementById('monte').scrollIntoView({behavior:'smooth'})">Montar meu kit</button></div>
-<div class="animacao">
-<div class="ceu">⚡ ENTREGA RÁPIDA • FRETE GRÁTIS ⚡</div>
-<div class="pilula p1">💊</div><div class="pilula p2">💊</div><div class="pilula p3">💊</div><div class="pilula p4">💊</div><div class="pilula p5">💊</div>
-<div class="balao">🛵 Saindo pra sua casa...</div>
-<div class="estrada"></div>
-<div class="moto">🛵💨</div>
+
+<div class="top"><b>AURUM <span>RISE ABOVE THE PARK</span></b><nav><a href="#planta">PLANTA</a><a href="#tour">TOUR</a><a href="#detalhes">DETALHES</a></nav><button class="cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Agendar visita →</button></div>
+
+<!-- 1 - FACHADA -->
+<section class="hero">
+<img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80">
+<div class="heroContent">
+<small>◆ Residencial • Obra Entregue • Frente para o Parque</small>
+<h1>RISE<br>ABOVE<br>THE PARK.</h1>
+<p>Vinte andares sobre o parque. Luz natural nos dois lados, vista para o verde e acabamento que você só entende quando entra.</p>
+<div class="heroBtns"><button class="btnWhite" onclick="document.getElementById('planta').scrollIntoView({behavior:'smooth'})">Ver planta do apê →</button><button class="btnGhost" onclick="document.getElementById('tour').scrollIntoView({behavior:'smooth'})">Fazer o tour por dentro</button></div>
 </div>
+<div class="floorBox"><b id="floorNum">18</b><small>ANDAR • VISTA PARQUE</small><div class="row on"><span>Andar 18</span><span>187m²</span></div><div class="row"><span>Andar 17</span><span>187m²</span></div><div class="row"><span>Andar 15</span><span>172m²</span></div><div class="row"><span>Disponível</span><span>● 2 un.</span></div></div>
+<div class="stats"><div><b>20</b><span>Andares</span></div><div><b>187m²</b><span>Planta tipo</span></div><div><b>3</b><span>Suítes</span></div><div><b>Entregue</b><span>Obra pronta</span></div></div>
+</section>
+
+<!-- 2 - PLANTA 3D -->
+<section class="planta" id="planta"><div class="plantaInner">
+<span class="kicker">Planta • Level 18</span>
+<h2>Um andar,<br>uma planta inteira pra você.</h2>
+<p>Escolha o andar e veja como fica. A planta do vídeo é essa: sala gigante integrada, cozinha voltada pro parque e 3 suítes com luz da manhã.</p>
+<div class="andares"><button class="on" onclick="trocarAndar(15,this)">Andar 15 • 172m²</button><button onclick="trocarAndar(17,this)">Andar 17 • 187m²</button><button class="on" onclick="trocarAndar(18,this)" id="btn18">Andar 18 • 187m² ★</button></div>
+<div class="plantaImg"><img id="plantaImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"><div class="plantaTag"><b id="plantaTitulo">Level 18 • 187m²</b><p>3 suítes • Sala integrada • Varanda parque</p></div></div>
+</div></section>
+
+<!-- 3 - TOUR POR DENTRO - IGUAL VIDEO -->
+<div id="tour"></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80"><div class="roomCard"><small>Living</small><h3>Oak, bouclé e um toque de cor</h3><p>Madeira, tecido bouclé e luz quente. A sala que parece foto, mas é a obra entregue.</p><div class="meta"><span>↔ 42m²</span><span>☀ Manhã + Tarde</span></div></div><div class="roomNum">01 / 06 • SALA</div></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=80"><div class="roomCard"><small>Living • Vista</small><h3>Dawn on two sides</h3><p>Sol da manhã de um lado, pôr do sol do outro. Janela do chão ao teto pra vista do parque.</p><div class="meta"><span>🌳 Vista Parque</span><span>↔ Pé-direito 2,80m</span></div></div><div class="roomNum">02 / 06 • VISTA</div></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1600&q=80"><div class="roomCard"><small>Cozinha • Jantar</small><h3>A table for eight by the glass</h3><p>Mesa pra 8 colada no vidro. Cozinha integrada pra quem gosta de receber.</p><div class="meta"><span>🍳 Ilha Calacatta</span><span>🪵 Carvalho + Nogal</span></div></div><div class="roomNum">03 / 06 • COZINHA</div></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=80"><div class="roomCard"><small>Hall • Entrada</small><h3>Arrive on travertine and walnut</h3><p>Chegada com travertino e nogal. O hall já avisa: essa obra é outro nível.</p><div class="meta"><span>🚪 Hall privativo</span><span>🪨 Travertino</span></div></div><div class="roomNum">04 / 06 • HALL</div></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"><div class="roomCard"><small>Suíte Master</small><h3>Wake above the treetops</h3><p>Acorda acima das copas das árvores. Quarto com vista total pro parque.</p><div class="meta"><span>🛏 Suíte 28m²</span><span>🌳 Vista verde</span></div></div><div class="roomNum">05 / 06 • SUÍTE</div></div>
+
+<div class="room"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1600&q=80"><div class="roomCard"><small>Banheiro</small><h3>Travertine, light and water</h3><p>Banheiro em travertino, luz natural e ducha dupla. Spa dentro de casa.</p><div class="meta"><span>🛁 Ducha dupla</span><span>💡 Luz natural</span></div></div><div class="roomNum">06 / 06 • BANHEIRO</div></div>
+
+<!-- 4 - DETALHES -->
+<section class="section" id="detalhes">
+<span class="kicker">Obra entregue • Detalhes</span>
+<h2>Não é render.<br>É obra pronta.</h2>
+<p>Essa é a obra que já foi feita. Tudo que você viu no tour é real, entregue e pronto pra morar. Quer uma igual?</p>
+<div class="grid3">
+<div class="card3"><b>187m²</b><p>Planta tipo do Level 18. 3 suítes, sala integrada e varanda voltada pro parque.</p></div>
+<div class="card3"><b>Acabamento Premium</b><p>Travertino, Carvalho, Nogal, Calacatta e marcenaria sob medida em todos os ambientes.</p></div>
+<div class="card3"><b>Vista Parque</b><p>Frente total para o parque. Sol da manhã na suíte, pôr do sol na sala.</p></div>
 </div>
-<div class="busca"><input id="busca" placeholder="🔍 Buscar: Coca, Dorflex, Omeprazol..." oninput="render()"></div>
-<h2>Um mundo de <span>sabores e saúde</span><br>pra você explorar</h2>
-<div class="sub">Toque numa categoria pra filtrar</div>
-<div class="catsGrid" id="cats"></div>
-<div class="monte" id="monte">
-<h3>Monte sua cesta com 6 itens</h3>
-<p>Toque em qualquer produto abaixo pra ir montando sua cesta.</p>
-<div class="monteBox"><b>Sua cesta</b><div class="slots" id="slots"></div><div id="monteTotal" style="margin-top:10px;font-weight:800">0 de 6 itens • R$ 0,00</div><button class="btnAmarelo" style="margin-top:10px;padding:11px 16px;border-radius:999px;border:0;font-weight:800;cursor:pointer" onclick="finalizarMonte()">Finalizar cesta →</button></div>
-</div>
-<div id="lista"></div>
-<div class="bar" id="bar" onclick="abrirCarrinho()">Ver pedido • <span id="barQtd">0</span> • R$ <span id="barTotal">0,00</span> →</div>
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+</section>
+
+<!-- 5 - CTA -->
+<section class="ctaFinal" id="cta">
+<span class="kicker">Make it yours</span>
+<h2>Make it<br>yours.</h2>
+<p>Essa obra já foi entregue. A próxima pode ser a sua. Agende uma visita e veja tudo de perto.</p>
+<div class="btns"><button class="btnDark" onclick="agendar()">Agendar visita →</button><button class="btnZap" onclick="agendar()">💬 Chamar no WhatsApp</button></div>
+<p style="font-size:12px;margin-top:16px">Resposta em até 24h • Visita sem compromisso</p>
+</section>
+
+<div class="footer">© 2026 AURUM • Rise Above The Park • Obra Entregue • (11) 97971-6604</div>
+<div class="bar" onclick="agendar()">Quero uma igual a essa → <span>💬</span></div>
+
 <script>
 const WHATS="5511979716604";
-const produtos=[
-{cat:"Bebidas",nome:"Coca-Cola Original",aval:"4.9",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
-{cat:"Bebidas",nome:"Coca-Cola Zero",aval:"4.8",variacoes:[{label:"2L",preco:8.99,foto:"https://takeat-imgs.takeat.app/copy721.8504137050146copy83.48674257551193b0027e1e52e42f0eb638b248cf328377.webp"},{label:"600ml",preco:5.49,foto:"https://www.jauserve.com.br/dw/image/v2/BFJL_PRD/on/demandware.static/-/Sites-jauserve-master/default/dw7c7a2e6e/7894900011609.png?sw=1800"},{label:"Lata 350ml",preco:4.49,foto:"https://perola.agilecdn.com.br/7894900010015.jpg"}]},
-{cat:"Bebidas",nome:"Fanta Laranja",aval:"4.8",variacoes:[{label:"2L",preco:7.49,foto:"https://superandreazza.com.br/wp-content/uploads/2025/07/7894900031515-Refrigerante-Fanta-Laranja-2l-1-optimized.png"},{label:"600ml",preco:5.49,foto:"https://duisktnou8b89.cloudfront.net/img/items/673df963deee6.jpeg"},{label:"Lata 350ml",preco:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
-{cat:"Bebidas",nome:"Fanta Uva",aval:"4.8",variacoes:[{label:"2L",preco:7.49,foto:"https://assets.ibecom.com.br/ib.item.image.large/l-b792cdb8d5394bf09df18555e41931b6.jpeg"},{label:"600ml",preco:5.49,foto:"https://www.sondadelivery.com.br/img.aspx/sku/87378/530/7894900053630_1.jpg"},{label:"Lata 350ml",preco:3.99,foto:"https://arede.jgracia.com.br/www/i1158x260416.png"}]},
-{cat:"Bebidas",nome:"Guaraná Antarctica",aval:"4.9",variacoes:[{label:"2L",preco:7.99,foto:"https://www.imigrantesbebidas.com.br/bebida/images/products/full/1885-refrigerante-guarana-antarctica-2l.20250131112123.jpg"},{label:"Lata 350ml",preco:4.49,foto:"https://emporiodoassadoitp.online/__l5e/assets-v1/75d08b8f-bf70-4a98-94ca-b60000706dd5/guarana-lata-branco.png"}]},
-{cat:"Energéticos",nome:"Monster Original",aval:"4.9",variacoes:[{label:"473ml",preco:9.99,foto:"https://beetech-imagens.beefood-r2.work/14623/p/webp/243170c13.webp"}]},
-{cat:"Energéticos",nome:"Monster Mango Loco",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,foto:"https://monsterenergycombr.lovable.app/assets/monster-mango-ucPJFEYc.png"}]},
-{cat:"Energéticos",nome:"Monster Zero",aval:"4.8",variacoes:[{label:"473ml",preco:9.99,foto:"https://www.tacaro.pt/imagem/431897"}]},
-{cat:"Energéticos",nome:"Red Bull Original",aval:"4.9",variacoes:[{label:"250ml",preco:10.99,foto:"https://cdn.vendizap.com/vendizap-produtos-thumbs/0401b7dae3d3c0f39edc3a0692e8a9cd.jpg"}]},
-{cat:"Remédios",nome:"Omeprazol 20mg",aval:"4.9",variacoes:[{label:"28 cápsulas",preco:14.99,foto:"https://panoramafarmaceutico.com.br/wp-content/uploads/2023/03/Omeprazol.png"}]},
-{cat:"Remédios",nome:"Dorflex",aval:"4.9",variacoes:[{label:"10 comprimidos",preco:12.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"},{label:"20 comprimidos",preco:19.99,foto:"https://www.totalfarmapopular.com.br/images/dorflex.png"}]},
-{cat:"Remédios",nome:"Dipirona 500mg",aval:"4.8",variacoes:[{label:"10 comprimidos",preco:6.99,foto:"https://drogariavenancio.vtexassets.com/arquivos/ids/5521243/6190_Z.jpg.jpg?v=639142164167170000"}]},
-{cat:"Remédios",nome:"Paracetamol 750mg",aval:"4.8",variacoes:[{label:"20 comprimidos",preco:11.99,foto:"https://product-data.raiadrogasil.io/images/3813879.webp?width=300&height=300&quality=85&type=resize"}]},
-{cat:"Remédios",nome:"Cystex 24 Drágeas",aval:"4.7",variacoes:[{label:"24 drágeas",preco:24.99,foto:"https://farma22.vtexassets.com/arquivos/ids/192712/comprar-na-farma22-cystex-24-drageas.png?v=639057093934500000"}]},
-{cat:"Remédios",nome:"Neosaldina",aval:"4.8",variacoes:[{label:"10 drágeas",preco:14.99,foto:"https://maxxieconomica.com/storage/photos/1/Products/ean/7896094999992.jpg"}]}
-];
-let catAtual="Todos";
-let carrinho=JSON.parse(localStorage.getItem("carrinho_popular")||"[]");
-let cesta=[];
-let sel={}; produtos.forEach((p,i)=>sel[i]=0);
-let pagamento="Pix";
-function fmt(v){return v.toFixed(2).replace(".",",");}
-function salvar(){localStorage.setItem("carrinho_popular",JSON.stringify(carrinho));atualizarBar();}
-const catInfo={Bebidas:{cls:"c1",desc:"Geladas pra agora",img:produtos[0].variacoes[0].foto},Energéticos:{cls:"c3",desc:"Energia na hora",img:produtos[5].variacoes[0].foto},Remédios:{cls:"c5",desc:"Cuidado completo",img:produtos[9].variacoes[0].foto}};
-function render(){
-const busca=document.getElementById("busca").value.toLowerCase();
-const cats=["Todos",...new Set(produtos.map(p=>p.cat))];
-document.getElementById("cats").innerHTML=Object.keys(catInfo).map(c=>`<div class="catCard ${catInfo[c].cls}" onclick="catAtual='${c}';render();document.getElementById('lista').scrollIntoView({behavior:'smooth'})"><b>${c}</b><small>${catInfo[c].desc} • ${produtos.filter(p=>p.cat===c).length} produtos</small><span class="explorar">Explorar →</span><img src="${catInfo[c].img}"></div>`).join("")+`<div class="catCard c6" onclick="catAtual='Todos';render()"><b>Ver tudo</b><small>Todos os produtos</small><span class="explorar">Explorar →</span><div style="font-size:40px;position:absolute;right:10px;bottom:10px">🛒</div></div>`;
-let html="";
-cats.filter(c=>c!=="Todos").forEach(cat=>{
-if(catAtual!=="Todos"&&cat!==catAtual)return;
-const itens=produtos.map((p,i)=>({p,i})).filter(x=>x.p.cat===cat&&x.p.nome.toLowerCase().includes(busca));
-if(!itens.length)return;
-html+=`<div class="sec"><h2>${cat}</h2><div class="grid">`+itens.map(({p,i})=>{
-const v=p.variacoes[sel[i]];
-return `<div class="card"><img src="${v.foto}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x400?text=${encodeURIComponent(p.nome)}'"><div class="p"><h3>${p.nome}</h3><div style="font-size:12px;color:#888">⭐ ${p.aval}</div><div class="preco">R$ ${fmt(v.preco)}</div><div class="var">${p.variacoes.map((vv,vi)=>`<button class="${vi===sel[i]?'on':''}" onclick="sel[${i}]=${vi};render()">${vv.label}</button>`).join("")}</div><button class="add" onclick="add(${i});addCesta(${i})">+ Adicionar</button></div></div>`;
-}).join("")+`</div></div>`;
-});
-document.getElementById("lista").innerHTML=html||`<div class="vazio">Nenhum produto encontrado.</div>`;
-renderCesta();
+function trocarAndar(n,btn){
+document.querySelectorAll('.andares button').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');
+document.getElementById('floorNum').textContent=n;
+document.getElementById('plantaTitulo').textContent=`Level ${n} • ${n===15?'172m²':'187m²'}`;
+document.getElementById('plantaImg').src=n===15?"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80";
 }
-function addCesta(i){const p=produtos[i];const v=p.variacoes[sel[i]];if(cesta.length>=6)return;cesta.push({nome:p.nome,foto:v.foto,preco:v.preco});renderCesta();if(cesta.length===6){setTimeout(()=>alert("🎉 Cesta completa! 6 itens - Frete Grátis + Prioridade!"),100);}}
-function renderCesta(){let slots="";for(let k=0;k<6;k++){slots+=`<div class="slot">${cesta[k]?`<img src="${cesta[k].foto}">`:"+"}</div>`;}document.getElementById("slots").innerHTML=slots;let t=cesta.reduce((s,x)=>s+x.preco,0);document.getElementById("monteTotal").textContent=`${cesta.length} de 6 itens • R$ ${fmt(t)}`;}
-function finalizarMonte(){if(!cesta.length){alert("Adicione um produto na cesta primeiro");return;}abrirCarrinho();}
-function add(i){const p=produtos[i];const v=p.variacoes[sel[i]];const achou=carrinho.find(x=>x.nome===p.nome&&x.label===v.label);if(achou)achou.qtd++;else carrinho.push({nome:p.nome,label:v.label,preco:v.preco,foto:v.foto,qtd:1});salvar();}
-function atualizarBar(){const q=carrinho.reduce((s,x)=>s+x.qtd,0);const t=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);document.getElementById("barQtd").textContent=q;document.getElementById("barTotal").textContent=fmt(t);document.getElementById("bar").style.display=q?"flex":"none";}
-function escolherPag(v,btn){pagamento=v;document.querySelectorAll(".pagOpts button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
-function abrirCarrinho(){
-document.body.classList.add("checkout-aberto");
-let total=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);
-let itens=carrinho.length?carrinho.map((x,idx)=>`<div class="item"><img src="${x.foto}"><div style="flex:1"><b>${x.nome}</b><div style="font-size:13px;color:#666">${x.label} • R$ ${fmt(x.preco)}</div><div class="q"><button onclick="mudar(${idx},-1)">-</button><b>${x.qtd}</b><button onclick="mudar(${idx},1)">+</button><button onclick="remover(${idx})" style="color:#e11d48;border:0;background:none;cursor:pointer;margin-left:8px">Remover</button></div></div><b>R$ ${fmt(x.preco*x.qtd)}</b></div>`).join(""):`<div class="vazio">Seu carrinho está vazio.<br>Adicione um produto para continuar.</div>`;
-document.getElementById("sheet").innerHTML=`<button class="close" onclick="fechar()">✕ Fechar</button><h2 style="padding:0">🛒 Seu Pedido</h2><div style="margin-top:12px">${itens}</div>${carrinho.length?`<div class="resumo"><b>Subtotal:</b> R$ ${fmt(total)}<br><b>Frete:</b> Grátis<br><b>Total:</b> R$ ${fmt(total)}</div><label>Nome completo *</label><input id="fNome" placeholder="Ex: Maria Silva Santos"><label>CEP *</label><input id="fCep" placeholder="00000-000" maxlength="9" oninput="mascaraCep(this)" onblur="buscarCep()"><label>Endereço *</label><input id="fEnd" placeholder="Rua, Avenida..."><label>Número *</label><input id="fNum" placeholder="123"><label>Complemento</label><input id="fComp" placeholder="Apto, Bloco (opcional)"><label>Forma de pagamento *</label><div class="pagOpts"><button class="${pagamento==='Pix'?'on':''}" onclick="escolherPag('Pix',this)">💠 Pix</button><button class="${pagamento==='Dinheiro'?'on':''}" onclick="escolherPag('Dinheiro',this)">💵 Dinheiro</button><button class="${pagamento==='Cartão na entrega'?'on':''}" onclick="escolherPag('Cartão na entrega',this)">💳 Cartão</button></div><label>Observação</label><textarea id="fObs" rows="2" placeholder="Ex: Troco para R$ 50, tocar interfone..."></textarea><button class="btnZap" onclick="finalizar()">✅ Finalizar no WhatsApp</button><button class="btnCont" onclick="fechar()">Continuar comprando</button>`:``}`;
-document.getElementById("modal").classList.add("aberto");
-}
-function fechar(){document.body.classList.remove("checkout-aberto");document.getElementById("modal").classList.remove("aberto");}
-function mudar(idx,d){carrinho[idx].qtd+=d;if(carrinho[idx].qtd<=0)carrinho.splice(idx,1);salvar();abrirCarrinho();}
-function remover(idx){carrinho.splice(idx,1);salvar();abrirCarrinho();}
-function mascaraCep(el){let v=el.value.replace(/\D/g,"").slice(0,8);if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);el.value=v;}
-async function buscarCep(){const cep=document.getElementById("fCep").value.replace(/\D/g,"");if(cep.length!==8)return;try{const r=await fetch(`https://viacep.com.br/ws/${cep}/json/`);const d=await r.json();if(!d.erro){document.getElementById("fEnd").value=d.logradouro+", "+d.bairro+", "+d.localidade+" - "+d.uf;}}catch(e){}}
-function finalizar(){
-const nome=document.getElementById("fNome"),cep=document.getElementById("fCep"),end=document.getElementById("fEnd"),num=document.getElementById("fNum");
-let ok=true;[nome,cep,end,num].forEach(f=>{if(!f.value.trim()){f.classList.add("erro");ok=false;}else f.classList.remove("erro");});
-if(!ok){alert("Preencha Nome, CEP, Endereço e Número.");return;}
-if(nome.value.trim().split(" ").length<2){alert("Digite nome completo.");return;}
-if(cep.value.replace(/\D/g,"").length!==8){alert("CEP inválido.");return;}
-if(!carrinho.length){alert("Carrinho vazio.");return;}
-let total=carrinho.reduce((s,x)=>s+x.qtd*x.preco,0);
-let msg="🛒 *NOVO PEDIDO - DROGARIA POPULAR*\n━━━━━━━━━━━━\n";
-carrinho.forEach(x=>{msg+=`• ${x.nome} (${x.label}) x${x.qtd} - R$ ${fmt(x.preco*x.qtd)}\n`;});
-msg+=`━━━━━━━━━━━━\n💰 Total: R$ ${fmt(total)} (Frete Grátis)\n💳 Pagamento: ${pagamento}\n👤 Nome: ${nome.value}\n📍 CEP: ${cep.value}\n🏠 Endereço: ${end.value}, ${num.value} ${document.getElementById("fComp").value}\n📝 Obs: ${document.getElementById("fObs").value||"—"}`;
+function agendar(){
+let msg="🏛️ *AURUM - RISE ABOVE THE PARK*\n\nVi o tour da obra entregue e quero uma igual!\n\n• Andar que gostei: 18 (187m²)\n• Quero: Agendar visita / Orçamento\n\nPode me passar mais detalhes?";
 window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank");
 }
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")fechar();});
-render();atualizarBar();
 </script>
 </body>
 </html>
